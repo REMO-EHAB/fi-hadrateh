@@ -567,3 +567,15 @@ body {
 .darb-gate h1 { text-align: center; margin-top: 10px; line-height: 1.25; }
 .darb-gate .darb-gate-sub { text-align: center; margin-top: 6px; }
 .darb-gate .darb-mark { margin-bottom: 6px; }
+
+/* مساحة تنفّس */
+.darb-card { margin-inline: 16px; padding: 22px 18px 24px; }
+.darb-gate { padding: 44px 24px 0; }
+.darb-gate h1 { font-size: 46px; }
+.darb-gate .darb-gate-sub { margin-top: 12px; font-size: 14px; }
+.darb-gate .darb-gate-rule { margin-top: 22px; }
+.darb-form { padding: 0; }
+.darb-field { margin-bottom: 14px; }
+.darb-field input { padding: 15px 16px; border-radius: 15px; }
+.darb-submit { padding: 17px; border-radius: 17px; font-size: 15px; }
+.darb-note { margin-top: 22px; }

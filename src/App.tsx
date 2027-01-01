@@ -309,14 +309,17 @@ function StationPage() {
                     {verses.lines.map((v) => <p key={`${v.c}-${v.n}`}><span className="vn">{v.n}</span>{v.t}</p>)}
                 </div> : null}
             </div> : null}
-            {tab === 'comment' ? <div className="cin-panel">
+            {tab === 'comment' ? (c ? <div className="cin-panel">
                 <p className="cin-lab">الجزء ده بيتكلم عن إيه</p>
                 <p className="cin-big" style={{ fontSize: '21px' }}>{c.sum}</p>
                 <ol className="cin-olist">{c.say.map((line) => <li key={line}>{line}</li>)}</ol>
                 <p className="cin-lab" style={{ marginTop: '22px' }}>وقفة تأمل</p>
                 <p className="cin-note">{c.key.q}</p>
                 <p className="cin-note">{c.life}</p>
-            </div> : null}
+            </div> : <div className="cin-panel">
+                <p className="cin-lab">التفسير</p>
+                <p className="cin-note">تفسير المحطة دي لسه مش مكتوب. النص موجود في تاب القراية.</p>
+            </div>) : null}
             {tab === 'quiz' ? <div>
                 <div className="cin-sec">
                     <h3>أسئلة المحطة</h3>

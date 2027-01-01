@@ -1269,3 +1269,7 @@ body {
   background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03) 58%),#1B2233;
   border:1px solid rgba(255,255,255,.12); border-radius:14px;
 }
+
+.darb-app > .wk-top, .darb-app > .darb-top, .darb-app > .darb-tabs{position:relative; z-index:50}
+.cin-page:before, .cin-page:after{z-index:0}
+.cin-wrap{position:relative; z-index:2}

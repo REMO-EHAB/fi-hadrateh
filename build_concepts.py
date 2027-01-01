@@ -64,8 +64,8 @@ GLYPH = {
 
 def medal(kind, size=30, cls=""):
     return (f'<svg class="medal {cls}" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" '
-            f'stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-            f'<circle cx="12" cy="12" r="11" opacity=".55"/>{GLYPH[kind]}</svg>')
+            f'stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            f'<circle cx="12" cy="12" r="11" opacity=".7" fill="currentColor" fill-opacity=".07"/>{GLYPH[kind]}</svg>')
 
 # ------------------------------------------------------------------ concept 1: تحريري
 C1_CSS = """
@@ -135,7 +135,7 @@ def c1_day():
     for num, name, ref, st, done, kind in STATIONS:
         cls = "st on" if done else "st"
         rows.append(f'<a class="row" href="comp1-station.html"><div class="in">'
-                    f'<span class="mk">{medal(kind, 26)}</span><span class="n num">{num}</span>'
+                    f'<span class="mk">{medal(kind, 30)}</span><span class="n num">{num}</span>'
                     f'<span class="name">{name}<span class="ref num">{ref}</span></span>'
                     f'<span class="{cls}">{st}</span></div></a>')
         if not done:
@@ -159,7 +159,7 @@ def c1_station():
     return f"""<div class="wrap">
   <div class="mast"><b>في حضرته</b><span class="sp"></span><span class="num">الأسبوع 1 من 52</span></div>
   <div class="crumb"><a href="comp1-day.html">→</a><span>اليوم الأول</span><span>·</span><b class="num">المحطة 1 من 3</b></div>
-  <div class="shead"><span class="mk">{medal('scroll', 34)}</span><div><p class="k">الإنجيل</p><h2 class="num">لوقا 1:1 إلى 25</h2></div></div>
+  <div class="shead"><span class="mk">{medal('tablets', 38)}</span><div><p class="k">الإنجيل</p><h2 class="num">لوقا 1:1 إلى 25</h2></div></div>
 
   <div class="sw"><a class="on" href="#">القراية</a><a href="#">التفسير</a><a href="#">اختبر نفسك</a></div>
 
@@ -299,7 +299,7 @@ def c2_day():
         extra = "" if done else '<p class="hint">افتح المحطة: قراية، تفسير، وبعدها اختبر نفسك.</p>'
         nodes.append(f"""  <div class="{cls}"><a class="frame" href="comp2-station.html">
     <span class="ghost num">{num}</span>
-    <div class="top2"><span class="mk">{medal(kind, 28)}</span><span class="nm">{name}<span class="rf num">{ref}</span></span><span class="{scls}">{st}</span></div>
+    <div class="top2"><span class="mk">{medal(kind, 32)}</span><span class="nm">{name}<span class="rf num">{ref}</span></span><span class="{scls}">{st}</span></div>
     {extra}
   </a></div>""")
     return f"""<div class="wrap">
@@ -326,7 +326,7 @@ def c2_station():
   <div class="crumb"><a href="comp2-day.html">→</a><span>اليوم الأول</span><span>·</span><b class="num">المحطة 1 من 3</b></div>
   <div class="shero">
     <p class="k">الإنجيل</p>
-    <div class="row2"><span class="mk">{medal('scroll', 34)}</span><h2 class="num">لوقا 1:1<br>إلى 25</h2></div>
+    <div class="row2"><span class="mk">{medal('tablets', 38)}</span><h2 class="num">لوقا 1:1<br>إلى 25</h2></div>
   </div>
   <div class="sw"><a class="on" href="#">القراية</a><a href="#">التفسير</a><a href="#">اختبر نفسك</a></div>
 
@@ -435,7 +435,7 @@ def c3_day():
     for num, name, ref, st, done, kind in STATIONS:
         cls = "grow" if done else "grow open"
         scls = "st on" if done else "st"
-        rows.append(f'<a class="{cls}" href="comp3-station.html"><div class="n">{medal(kind, 24)}</div>'
+        rows.append(f'<a class="{cls}" href="comp3-station.html"><div class="n">{medal(kind, 30)}</div>'
                     f'<div class="mid"><b>{name}</b><span class="num">{ref}</span></div>'
                     f'<div class="{scls}">{st}</div></a>')
         if not done:
@@ -461,7 +461,7 @@ def c3_station():
   <div class="hd"><div class="b">في حضرته</div><div class="num">الأسبوع 1 من 52</div></div>
   <div class="crumb"><a href="comp3-day.html">→</a><span>اليوم الأول</span><span>·</span><b class="num">المحطة 1 من 3</b></div>
   <div class="ttl">
-    <span class="mk">{medal('scroll', 30)}</span>
+    <span class="mk">{medal('tablets', 34)}</span>
     <div><p class="k">الإنجيل</p><h2 class="num">لوقا 1:1 إلى 25</h2></div>
   </div>
   <div class="sw"><a class="on" href="#">القراية</a><a href="#">التفسير</a><a href="#">اختبر نفسك</a></div>

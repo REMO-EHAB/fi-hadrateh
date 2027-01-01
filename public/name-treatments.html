@@ -21,13 +21,15 @@
     background:linear-gradient(180deg,rgba(7,10,17,.60),rgba(7,10,17,.14) 28%,transparent 46%)}
   .blk{position:absolute;top:7%;inset-inline:0;text-align:center;z-index:2}
   .rule{width:40px;height:1px;margin:10px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .slog{display:block;font-size:12px;font-weight:300;color:#F0E5CE;line-height:1.6;text-shadow:0 1px 10px rgba(0,0,0,.75)}
+  .org{display:inline-flex;align-items:center;gap:6px;margin-top:9px;font-size:10px;font-weight:400;color:#CFC6B2}
+  .lg{width:15px;height:17px;display:inline-block;border-radius:2px;border:1px solid rgba(245,201,123,.55);background:rgba(245,201,123,.14)}
 
   /* ١ — كوفي تقيل، أبيض دافي */
   .t1 .nm{display:block;font-family:'Noto Kufi Arabic';font-weight:700;font-size:44px;line-height:1.04;color:#FFF8EC;
     text-shadow:0 2px 18px rgba(0,0,0,.66)}
   .t1 .tag{display:block;font-size:11px;font-weight:300;color:#EDE2CB}
-  .t1 .chip{display:inline-block;margin-top:9px;font-size:9.5px;font-weight:400;color:var(--gold);
-    border:1px solid rgba(245,201,123,.45);border-radius:999px;padding:3px 10px}
+
 
   /* ٢ — ذهبي مع أحمر */
   .t2 .nm{display:block;font-family:'Noto Kufi Arabic';font-weight:700;font-size:44px;line-height:1.04;color:var(--gold-2);
@@ -35,13 +37,13 @@
   .t2 .badge{display:inline-block;margin-top:10px;background:var(--maroon);color:#FFF3F3;
     font-size:10px;font-weight:700;padding:5px 12px;border-radius:5px;
     box-shadow:0 6px 18px rgba(166,72,83,.35)}
-  .t2 .tag{display:block;margin-top:8px;font-size:10.5px;font-weight:300;color:#EDE2CB}
+
 
   /* ٣ — حروف مرسومة (نسخ كلاسيكي) */
   .t3 .nm{display:block;font-family:'Amiri';font-weight:700;font-size:60px;line-height:1.25;
     background:linear-gradient(180deg,#FFE9C2,#E7B96F);-webkit-background-clip:text;background-clip:text;color:transparent;
     filter:drop-shadow(0 3px 16px rgba(0,0,0,.6))}
-  .t3 .tag{display:block;font-family:'Amiri';font-size:13px;font-weight:400;color:#EFE3CB}
+  .t3 .slog{font-family:'Amiri';font-size:15px;font-weight:400;color:#EFE3CB}
 
   .cap{display:flex;gap:9px;align-items:flex-start;margin-top:11px}
   .num{flex:0 0 auto;width:24px;height:24px;border-radius:50%;border:1px solid rgba(245,201,123,.45);color:var(--gold);
@@ -55,8 +57,8 @@
 <body>
 <div class="wrap">
   <div class="head">
-    <h1>الاسم كسلوجان مسابقة — ٣ معالجات</h1>
-    <p>نفس الصورة، نفس المكان. اللي بيتغير: الخط واللون.</p>
+    <h1>الاسم + السلوجان — ٣ معالجات</h1>
+    <p>نفس الصورة والمكان. اللي بيتغير: الخط واللون. وتحت الاسم السلوجان وسطر الجهة المنظمة.</p>
   </div>
 
   <div class="grid">
@@ -67,8 +69,8 @@
         <div class="blk">
           <span class="nm">في حضرته</span>
           <div class="rule"></div>
-          <span class="tag">مسابقة الكتاب المقدس في سنة</span>
-          <span class="chip">52 أسبوع · 156 محطة</span>
+          <span class="slog">خلي السنة دي تكون في حضرته</span>
+          <span class="org"><i class="lg"></i>عيلة البطاركة</span>
         </div>
       </div>
       <div class="cap"><div class="num">١</div><div><b>كوفي تقيل، أبيض دافي</b><span>الاسم أبيض مش ذهبي — أقوى قراية وأهدى، والذهبي يفضل للزرار.</span></div></div>
@@ -80,7 +82,8 @@
         <div class="blk">
           <span class="nm">في حضرته</span>
           <div><span class="badge">مسابقة 2027</span></div>
-          <span class="tag">مسابقة الكتاب المقدس في سنة</span>
+          <span class="slog">خلي السنة دي تكون في حضرته</span>
+          <span class="org"><i class="lg"></i>عيلة البطاركة</span>
         </div>
       </div>
       <div class="cap"><div class="num">٢</div><div><b>ذهبي مع بادج أحمر</b><span>نفس هوية الاسم الذهبي، ومعاه بادج طوبي صريح بيقول «مسابقة».</span></div></div>
@@ -92,7 +95,8 @@
         <div class="blk">
           <span class="nm">في حضرته</span>
           <div class="rule"></div>
-          <span class="tag">مسابقة قراءة الكتاب المقدس في سنة</span>
+          <span class="slog">خلي السنة دي تكون في حضرته</span>
+          <span class="org"><i class="lg"></i>عيلة البطاركة</span>
         </div>
       </div>
       <div class="cap"><div class="num">٣</div><div><b>حروف مرسومة (نسخ كلاسيكي)</b><span>إحساس الكاتب القديم والكتاب المطبوع. أهدى، بس أضعف كسلوجان مسابقة.</span></div></div>
@@ -100,7 +104,7 @@
 
   </div>
 
-  <div class="pick">لو أنا هرشّح: <b>٢</b> — الاسم يفضل ذهبي زي الهوية اللي عجبتك، والبادج الطوبي هو اللي بيقول «مسابقة» من غير ما نغيّر لون الاسم.</div>
+  <div class="pick">لو أنا هرشّح: <b>٢</b> — الاسم يفضل ذهبي زي الهوية اللي عجبتك، والبادج الطوبي بيقول «مسابقة» من غير ما نغيّر لون الاسم. والسلوجان «خلي السنة دي تكون في حضرته» تحت الاسم على طول.</div>
 </div>
 </body>
 </html>

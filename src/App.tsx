@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent, ReactElement } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom';
-import { WEEK_DAYS, DAY_DATES, type Day } from './data/days';
-import { VERSES } from './data/verses';
+import { WEEK_DAYS, DAY_DATES, type Day, type Part } from './data/days';
+import { parseRef } from './data/books';
 import { COMMENTS, Comment } from './data/commentary';
 import { SessionProvider, useSession } from './lib/session';
 import { supabase } from './lib/supabase';
@@ -13,11 +13,6 @@ const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
 const toLatin = (value: string) => value.replace(/[٠-٩]/g, (d) => String(AR_DIGITS.indexOf(d)));
 const ar = (value: number | string) => toLatin(String(value));
 
-const WEEK_TITLE = 'من الهيكل للمذود';
-const WEEK_DATES = 'السبت 2 يناير إلى الجمعة 8 يناير';
-const TREASURE = 'طوبيا 1-3';
-const TOTAL_PARTS = WEEK_DAYS.length * 3;
-const TOTAL_DAYS = WEEK_DAYS.length;
 const WEEK_NO = 1;
 const TOTAL_WEEKS = 52;
 const STATION_NAMES = ['الإنجيل', 'التوراة', 'المزامير'];
@@ -80,6 +75,39 @@ function fmtRef(ref: string): string {
     return toLatin(ref)
         .replace(/(\d+):(\d+)-(\d+)/g, '$1:$2 إلى $3')
         .replace(/(\d+)-(\d+)/g, '$1 إلى $2');
+}
+
+
+type VerseLine = { c: number; n: number; t: string };
+function useVerses(part: Part | undefined) {
+    const [lines, setLines] = useState<VerseLine[]>([]);
+    const [state, setState] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
+    const ref = part?.ref ?? '';
+    useEffect(() => {
+        const p = parseRef(ref);
+        if (!p || !p.book) { setState('error'); setLines([]); return; }
+        const chapters: number[] = [];
+        for (let c = p.startC; c <= Math.min(p.endC, p.startC + 6); c += 1) chapters.push(c);
+        let alive = true;
+        setState('loading');
+        Promise.all(chapters.map((c) =>
+            fetch(`${import.meta.env.BASE_URL}v/${p.book}-${c}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null)))
+            .then((list) => {
+                if (!alive) return;
+                const out: VerseLine[] = [];
+                list.forEach((ch, i) => {
+                    if (!ch || !ch.v) return;
+                    const c = chapters[i];
+                    const from = c === p.startC && p.startV ? p.startV : 1;
+                    const to = c === p.endC && p.endV ? p.endV : Infinity;
+                    (ch.v as [number, string][]).forEach(([n, t]) => { if (n >= from && n <= to) out.push({ c, n, t }); });
+                });
+                setLines(out);
+                setState(out.length ? 'ready' : 'error');
+            });
+        return () => { alive = false; };
+    }, [ref]);
+    return { lines, state };
 }
 
 function TopBar() {
@@ -256,6 +284,7 @@ function StationPage() {
     const part = day.parts.find((p) => p.station === station) || day.parts[0];
     const c = COMMENTS[part.id];
     const [tab, setTab] = useState<'read' | 'comment' | 'quiz'>('read');
+    const verses = useVerses(part);
     return <div className="cin-page">
         <div className="cin-wrap">
             <TopBar />
@@ -274,9 +303,11 @@ function StationPage() {
             </div>
             {tab === 'read' ? <div className="cin-panel">
                 <p className="cin-lab">القراية</p>
-                {VERSES[part.id]
-                    ? <div className="cin-verse">{VERSES[part.id].map((v) => <p key={v.n}><span className="vn">{v.n}</span>{v.t}</p>)}</div>
-                    : <p className="cin-note">النص لسه مش مضاف للمحطة دي.</p>}
+                {verses.state === 'loading' ? <p className="cin-note">بنجيب النص…</p> : null}
+                {verses.state === 'error' ? <p className="cin-note">النص مش راضي يحمّل. جرّب تحدّث الصفحة.</p> : null}
+                {verses.lines.length ? <div className="cin-verse">
+                    {verses.lines.map((v) => <p key={`${v.c}-${v.n}`}><span className="vn">{v.n}</span>{v.t}</p>)}
+                </div> : null}
             </div> : null}
             {tab === 'comment' ? <div className="cin-panel">
                 <p className="cin-lab">الجزء ده بيتكلم عن إيه</p>

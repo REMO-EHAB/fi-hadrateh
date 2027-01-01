@@ -70,11 +70,18 @@ const Mark = () => <svg viewBox="0 0 24 24" width="18" height="18" fill="none" a
 const Chev = () => <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true"><path d="M14 6l-6 6 6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 const BookIcon = () => <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M4 5.5c2.6-1.2 5.4-1.2 8 .5 2.6-1.7 5.4-1.7 8-.5v12c-2.6-1.2-5.4-1.2-8 .5-2.6-1.7-5.4-1.7-8-.5v-12Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" /><path d="M12 6v12" stroke="currentColor" strokeWidth="1.6" /></svg>;
 
-/* Arabic-Indic ranges read badly with a hyphen in RTL: "1:1-25" flips. Use "إلى". */
+/* «لوقا 1: 1–25» — the numeric part is isolated LTR so it does not flip in RTL. */
 function fmtRef(ref: string): string {
-    return toLatin(ref)
-        .replace(/(\d+):(\d+)-(\d+)/g, '$1:$2 إلى $3')
-        .replace(/(\d+)-(\d+)/g, '$1 إلى $2');
+    const latin = toLatin(ref).replace(/\s+/g, ' ').trim();
+    let m = latin.match(/^(.+?)\s+(\d+):(\d+)-(\d+):(\d+)$/);
+    if (m) return `${m[1]} \u2066${m[2]}: ${m[3]}\u2013${m[4]}:${m[5]}\u2069`;
+    m = latin.match(/^(.+?)\s+(\d+):(\d+)-(\d+)$/);
+    if (m) return `${m[1]} \u2066${m[2]}: ${m[3]}\u2013${m[4]}\u2069`;
+    m = latin.match(/^(.+?)\s+(\d+)-(\d+)$/);
+    if (m) return `${m[1]} \u2066${m[2]}\u2013${m[3]}\u2069`;
+    m = latin.match(/^(.+?)\s+(\d+):(\d+)$/);
+    if (m) return `${m[1]} \u2066${m[2]}: ${m[3]}\u2069`;
+    return latin;
 }
 
 

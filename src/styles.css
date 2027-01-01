@@ -1247,3 +1247,25 @@ body {
 .wk-st.is-done{background:rgba(166,72,83,.16);color:#E9A0A7;border:1px solid rgba(166,72,83,.45)}
 .wk-st.is-now{background:rgba(245,201,123,.16);color:var(--cin-light);border:1px solid rgba(245,201,123,.45)}
 .wk-st.is-soon{color:#6F7A8C;border:1px dashed rgba(255,255,255,.14)}
+
+/* ===== صفحات الأسئلة والإجابات على نفس الهوية الجديدة ===== */
+.darb-app{
+  background:
+    radial-gradient(120% 40% at 50% -4%, rgba(255,217,160,.12), transparent 62%),
+    linear-gradient(180deg,#1A2136 0%, #171E31 48%, #141A2C 100%);
+}
+.darb-app:before{
+  content:""; position:fixed; inset:-40px; z-index:0; pointer-events:none;
+  background:url('/fi-hadrateh/brand/photo.jpg') center 26%/cover no-repeat;
+  filter:blur(14px) saturate(1) brightness(.62);
+}
+.darb-app:after{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:linear-gradient(180deg, rgba(22,29,48,.55) 0%, rgba(18,24,40,.74) 50%, rgba(14,18,30,.86) 100%);
+}
+.darb-app > *{position:relative; z-index:1}
+.darb-hero h1{color:#FBF7EE}
+.darb-q, .darb-order li, .darb-num-display{
+  background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03) 58%),#1B2233;
+  border:1px solid rgba(255,255,255,.12); border-radius:14px;
+}

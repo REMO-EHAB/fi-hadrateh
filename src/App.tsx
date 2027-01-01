@@ -159,7 +159,6 @@ function Week() {
                     <summary className="wk-head">
                         <span className="wk-num">{ar(n)}</span>
                         <span className="wk-meta">
-                            <b>الأسبوع {ar(n)}</b>
                             <em>{rangeLabel(first.day, last.day)}</em>
                         </span>
                         {dn === days.length ? <span className="wk-state is-done">خلص ✓</span>

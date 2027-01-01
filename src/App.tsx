@@ -7,15 +7,20 @@ import { SessionProvider, useSession } from './lib/session';
 import { supabase } from './lib/supabase';
 import { Auth } from './pages/Auth';
 
+/* أرقام لاتينية في العدادات والمراجع، زي ما اللجنة طلبت. */
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
-const ar = (value: number | string) => String(value).replace(/\d/g, (d) => AR_DIGITS[Number(d)]);
+const toLatin = (value: string) => value.replace(/[٠-٩]/g, (d) => String(AR_DIGITS.indexOf(d)));
+const ar = (value: number | string) => toLatin(String(value));
 
 const WEEK_TITLE = 'من الهيكل للمذود';
-const WEEK_DATES = 'السبت ٢ يناير إلى الجمعة ٨ يناير';
-const TREASURE = 'طوبيا ١-٣';
+const WEEK_DATES = 'السبت 2 يناير إلى الجمعة 8 يناير';
+const TREASURE = 'طوبيا 1-3';
 const TOTAL_PARTS = WEEK_DAYS.length * 3;
+const TOTAL_DAYS = WEEK_DAYS.length;
+const WEEK_NO = 1;
+const TOTAL_WEEKS = 52;
 const STATION_NAMES = ['الإنجيل', 'التوراة', 'المزامير'];
-const DAY_DATES = ['٢ يناير', '٣ يناير', '٤ يناير', '٥ يناير', '٦ يناير', '٧ يناير', '٨ يناير'];
+const DAY_DATES = ['2 يناير', '3 يناير', '4 يناير', '5 يناير', '6 يناير', '7 يناير', '8 يناير'];
 
 type Mcq = { id: string; type: 'mcq'; prompt: string; options: string[] };
 type Order = { id: string; type: 'order'; prompt: string; items: string[]; start: number[] };
@@ -72,18 +77,12 @@ const BookIcon = () => <svg viewBox="0 0 24 24" width="20" height="20" fill="non
 
 /* Arabic-Indic ranges read badly with a hyphen in RTL: "1:1-25" flips. Use "إلى". */
 function fmtRef(ref: string): string {
-    return ref
-        .replace(/([٠-٩]+):([٠-٩]+)-([٠-٩]+)/g, '$1:$2 إلى $3')
-        .replace(/([٠-٩]+)-([٠-٩]+)/g, '$1 إلى $2');
+    return toLatin(ref)
+        .replace(/(\d+):(\d+)-(\d+)/g, '$1:$2 إلى $3')
+        .replace(/(\d+)-(\d+)/g, '$1 إلى $2');
 }
 
-function Ring({ done }: { done: number }) {
-    return <div className="darb-ring" aria-label={`${ar(done)} من ${ar(TOTAL_PARTS)} جزء`}>
-        <span>{ar(done)} من {ar(TOTAL_PARTS)}</span>
-    </div>;
-}
-
-function TopBar({ done }: { done: number }) {
+function TopBar() {
     return <header className="darb-top">
         <div className="darb-brand">
             <span className="darb-logo"><BookIcon /></span>
@@ -92,17 +91,29 @@ function TopBar({ done }: { done: number }) {
                 <em>رحلة سنة في كلمة الله</em>
             </span>
         </div>
-        <Ring done={done} />
+        <span className="darb-chip"><i className="darb-chip-dot" aria-hidden="true" />الأسبوع {WEEK_NO} من {TOTAL_WEEKS}</span>
     </header>;
 }
 
 function Week() {
     const { done } = useProgress();
+    const doneDays = WEEK_DAYS.filter((day) => day.parts.every((part) => done.includes(part.id))).length;
     return <div className="darb-page">
         <section className="darb-hero">
-            <p className="darb-eyebrow">الأسبوع الأول</p>
+            <p className="darb-eyebrow">الأسبوع {WEEK_NO} من {TOTAL_WEEKS}</p>
             <h1>{WEEK_TITLE}</h1>
-            <p className="darb-sub">{WEEK_DATES} · ٢١ جزء</p>
+            <p className="darb-sub">{WEEK_DATES}</p>
+            <div className="darb-stats">
+                <div className="darb-stat">
+                    <span className="darb-stat-num">{done.length}<small>من {TOTAL_PARTS}</small></span>
+                    <span className="darb-stat-label">أجزاء الأسبوع</span>
+                </div>
+                <div className="darb-stat">
+                    <span className="darb-stat-num">{doneDays}<small>من {TOTAL_DAYS}</small></span>
+                    <span className="darb-stat-label">أيام خلصت</span>
+                </div>
+            </div>
+            <div className="darb-meter" aria-hidden="true"><i style={{ width: `${Math.round((done.length / TOTAL_PARTS) * 100)}%` }} /></div>
             <div className="darb-road" aria-hidden="true">
                 {WEEK_DAYS.map((day, i) => {
                     const count = day.parts.filter((part) => done.includes(part.id)).length;
@@ -122,7 +133,7 @@ function Week() {
             {WEEK_DAYS.map((day, i) => {
                 const count = day.parts.filter((part) => done.includes(part.id)).length;
                 const allDone = count === 3;
-                return <Link key={day.day} to={`/d/${day.day}`} className={`darb-daycard${allDone ? ' is-done' : ''}`} style={{ ['--i' as string]: i }}>
+                return <Link key={day.day} to={`/d/${day.day}`} className={`darb-daycard${allDone ? ' is-done' : ''}${!allDone && i === 0 ? ' is-today' : ''}`} style={{ ['--i' as string]: i }}>
                     <span className="darb-daycard-head">
                         <span className="darb-daycard-num">{allDone ? <Mark /> : ar(day.day)}</span>
                         <span className="darb-daycard-title">
@@ -187,9 +198,9 @@ function DayPage() {
     const day = WEEK_DAYS.find((d) => d.day === dayNumber) || WEEK_DAYS[0];
     return <div className="darb-page">
         <section className="darb-hero is-compact">
-            <p className="darb-eyebrow">الأسبوع الأول · {day.wd}</p>
+            <p className="darb-eyebrow">الأسبوع {WEEK_NO} · {day.wd}</p>
             <h1>اليوم {ar(day.day)}</h1>
-            <p className="darb-sub">{DAY_DATES[day.day - 1]} ٢٠٢٧ · ٣ محطات</p>
+            <p className="darb-sub">{DAY_DATES[day.day - 1]} 2027 · {ar(day.parts.length)} محطات</p>
         </section>
         <div className="darb-seg" role="tablist">
             <button type="button" role="tab" aria-selected={tab === 'read'} className={tab === 'read' ? 'is-on' : ''} onClick={() => setTab('read')}>القراية</button>
@@ -201,8 +212,12 @@ function DayPage() {
                 const isDone = done.includes(part.id);
                 return <article key={part.id} className={`darb-part is-s${part.station}`} style={{ ['--i' as string]: index }}>
                     <div className="darb-part-top">
-                        <span className="darb-badge">المحطة {ar(part.station)} · {STATION_NAMES[part.station - 1]}</span>
-                        {tab === 'read' ? null : <h2>{fmtRef(part.ref)}</h2>}
+                        <span className="darb-badge">المحطة {ar(part.station)}</span>
+                        <span className="darb-part-id">
+                            <b>{STATION_NAMES[part.station - 1]}</b>
+                            <i aria-hidden="true">·</i>
+                            <span>{fmtRef(part.ref)}</span>
+                        </span>
                         {tab === 'read' ? <button type="button" className={`darb-check${isDone ? ' is-done' : ''}`} disabled={!ready}
                             aria-pressed={isDone} onClick={() => toggle(part.id)}>
                             <span className="darb-check-box">{isDone ? <Mark /> : null}</span>
@@ -218,6 +233,7 @@ function DayPage() {
                 </article>;
             })}
         </div>}
+        <p className="darb-note">{day.parts.filter((part) => done.includes(part.id)).length} من {day.parts.length} أجزاء النهارده</p>
         <div className="darb-actions">
             <Link to="/" className="darb-btn is-ghost">رجوع للأسبوع</Link>
             <Link to="/question" className="darb-btn is-primary">سؤالين الأسبوع</Link>
@@ -226,7 +242,7 @@ function DayPage() {
 }
 
 function NumberCard({ value, onChange }: { value: string; onChange: (next: string) => void }) {
-    const keys = ['١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩', '٠', '⌫'];
+    const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '⌫'];
     return <div className="darb-num">
         <div className={`darb-num-display${value ? ' is-filled' : ''}`}>{value || <span>اكتب الرقم هنا</span>}</div>
         <div className="darb-keypad">
@@ -349,7 +365,7 @@ function Question() {
 
     return <div className="darb-page">
         <section className="darb-hero is-compact">
-            <p className="darb-eyebrow">الأسبوع الأول</p>
+            <p className="darb-eyebrow">الأسبوع {WEEK_NO} من {TOTAL_WEEKS}</p>
             <h1>سؤالين الأسبوع</h1>
             <p className="darb-sub">مبنيين على قراية الأسبوع وتفسيرها. مفيش درجات.</p>
         </section>
@@ -357,18 +373,18 @@ function Question() {
         <p className="darb-field-note">بتجاوب باسم: <strong>{profile?.name ?? '—'}</strong></p>
 
         <div className="darb-part">
-            <div className="darb-part-top"><span className="darb-badge">سؤال ١ · اختيار</span></div>
+            <div className="darb-part-top"><span className="darb-badge">سؤال 1 · اختيار</span></div>
             <McqCard q={QUESTIONS[0] as Mcq} value={pick} onPick={setPick} />
         </div>
 
         <div className="darb-part">
-            <div className="darb-part-top"><span className="darb-badge">سؤال ٢ · ترتيب</span></div>
+            <div className="darb-part-top"><span className="darb-badge">سؤال 2 · ترتيب</span></div>
             <OrderCard q={QUESTIONS[1] as Order} order={order} setOrder={setOrder} />
         </div>
 
         <div className="darb-part is-demo">
             <div className="darb-part-top">
-                <span className="darb-badge is-clay">نموذج · سؤال رقم</span>
+                <span className="darb-badge">نموذج · سؤال رقم</span>
             </div>
             <NumberCard value={num} onChange={setNum} />
             <p className="darb-demo-note">ده عرض لشكل السؤال الرقمي. كل أسبوع فيه سؤالين بالكتير، فالنموذج ده مش بيتحسب ولا بيتبعت.</p>
@@ -500,7 +516,6 @@ export function App() {
 
 function Shell() {
     const { ready, user, configured, signOut, profile, isAdmin } = useSession();
-    const { done } = useProgress();
     if (!configured) {
         return <div className="darb-app">
             <p className="darb-error">مفاتيح Supabase مش متظبطة. (.env)</p>
@@ -510,7 +525,7 @@ function Shell() {
     if (!user) return <div className="darb-app"><div className="darb-grain" aria-hidden="true" /><Auth /></div>;
     return <div className="darb-app">
         <div className="darb-grain" aria-hidden="true" />
-        <TopBar done={done.length} />
+        <TopBar />
         <nav className="darb-tabs" aria-label="صفحات المسابقة">
             <NavLink to="/" end>الأسبوع</NavLink>
             <NavLink to="/question">الأسئلة</NavLink>

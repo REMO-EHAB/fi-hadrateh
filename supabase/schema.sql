@@ -74,3 +74,10 @@ for each row execute function public.handle_new_user();
 
 -- أول مشرف: بعد ما تعمل حسابك، شغّل ده بموبايلك
 -- update public.profiles set role = 'admin' where phone = '201281649807';
+
+-- الصلاحيات: RLS بتحمي الصفوف، لكن الجداول نفسها محتاجة grants
+-- (من غيرها الطالب المسجّل بياخد permission denied حتى لو الـpolicy سامحة)
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.progress to authenticated;
+grant select, update on public.profiles to authenticated;
+grant select, insert, update on public.answers to authenticated;

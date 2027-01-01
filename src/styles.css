@@ -562,3 +562,8 @@ body {
     text-align: center; color: var(--darb-ink);
 }
 .darb-card .darb-eyebrow { margin: 0 0 4px; font-size: 11px; letter-spacing: .06em; }
+
+.darb-gate { padding-top: 40px; }
+.darb-gate h1 { text-align: center; margin-top: 10px; line-height: 1.25; }
+.darb-gate .darb-gate-sub { text-align: center; margin-top: 6px; }
+.darb-gate .darb-mark { margin-bottom: 6px; }

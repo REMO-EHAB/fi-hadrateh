@@ -36,17 +36,6 @@ export function Auth() {
     };
 
     return <div className="darb-page">
-        <header className="darb-top">
-            <div className="darb-brand">
-                <span className="darb-logo">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M4 5.5c2.6-1.2 5.4-1.2 8 .5 2.6-1.7 5.4-1.7 8-.5v12c-2.6-1.2-5.4-1.2-8 .5-2.6-1.7-5.4-1.7-8-.5v-12Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" /><path d="M12 6v12" stroke="currentColor" strokeWidth="1.6" /></svg>
-                </span>
-                <span className="darb-brand-text">
-                    <strong>في حضرته</strong>
-                    <em>رحلة سنة في كلمة الله</em>
-                </span>
-            </div>
-        </header>
 
         <section className="darb-gate">
             <div className="darb-mark" aria-hidden="true">

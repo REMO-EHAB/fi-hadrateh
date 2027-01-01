@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>في حضرته — الاسم على الصورة</title>
+<link rel="stylesheet" href="fonts/gf/gf.css" />
+<style>
+  :root{
+    --gold:#F5C97B; --gold-2:#FFD9A0; --cream:#FFF6E4;
+    --line:rgba(255,255,255,.09);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:#0A0E17; color:#F2EFE8;
+    font-family:'Noto Kufi Arabic',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px; margin:0 auto; padding:24px 26px 30px}
+  .head{display:flex; align-items:baseline; justify-content:space-between; gap:18px; margin-bottom:16px}
+  .head h1{margin:0; font-size:18px; font-weight:700; color:var(--cream)}
+  .head p{margin:0; font-size:12px; font-weight:300; color:#8E9AAD}
+  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  .card{background:#0E1523; border:1px solid var(--line); border-radius:12px; padding:11px}
+  .shot{position:relative; aspect-ratio:640/800; border-radius:8px; overflow:hidden; background:#000}
+  .shot img{width:100%; height:100%; object-fit:cover; display:block}
+
+  .name{
+    font-weight:700; color:var(--gold-2); line-height:1.06;
+    text-shadow:0 2px 18px rgba(0,0,0,.62), 0 0 44px rgba(245,201,123,.16);
+  }
+  .sub{font-weight:300; color:#E9DFC9; text-shadow:0 1px 10px rgba(0,0,0,.7)}
+  .rule{width:42px; height:1px; margin:11px auto;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+  /* ١ — الاسم في القوس العلوي */
+  .a:before{content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg,rgba(7,10,17,.62),rgba(7,10,17,.16) 26%,transparent 44%)}
+  .a .blk{position:absolute; top:7.5%; inset-inline:0; text-align:center}
+  .a .name{display:block; font-size:40px}
+  .a .sub{display:block; font-size:10.5px}
+
+  /* ٢ — الاسم على الكتاب */
+  .b:after{content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg,transparent 54%,rgba(8,11,18,.5) 71%,rgba(8,11,18,.88) 93%)}
+  .b .blk{position:absolute; bottom:7.5%; inset-inline:0; text-align:center}
+  .b .name{display:block; font-size:37px; color:#FFF3DC}
+  .b .sub{display:block; font-size:10.5px; color:#E3D6BD; margin-top:5px}
+
+  /* ٣ — علامة صغيرة فوق يمين والاسم تحتها */
+  .c:before{content:""; position:absolute; inset:0;
+    background:radial-gradient(120% 58% at 100% 0%,rgba(7,10,17,.62),transparent 62%)}
+  .c .lock{position:absolute; top:4.2%; right:5%; text-align:center}
+  .c .lock svg{display:block; margin:0 auto}
+  .c .name{display:block; font-size:16px; margin-top:5px}
+  .c .sub{display:block; font-size:7.5px; margin-top:3px; opacity:.92}
+
+  .cap{display:flex; gap:9px; align-items:flex-start; margin-top:11px}
+  .num{flex:0 0 auto; width:24px; height:24px; border-radius:50%;
+    border:1px solid rgba(245,201,123,.45); color:var(--gold);
+    font-size:12px; font-weight:700; display:grid; place-items:center}
+  .cap b{display:block; font-size:12.5px; font-weight:600; color:#F2EFE8}
+  .cap span{display:block; font-size:11px; font-weight:300; color:#8E9AAD; line-height:1.75; margin-top:2px}
+  .foot{margin-top:18px; font-size:11.5px; font-weight:300; color:#7E8A9C}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>الاسم جوه الصورة — ٣ توزيعات</h1>
+    <p>الصورة زي ما هي. اللي اتضاف: الاسم والشعار بس.</p>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="shot a">
+        <img src="brand/photo.jpg" alt="" />
+        <div class="blk">
+          <span class="name">في حضرته</span>
+          <div class="rule"></div>
+          <span class="sub">قراءة الكتاب المقدس في سنة</span>
+        </div>
+      </div>
+      <div class="cap"><div class="num">١</div><div><b>الاسم في القوس العلوي</b><span>أهدى توزيع. الاسم في الفراغ الغامق فوق، والعين تنزل على الأيقونة والشمع بعده.</span></div></div>
+    </div>
+
+    <div class="card">
+      <div class="shot b">
+        <img src="brand/photo.jpg" alt="" />
+        <div class="blk">
+          <span class="name">في حضرته</span>
+          <span class="sub">قراءة الكتاب المقدس في سنة</span>
+        </div>
+      </div>
+      <div class="cap"><div class="num">٢</div><div><b>الاسم على الكتاب</b><span>الاسم تحت على الكتاب المفتوح، مع تعتيم خفيف تحته عشان يقرا. الصورة بتبدأ من تحت.</span></div></div>
+    </div>
+
+    <div class="card">
+      <div class="shot c">
+        <img src="brand/photo.jpg" alt="" />
+        <div class="lock">
+          <svg width="42" height="46" viewBox="0 0 44 48" fill="none" stroke="#F5C97B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3c7 5 11 12 11 20v21H11V23C11 15 15 8 22 3Z"/><path d="M22 16c3 3.2 4.6 6.4 4.6 9.6 0 3.4-2 6-4.6 7.6-2.6-1.6-4.6-4.2-4.6-7.6C17.4 22.4 19 19.2 22 16Z" fill="rgba(245,201,123,.18)"/><path d="M16 40h12"/></svg>
+          <span class="name">في حضرته</span>
+          <span class="sub">قراءة الكتاب المقدس في سنة</span>
+        </div>
+      </div>
+      <div class="cap"><div class="num">٣</div><div><b>علامة صغيرة فوق يمين</b><span>العلامة صغيرة في الركن والاسم تحتها. أنضف حاجة للأيقونة ولينك المشاركة.</span></div></div>
+    </div>
+
+  </div>
+
+  <div class="foot">الاسم بـ Noto Kufi Arabic 700، والسطر الصغير بوزن 300. الصورة بنسبة ٤:٥ — للينك المشاركة هتتقص ١٢٠٠×٦٣٠.</div>
+</div>
+</body>
+</html>

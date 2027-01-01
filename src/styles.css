@@ -1222,8 +1222,8 @@ body {
 .wk-logo{flex:0 0 auto;color:var(--cin-light);display:grid;place-items:center}
 .wk-brand b{display:block;font-family:var(--font-verse);font-size:21px;line-height:1.25;
   background:linear-gradient(180deg,#FFEAC4,#E5B76C);-webkit-background-clip:text;background-clip:text;color:transparent}
-.wk-brand em{display:block;font-size:9.5px;font-weight:300;color:#8E9AAD;font-style:normal;margin-top:1px}
-.wk{margin:14px 0 0;border-radius:14px;background:rgba(27,34,51,.55);border:1px solid rgba(255,255,255,.09);
+.wk-brand em{display:block;font-size:10px;font-weight:400;color:#ADB6C6;font-style:normal;margin-top:1px}
+.wk{margin:14px 0 0;border-radius:14px;background:rgba(34,43,63,.58);border:1px solid rgba(255,255,255,.12);
   overflow:hidden}
 .wk.is-current{border-color:rgba(245,201,123,.35);box-shadow:inset 0 1px 0 rgba(245,201,123,.28),0 12px 28px rgba(8,12,20,.35)}
 .wk-head{display:flex;align-items:center;gap:11px;padding:13px 14px;cursor:pointer;list-style:none}
@@ -1231,7 +1231,7 @@ body {
 .wk-num{font-family:var(--display);font-size:30px;font-weight:700;line-height:1;color:var(--cin-light-2);min-width:34px}
 .wk-meta{flex:1;min-width:0}
 .wk-meta b{display:block;font-size:13px;font-weight:600;color:#F5F1E8}
-.wk-meta em{display:block;font-size:9.5px;font-weight:300;color:#8E9AAD;font-style:normal;margin-top:2px}
+.wk-meta em{display:block;font-size:10px;font-weight:400;color:#A6B0C1;font-style:normal;margin-top:2px}
 .wk-state{flex:0 0 auto;font-size:9.5px;font-weight:700;padding:4px 9px;border-radius:999px;
   border:1px solid rgba(255,255,255,.12);color:#8E9AAD}
 .wk-state.is-done{background:rgba(166,72,83,.16);border-color:rgba(166,72,83,.45);color:#E9A0A7}
@@ -1242,11 +1242,11 @@ body {
   font-size:11px;font-weight:700;color:#241B0C;background:linear-gradient(180deg,#FFDFA2,#F2C173)}
 .wk-dt{flex:1;min-width:0}
 .wk-dt b{display:block;font-size:12px;font-weight:600}
-.wk-dt em{display:block;font-size:9px;font-weight:300;color:#8E9AAD;font-style:normal;margin-top:1px}
+.wk-dt em{display:block;font-size:9.5px;font-weight:400;color:#9EA8B9;font-style:normal;margin-top:1px}
 .wk-st{flex:0 0 auto;font-size:9px;font-weight:700;padding:4px 8px;border-radius:999px}
 .wk-st.is-done{background:rgba(166,72,83,.16);color:#E9A0A7;border:1px solid rgba(166,72,83,.45)}
 .wk-st.is-now{background:rgba(245,201,123,.16);color:var(--cin-light);border:1px solid rgba(245,201,123,.45)}
-.wk-st.is-soon{color:#6F7A8C;border:1px dashed rgba(255,255,255,.14)}
+.wk-st.is-soon{color:#93A0B3;border:1px dashed rgba(255,255,255,.22)}
 
 /* ===== صفحات الأسئلة والإجابات على نفس الهوية الجديدة ===== */
 .darb-app{
@@ -1273,3 +1273,7 @@ body {
 .darb-app > .wk-top, .darb-app > .darb-top, .darb-app > .darb-tabs{position:relative; z-index:50}
 .cin-page:before, .cin-page:after{z-index:0}
 .cin-wrap{position:relative; z-index:2}
+
+.wk:not(.is-current):not([open]) .wk-head{background:rgba(255,255,255,.045)}
+.wk:not(.is-current):not([open]) .wk-num{color:#B9C3D2}
+.wk:not([open]) .wk-head:hover{background:rgba(255,255,255,.07)}

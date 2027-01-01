@@ -125,7 +125,7 @@ function TopBar() {
 
 function CinHeader() {
     return <header className="wk-top">
-        <span className="wk-logo"><Medal kind="scroll" size={30} /></span>
+        {/* الشعار بيتحط هنا لما يوصل الملف — مفيش أيقونة مؤقتة */}
         <span className="wk-brand"><b>في حضرته</b><em>سنة تعيشها معاه · عيلة البطاركة</em></span>
     </header>;
 }
@@ -468,7 +468,7 @@ function Question() {
         <section className="darb-hero is-compact">
             <p className="darb-eyebrow">الأسبوع الأول</p>
             <h1>سؤالين الأسبوع</h1>
-            <p className="darb-sub">مبنيين على قراية الأسبوع وتفسيرها. مفيش درجات.</p>
+            <p className="darb-sub">مبنيين على قراية الأسبوع. مفيش درجات.</p>
         </section>
 
         <p className="darb-field-note">بتجاوب باسم: <strong>{profile?.name ?? '—'}</strong></p>

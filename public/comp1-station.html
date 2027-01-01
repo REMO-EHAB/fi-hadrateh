@@ -128,6 +128,30 @@ h2{font-size:33px}
 .pbtn{display:inline-block;margin-top:4px;font-size:13.5px;font-weight:700;color:var(--light);
   border-bottom:1px solid rgba(245,201,123,.45);padding-bottom:2px}
 .pals.s{margin:18px 0 0;padding-top:16px;border:0;border-top:1px solid rgba(255,255,255,.12);border-radius:0;background:none}
+.cl{display:inline-flex;align-items:center;flex:0 0 auto}
+.cl .av{border:2px solid #1D2434}
+.av.b{background:linear-gradient(180deg,#D79A6E,#B5764F)}
+.av.c{background:linear-gradient(180deg,#AEB183,#8A8E63)}
+.av.d{background:linear-gradient(180deg,#C9C3B4,#9C978A)}
+.more{display:inline-flex;align-items:center;justify-content:center;min-width:27px;height:27px;padding:0 6px;
+  border-radius:999px;background:#242C3D;border:1px solid rgba(255,255,255,.18);font-size:11px;font-weight:700;color:var(--text-2);margin-right:-9px}
+.ptxt{font-size:13.5px;color:var(--text-2)}
+.ptxt b{color:var(--text);font-weight:700}
+.pr.tap{text-decoration:none}
+.sheet{position:fixed;inset:0;z-index:30;display:none}
+.sheet:target{display:flex;align-items:flex-end}
+.sh-bd{position:absolute;inset:0;background:rgba(6,9,16,.62)}
+.sh-card{position:relative;width:100%;max-width:390px;margin:0 auto;background:#1A2130;border:1px solid rgba(255,255,255,.14);
+  border-radius:20px 20px 0 0;padding:18px 16px 26px;box-shadow:0 -12px 40px rgba(4,8,16,.6);
+  max-height:78vh;overflow:auto}
+.sh-top{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sh-top b{flex:1;font-family:var(--display);font-size:15px;font-weight:700}
+.sh-top .x{font-size:12.5px;color:var(--text-3);font-weight:600}
+.nm{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:14px}
+.nm span:nth-child(2){flex:1}
+.nm em{font-style:normal;font-size:11.5px;color:var(--text-3)}
+.more-row{justify-content:center;color:var(--text-3);font-size:12.5px;border-bottom:0}
+
 
 
 </style>
@@ -148,9 +172,22 @@ h2{font-size:33px}
     <div class="chips"><span class="chip num">31 آية</span><span class="chip">التوراة</span><span class="chip">الأسبوع الأول</span></div>
     <a class="book" href="#">اقرا من كتابك ↗</a>
     <div class="pals s">
-      <p class="ph">مريم ويوسف قرأوا المحطة دي</p>
-      <div class="pr"><span class="av">م</span><span class="av">ي</span><span>اقرا نفس القراية معاهم</span></div>
+      <p class="ph">اللي خلّصوا المحطة دي</p>
+      <a class="pr tap" href="#sheet"><span class="cl"><span class="av">م</span><span class="av b">ي</span><span class="av c">ك</span><span class="av d">ن</span><span class="more num">+10</span></span>
+        <span class="ptxt"><b class="num">14</b> خلّصوا · دوس تشوف الأسماء</span></a>
       <a class="pbtn" href="#">ابعت المحطة لصاحبك ↗</a>
+    </div>
+    <div class="sheet" id="sheet">
+      <a class="sh-bd" href="#"></a>
+      <div class="sh-card">
+        <div class="sh-top"><b>اللي خلّصوا المحطة دي</b><a class="x" href="#">اقفل</a></div>
+        <div class="nm"><span class="av">م</span><span>مريم فؤاد</span><em class="num">النهارده 9:40 م</em></div>
+        <div class="nm"><span class="av b">ي</span><span>يوسف سمير</span><em class="num">النهارده 8:15 م</em></div>
+        <div class="nm"><span class="av c">ك</span><span>كيرلس منير</span><em class="num">إمبارح 11:05 م</em></div>
+        <div class="nm"><span class="av d">ن</span><span>نرمين عادل</span><em class="num">إمبارح 7:20 م</em></div>
+        <div class="nm"><span class="av">م</span><span>مينا رفعت</span><em class="num">إمبارح 6:02 م</em></div>
+        <div class="nm more-row"><span>و10 كمان</span></div>
+      </div>
     </div>
 
   </div>

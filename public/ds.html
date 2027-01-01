@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>design system · في حضرته</title>
+<link rel="stylesheet" href="fonts/gf/gf.css">
+<style>
+/* ===== tokens ===== */
+:root{
+  --r-xs:6px; --r-sm:10px; --r-md:14px; --r-lg:20px; --r-pill:999px;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px;
+  --fs-display:34px; --fs-h1:26px; --fs-h2:19px; --fs-body:13.5px; --fs-sm:12px; --fs-xs:10.5px;
+  --ease:cubic-bezier(.22,.61,.36,1); --dur:.22s;
+  --font-display:'Alexandria',sans-serif; --font-text:'IBM Plex Sans Arabic',sans-serif;
+}
+.theme-jewel{
+  --bg:#111A2E; --bg-2:#1B2A4A;
+  --grad:radial-gradient(90% 70% at 88% 4%, rgba(64,231,205,.55), transparent 58%),
+         radial-gradient(90% 70% at 6% 96%, rgba(255,86,142,.42), transparent 58%),
+         radial-gradient(70% 60% at 55% 45%, rgba(126,86,255,.45), transparent 65%),
+         linear-gradient(140deg,#1A5A6E 0%,#274C8C 45%,#5A2E8F 100%);
+  --surface:rgba(255,255,255,.07); --surface-2:rgba(255,255,255,.12);
+  --stroke:rgba(255,255,255,.18); --stroke-2:rgba(255,255,255,.32);
+  --text:#F4F6FF; --text-2:#B9C3E2; --text-3:#8A96BE;
+  --accent:#9B3F48; --accent-2:#C24E5A; --accent-ink:#FFF6F6;
+  --mint:#40E7CD; --pink:#FF568E;
+  --focus:0 0 0 3px rgba(64,231,205,.35);
+}
+.theme-light{
+  --bg:#EEF0FF; --bg-2:#F7F8FF;
+  --grad:radial-gradient(110% 80% at 92% 0%, rgba(255,107,90,.5), transparent 55%),
+         radial-gradient(110% 90% at 0% 100%, rgba(47,155,255,.5), transparent 55%),
+         linear-gradient(140deg,#EDE7FF 0%,#DCEBFF 46%,#FFE7E1 100%);
+  --surface:rgba(255,255,255,.55); --surface-2:rgba(255,255,255,.78);
+  --stroke:rgba(28,32,64,.12); --stroke-2:rgba(28,32,64,.2);
+  --text:#171B33; --text-2:#4B5273; --text-3:#7C83A3;
+  --accent:#9B3F48; --accent-2:#B84B57; --accent-ink:#FFF6F6;
+  --mint:#12A594; --pink:#E8467C;
+  --focus:0 0 0 3px rgba(47,155,255,.3);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font-text);color:var(--text);background:#0A0F1C;padding:26px 18px 70px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+.eyebrow{font-size:var(--fs-xs);letter-spacing:.2em;color:#7C86A8;margin:0 0 8px}
+h1.page{font-family:var(--font-display);font-size:24px;margin:0 0 26px;font-weight:700}
+.block{border-radius:22px;padding:24px;margin-bottom:22px;position:relative;overflow:hidden}
+.block.jewel{background:var(--grad);background-color:#1A5A6E}
+.block.light{background:linear-gradient(140deg,#EDE7FF 0%,#DCEBFF 46%,#FFE7E1 100%)}
+.block.jewel{--bg:#111A2E}
+.tname{font-family:var(--font-display);font-size:13px;letter-spacing:.06em;margin:0 0 18px;opacity:.9}
+.jewel .tname{color:#EAF2FF}.light .tname{color:#2A3050}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+.label{font-size:var(--fs-xs);letter-spacing:.14em;opacity:.7;margin:0 0 10px}
+
+/* ===== buttons ===== */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:var(--font-text);font-size:var(--fs-sm);font-weight:600;letter-spacing:.01em;
+  padding:11px 20px;border-radius:var(--r-sm);border:1px solid transparent;cursor:pointer;
+  transition:transform var(--dur) var(--ease),background var(--dur) var(--ease),box-shadow var(--dur) var(--ease),border-color var(--dur) var(--ease),color var(--dur) var(--ease);
+  will-change:transform}
+.btn:active{transform:translateY(1px) scale(.985)}
+.btn-primary{background:var(--accent);color:var(--accent-ink);border-color:rgba(255,255,255,.16);
+  box-shadow:0 8px 22px rgba(155,63,72,.35), inset 0 1px 0 rgba(255,255,255,.22)}
+.btn-primary:hover{background:var(--accent-2);box-shadow:0 12px 28px rgba(155,63,72,.45), inset 0 1px 0 rgba(255,255,255,.28)}
+.btn-secondary{background:var(--surface);color:var(--text);border-color:var(--stroke-2);backdrop-filter:blur(10px)}
+.btn-secondary:hover{background:var(--surface-2);border-color:rgba(255,255,255,.5)}
+.btn-ghost{background:transparent;color:var(--text-2);border-color:var(--stroke)}
+.btn-ghost:hover{color:var(--text);border-color:var(--stroke-2);background:var(--surface)}
+.btn:focus-visible{outline:none;box-shadow:var(--focus)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
+.btn.is-loading{color:transparent;pointer-events:none}
+.btn.is-loading::after{content:'';position:absolute;width:15px;height:15px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.btn-lg{padding:14px 26px;font-size:var(--fs-body);border-radius:var(--r-md)}
+
+/* ===== fields ===== */
+.field{display:flex;flex-direction:column;gap:7px;min-width:210px;flex:1}
+.field label{font-size:var(--fs-xs);letter-spacing:.12em;color:var(--text-3)}
+.field input{font-family:var(--font-text);font-size:var(--fs-body);color:var(--text);
+  background:var(--surface);border:1px solid var(--stroke);border-radius:var(--r-sm);
+  padding:12px 14px;transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),background var(--dur) var(--ease)}
+.field input::placeholder{color:var(--text-3)}
+.field input:hover{border-color:var(--stroke-2)}
+.field input:focus{outline:none;border-color:var(--mint);box-shadow:var(--focus);background:var(--surface-2)}
+.field.is-error input{border-color:var(--pink);box-shadow:0 0 0 3px rgba(255,86,142,.22)}
+.field .hint{font-size:var(--fs-xs);color:var(--text-3)}
+.field.is-error .hint{color:var(--pink)}
+
+/* ===== glass card ===== */
+.glass{border-radius:var(--r-lg);padding:20px;background:var(--surface);border:1px solid var(--stroke);
+  backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);
+  box-shadow:0 18px 40px rgba(6,10,26,.28), inset 0 1px 0 rgba(255,255,255,.18);
+  transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.glass:hover{transform:translateY(-2px);box-shadow:0 24px 50px rgba(6,10,26,.34), inset 0 1px 0 rgba(255,255,255,.24);border-color:var(--stroke-2)}
+.glass h3{font-family:var(--font-display);font-size:17px;margin:0 0 6px}
+.glass p{margin:0;font-size:var(--fs-sm);color:var(--text-2);line-height:1.8}
+.glass .num{font-family:var(--font-display);font-size:30px;color:#fff;letter-spacing:.01em;font-variant-numeric:tabular-nums;margin:0 0 4px}
+.light .glass .num{color:#171B33}
+.glass .num em{font-style:normal;font-family:var(--font-text);font-size:12px;color:var(--text-3)}
+
+/* ===== segmented + chip ===== */
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:var(--r-pill);background:var(--surface);border:1px solid var(--stroke)}
+.seg button{font-family:var(--font-text);font-size:var(--fs-sm);font-weight:600;color:var(--text-2);
+  background:transparent;border:0;padding:8px 16px;border-radius:var(--r-pill);cursor:pointer;
+  transition:background var(--dur) var(--ease),color var(--dur) var(--ease)}
+.seg button.is-on{background:var(--surface-2);color:var(--text);box-shadow:0 4px 12px rgba(0,0,0,.14)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-xs);font-weight:600;letter-spacing:.04em;
+  padding:5px 11px;border-radius:var(--r-pill);background:var(--surface);border:1px solid var(--stroke);color:var(--text-2)}
+.chip .dot{width:6px;height:6px;border-radius:50%;background:var(--mint)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">في حضرته · design system</p>
+  <h1 class="page">الكومبوننتس · نفس الحاجة على الثيمين</h1>
+
+  <section class="block jewel theme-jewel">
+    <p class="tname">الثيم ١ · مشبع احتفالي</p>
+    <p class="label">أزرار وحالاتها</p>
+    <div class="row">
+      <button class="btn btn-primary">ابدأ قراية اليوم</button>
+      <button class="btn btn-secondary">الأسئلة</button>
+      <button class="btn btn-ghost">تخطّي</button>
+      <button class="btn btn-primary is-loading">جاري الحفظ</button>
+      <button class="btn btn-primary" disabled>مقفول</button>
+    </div>
+    <p class="label">حقول</p>
+    <div class="row">
+      <div class="field"><label>رقم الموبايل</label><input placeholder="01xxxxxxxxx"></div>
+      <div class="field"><label>الباسورد</label><input type="password" value="123456"></div>
+      <div class="field is-error"><label>كود التحقق</label><input value="12"><span class="hint">الكود ناقص رقم</span></div>
+    </div>
+    <p class="label">كارت قزاز + عدّاد</p>
+    <div class="grid2">
+      <div class="glass"><p class="num">٠ <em>من ٣٦٥</em></p><h3>تقدّمك في السنة</h3><p>٢١ جزء خلصوا من أصل ٣٦٥.</p></div>
+      <div class="glass"><p class="num">٤ <em>أيام متتالية</em></p><h3>اليوم الرابع</h3><p>كمّل النهارده وقفل الأسبوع الأول.</p></div>
+    </div>
+    <div class="row" style="margin-top:16px">
+      <div class="seg"><button class="is-on">القراية</button><button>التفسير</button><button>السؤال</button></div>
+      <span class="chip"><i class="dot"></i>الإنجيل</span>
+      <span class="chip">مزامير</span>
+    </div>
+  </section>
+
+  <section class="block light theme-light">
+    <p class="tname">الثيم ٢ · فاتح ملوّن</p>
+    <p class="label">أزرار وحالاتها</p>
+    <div class="row">
+      <button class="btn btn-primary">ابدأ قراية اليوم</button>
+      <button class="btn btn-secondary">الأسئلة</button>
+      <button class="btn btn-ghost">تخطّي</button>
+      <button class="btn btn-primary is-loading">جاري الحفظ</button>
+      <button class="btn btn-primary" disabled>مقفول</button>
+    </div>
+    <p class="label">حقول</p>
+    <div class="row">
+      <div class="field"><label>رقم الموبايل</label><input placeholder="01xxxxxxxxx"></div>
+      <div class="field"><label>الباسورد</label><input type="password" value="123456"></div>
+      <div class="field is-error"><label>كود التحقق</label><input value="12"><span class="hint">الكود ناقص رقم</span></div>
+    </div>
+    <p class="label">كارت قزاز + عدّاد</p>
+    <div class="grid2">
+      <div class="glass"><p class="num">٠ <em>من ٣٦٥</em></p><h3>تقدّمك في السنة</h3><p>٢١ جزء خلصوا من أصل ٣٦٥.</p></div>
+      <div class="glass"><p class="num">٤ <em>أيام متتالية</em></p><h3>اليوم الرابع</h3><p>كمّل النهارده وقفل الأسبوع الأول.</p></div>
+    </div>
+    <div class="row" style="margin-top:16px">
+      <div class="seg"><button class="is-on">القراية</button><button>التفسير</button><button>السؤال</button></div>
+      <span class="chip"><i class="dot"></i>الإنجيل</span>
+      <span class="chip">مزامير</span>
+    </div>
+  </section>
+</div>
+</body>
+</html>

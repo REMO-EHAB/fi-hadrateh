@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>في حضرته — قراءة الكتاب المقدس في سنة</title>
+<link rel="stylesheet" href="fonts/gf/gf.css" />
+<style>
+  :root{
+    --bg:#141A2C; --bg-2:#1A2136; --card:#1B2233;
+    --gold:#F5C97B; --gold-2:#FFD9A0; --on-gold:#241B0C;
+    --text:#F2EFE8; --text-2:#C3C8D2; --text-3:#8E9AAD;
+    --line:rgba(255,255,255,.12);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0; background:var(--bg)}
+  body{
+    font-family:'Noto Kufi Arabic',system-ui,sans-serif;
+    color:var(--text); -webkit-font-smoothing:antialiased;
+  }
+  .screen{
+    position:relative; max-width:430px; margin:0 auto; min-height:100vh;
+    background:
+      radial-gradient(120% 46% at 50% -6%, rgba(255,217,160,.13), transparent 62%),
+      linear-gradient(180deg,#1A2136 0%, #171E31 46%, #141A2C 100%);
+    overflow:hidden;
+  }
+
+  /* ===== الهيرو: الصورة بتهبط في الأرضية ===== */
+  .hero{position:relative; height:56vh; min-height:400px; overflow:hidden}
+  .hero img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 34%}
+  .hero .scrim{position:absolute; inset:0;
+    background:
+      radial-gradient(78% 40% at 50% 6%, rgba(255,217,160,.10), transparent 66%),
+      linear-gradient(180deg, rgba(9,12,20,.42) 0%, rgba(9,12,20,.06) 30%, rgba(9,12,20,.10) 58%, rgba(20,26,44,.72) 88%, var(--bg) 100%)}
+  .id{position:absolute; top:8.5%; inset-inline:0; text-align:center}
+  .id .nm{display:block; font-size:45px; font-weight:700; line-height:1.05; color:var(--gold-2);
+    text-shadow:0 2px 20px rgba(0,0,0,.6), 0 0 46px rgba(245,201,123,.18)}
+  .id .rule{width:44px; height:1px; margin:12px auto;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .id .tag{display:block; font-size:11.5px; font-weight:300; color:#EDE2CB; text-shadow:0 1px 10px rgba(0,0,0,.7)}
+
+  /* ===== الجسم ===== */
+  .body{position:relative; margin-top:-26px; padding:0 22px 26px}
+
+  .verse{text-align:center; padding:4px 2px 2px}
+  .verse .txt{
+    font-family:'Amiri',serif; font-size:25px; line-height:1.95; color:#F7E9CB;
+    text-shadow:0 1px 14px rgba(0,0,0,.35);
+  }
+  .verse .ref{display:block; margin-top:2px; font-size:10.5px; font-weight:300; color:var(--text-3)}
+
+  .go{
+    display:block; width:100%; margin-top:20px; border:0; cursor:pointer;
+    background:linear-gradient(180deg,#FFDFA2,#F2C173); color:var(--on-gold);
+    font-family:inherit; font-size:16.5px; font-weight:700;
+    padding:17px 18px; border-radius:14px;
+    box-shadow:0 10px 26px rgba(242,193,115,.20), inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .resume{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    width:100%; margin-top:11px; padding:15px 16px; text-decoration:none;
+    background:rgba(27,34,51,.72); border:1px solid var(--line); border-radius:14px;
+  }
+  .resume .t{font-size:13.5px; font-weight:400; color:var(--text)}
+  .resume .m{font-size:10.5px; font-weight:300; color:var(--text-3); margin-top:3px}
+  .resume .arw{flex:0 0 auto; width:26px; height:26px; border-radius:50%;
+    border:1px solid rgba(245,201,123,.4); color:var(--gold); display:grid; place-items:center; font-size:12px}
+
+  .meta{
+    display:flex; align-items:center; justify-content:center; gap:9px;
+    margin-top:20px; font-size:10.5px; font-weight:300; color:var(--text-3);
+  }
+  .meta i{width:3px; height:3px; border-radius:50%; background:rgba(255,255,255,.28); display:block}
+</style>
+</head>
+<body>
+<div class="screen">
+
+  <div class="hero">
+    <img src="brand/photo.jpg" alt="" />
+    <div class="scrim"></div>
+    <div class="id">
+      <span class="nm">في حضرته</span>
+      <div class="rule"></div>
+      <span class="tag">قراءة الكتاب المقدس في سنة</span>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="verse">
+      <span class="txt">«سِرَاجٌ لِرِجْلِي كَلاَمُكَ وَنُورٌ لِسَبِيلِي»</span>
+      <span class="ref">مزمور ١١٩:١٠٥</span>
+    </div>
+
+    <button class="go">ابدأ القراية</button>
+
+    <a class="resume" href="#">
+      <div>
+        <div class="t">كمّل من حيث وقفت</div>
+        <div class="m">الأسبوع ٣ · المحطة ٢</div>
+      </div>
+      <span class="arw">←</span>
+    </a>
+
+    <div class="meta">
+      <span>٥٢ أسبوع</span><i></i><span>١٥٦ محطة</span><i></i><span>سنة واحدة</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

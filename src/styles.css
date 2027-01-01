@@ -1101,7 +1101,7 @@ body {
 }
 .cin-page{
   background:
-    radial-gradient(120% 46% at 50% -6%, rgba(255,217,160,.15), rgba(247,208,143,.05) 44%, transparent 66%),
+    radial-gradient(120% 46% at 50% -6%, rgba(255,217,160,.12), rgba(247,208,143,.04) 44%, transparent 66%),
     linear-gradient(180deg, var(--cin-1) 0%, var(--cin-2) 46%, var(--cin-3) 100%);
   min-height:100vh; font-size:16px; line-height:1.9; padding:0 18px 46px; position:relative;
 }
@@ -1204,3 +1204,15 @@ body {
   display:flex;align-items:center;gap:12px}
 .cin-pts b{font-family:var(--display);font-size:24px;color:var(--cin-light-2);line-height:1}
 .cin-pts span{font-size:13.5px;color:#D3CDC2}
+
+/* ===== خلفية صورة الشمع، مموّهة ومخفّضة، والكروت إزاز فوقها ===== */
+.cin-page:before{
+  content:""; position:fixed; inset:-40px; z-index:0; pointer-events:none;
+  background:url('brand/photo.jpg') center 30%/cover no-repeat;
+  filter:blur(16px) saturate(.9) brightness(.40);
+}
+.cin-page:after{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:linear-gradient(180deg, rgba(22,29,48,.62) 0%, rgba(18,24,40,.78) 52%, rgba(14,18,30,.88) 100%);
+}
+.cin-wrap{position:relative; z-index:1}

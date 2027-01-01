@@ -1288,3 +1288,8 @@ body {
 
 .wk-day .wk-st{margin-inline-start:auto}
 .wk:not(.is-current) .wk-head{min-height:58px}
+
+.cin-done{display:block;width:100%;margin:22px 0 6px;padding:14px;border-radius:12px;cursor:pointer;
+  font-family:inherit;font-size:14px;font-weight:700;letter-spacing:0;
+  background:linear-gradient(180deg,#F7D79B,#E5B76C);color:#1B2233;border:1px solid rgba(245,201,123,.7)}
+.cin-done.is-done{background:rgba(245,201,123,.10);color:var(--cin-light);border:1px solid rgba(245,201,123,.45)}

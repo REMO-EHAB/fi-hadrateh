@@ -291,6 +291,8 @@ function StationPage() {
     const part = day.parts.find((p) => p.station === station) || day.parts[0];
     const c = COMMENTS[part.id];
     const [tab, setTab] = useState<'read' | 'comment' | 'quiz'>('read');
+    const { done, toggle } = useProgress();
+    const isDone = done.includes(part.id);
     const verses = useVerses(part);
     return <div className="cin-page">
         <div className="cin-wrap">
@@ -340,6 +342,9 @@ function StationPage() {
                     <div className="cin-pts"><b>0</b><span>لسه ما جاوبتش على أسئلة المحطة دي</span></div>
                 </div>
             </div> : null}
+            <button type="button" className={`cin-done${isDone ? ' is-done' : ''}`} onClick={() => toggle(part.id)}>
+                {isDone ? 'خلصتها ✓ · اضغط للتراجع' : 'خلصت المحطة دي'}
+            </button>
             <p className="cin-org">مسابقة الكتاب المقدس في سنة · عيلة البطاركة</p>
         </div>
     </div>;

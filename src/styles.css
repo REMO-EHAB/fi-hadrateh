@@ -774,3 +774,8 @@ body {
 /* اسم الموقع في البوابة: سطر واحد */
 .darb-gate h1 { font-size: 42px; white-space: nowrap; letter-spacing: 0; margin-top: 14px; }
 @media (max-width: 380px) { .darb-gate h1 { font-size: 38px; } }
+/* العدّادات: جملة واحدة بترتيب عربي واضح */
+.darb-ring span, .darb-daycard-count { direction: rtl; unicode-bidi: isolate; white-space: nowrap; }
+.darb-ring span { font-family: var(--ds-font-display); font-size: 15px; font-weight: 700; color: var(--darb-gold); }
+/* اسم الموقع: أميري عادي بيفضل سطر واحد مقروء */
+.darb-gate h1 { font-weight: 400; font-size: 44px; line-height: 1.35; }

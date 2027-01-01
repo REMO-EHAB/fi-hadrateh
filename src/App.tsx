@@ -79,7 +79,7 @@ function fmtRef(ref: string): string {
 
 function Ring({ done }: { done: number }) {
     return <div className="darb-ring" aria-label={`${ar(done)} من ${ar(TOTAL_PARTS)} جزء`}>
-        <span>{ar(done)}<em> من {ar(TOTAL_PARTS)}</em></span>
+        <span>{ar(done)} من {ar(TOTAL_PARTS)}</span>
     </div>;
 }
 
@@ -129,7 +129,7 @@ function Week() {
                             <strong>اليوم {ar(day.day)} · {day.wd}</strong>
                             <em>{DAY_DATES[day.day - 1]} ٢٠٢٧</em>
                         </span>
-                        <span className="darb-daycard-count">{ar(count)}<em> من {ar(3)}</em></span>
+                        <span className="darb-daycard-count">{ar(count)} من {ar(3)}</span>
                     </span>
                     <span className="darb-daycard-parts">
                         {day.parts.map((part) => <span key={part.id} className={`darb-line is-s${part.station}${done.includes(part.id) ? ' is-done' : ''}`}>

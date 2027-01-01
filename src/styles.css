@@ -762,3 +762,12 @@ body {
 .darb-line-sep { color: #BDB2A0; }
 /* سطر الكنز */
 .darb-treasure-label { color: var(--darb-primary); letter-spacing: .14em; font-size: 10px; }
+/* زر التعليم: مربع رفيع وكلمة، مش صندوق */
+.darb-check { border: 0; border-radius: 0; background: none; box-shadow: none; padding: 0; gap: 7px;
+    font-size: 11px; font-weight: 600; letter-spacing: .02em; color: var(--darb-ink2); }
+.darb-check:hover { color: var(--darb-primary); }
+.darb-check-box { width: 13px; height: 13px; border-radius: 1px; border: 1px solid rgba(36, 48, 68, 0.32); color: transparent; background: transparent; }
+.darb-check.is-done { border: 0; background: none; color: var(--darb-primary); }
+.darb-check.is-done .darb-check-box { background: var(--darb-primary); border-color: var(--darb-primary); color: #FFFDF7; }
+.darb-part-top { align-items: baseline; }
+.darb-part-top h2 { margin-inline-start: auto; }

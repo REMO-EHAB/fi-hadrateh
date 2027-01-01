@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent, ReactElement } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom';
-import { WEEK_DAYS } from './data/days';
+import { WEEK_DAYS, DAY_DATES } from './data/days';
 import { VERSES } from './data/verses';
 import { COMMENTS, Comment } from './data/commentary';
 import { SessionProvider, useSession } from './lib/session';
@@ -21,7 +21,6 @@ const TOTAL_DAYS = WEEK_DAYS.length;
 const WEEK_NO = 1;
 const TOTAL_WEEKS = 52;
 const STATION_NAMES = ['الإنجيل', 'التوراة', 'المزامير'];
-const DAY_DATES = ['2 يناير', '3 يناير', '4 يناير', '5 يناير', '6 يناير', '7 يناير', '8 يناير'];
 
 type Mcq = { id: string; type: 'mcq'; prompt: string; options: string[] };
 type Order = { id: string; type: 'order'; prompt: string; items: string[]; start: number[] };

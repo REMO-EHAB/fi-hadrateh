@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>في حضرته — الأسبوع 1</title>
+<link rel="stylesheet" href="fonts/gf/gf.css" />
+<style>
+  :root{--gold:#F5C97B;--gold2:#FFD9A0;--maroon:#A64853;--text:#F2EFE8;--t2:#C3C8D2;--t3:#8E9AAD;
+    --card:#1B2233;--line:rgba(255,255,255,.10)}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#141A2C;color:var(--text);font-family:'Noto Kufi Arabic',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .screen{max-width:430px;margin:0 auto;min-height:100vh;position:relative;
+    background:radial-gradient(120% 40% at 50% -4%,rgba(255,217,160,.14),transparent 62%),linear-gradient(180deg,#1A2136,#171E31 48%,#141A2C)}
+  /* هيدر */
+  header{display:flex;align-items:center;gap:10px;padding:14px 16px 12px;border-bottom:1px solid rgba(255,255,255,.08);
+    background:rgba(20,26,44,.72);backdrop-filter:blur(12px)}
+  header .lg{flex:0 0 auto;width:34px;height:37px;display:grid;place-items:center}
+  header .tt{flex:1;min-width:0}
+  header .nm{display:block;font-family:'Amiri';font-weight:700;font-size:20px;line-height:1.2;
+    background:linear-gradient(180deg,#FFEAC4,#E5B76C);-webkit-background-clip:text;background-clip:text;color:transparent}
+  header .sb{display:block;font-size:9.5px;font-weight:300;color:var(--t3);margin-top:1px}
+  header .wk{flex:0 0 auto;font-size:10px;font-weight:300;color:var(--t2);border:1px solid var(--line);
+    border-radius:999px;padding:6px 10px;background:rgba(255,255,255,.04)}
+  header .wk b{color:var(--gold);font-weight:700}
+  /* رقم الأسبوع */
+  .wknum{display:flex;align-items:flex-end;gap:12px;padding:22px 18px 0}
+  .wknum .n{font-family:'Noto Kufi Arabic';font-weight:700;font-size:52px;line-height:.9;color:var(--gold2);opacity:.95}
+  .wknum .lb{padding-bottom:4px}
+  .wknum .lb b{display:block;font-size:15px;font-weight:700}
+  .wknum .lb span{display:block;font-size:10.5px;font-weight:300;color:var(--t3);margin-top:3px}
+  .bar{margin:14px 18px 0;height:3px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden}
+  .bar i{display:block;height:100%;width:28%;background:linear-gradient(90deg,#E5B76C,#FFEAC4)}
+  .cnt{margin:8px 18px 0;font-size:10.5px;font-weight:300;color:var(--t3)}
+  /* أيام */
+  .days{padding:14px 16px 0}
+  .day{display:block;text-decoration:none;color:inherit;margin:0 0 9px;padding:13px 14px;border-radius:14px;
+    background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03) 60%),var(--card);
+    border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(245,201,123,.18)}
+  .day .top{display:flex;align-items:center;gap:9px}
+  .day .dn{flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+    font-size:12px;font-weight:700;color:#241B0C;background:linear-gradient(180deg,#FFDFA2,#F2C173)}
+  .day .dt{flex:1;min-width:0}
+  .day .dt b{display:block;font-size:13px;font-weight:600}
+  .day .dt span{display:block;font-size:9.5px;font-weight:300;color:var(--t3);margin-top:1px}
+  .day .st{flex:0 0 auto;font-size:9.5px;font-weight:700;padding:4px 9px;border-radius:999px}
+  .st.now{background:rgba(245,201,123,.16);color:var(--gold);border:1px solid rgba(245,201,123,.45)}
+  .st.done{background:rgba(166,72,83,.16);color:#E9A0A7;border:1px solid rgba(166,72,83,.45)}
+  .st.open{background:rgba(255,255,255,.05);color:var(--t3);border:1px solid var(--line)}
+  .day .refs{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+  .day .refs span{font-size:9.5px;font-weight:300;color:var(--t2);border:1px solid var(--line);
+    border-radius:999px;padding:3px 9px;background:rgba(255,255,255,.04)}
+  .org{margin:20px 0 0;padding:14px 0 24px;border-top:1px solid rgba(255,255,255,.07);
+    text-align:center;font-size:10.5px;font-weight:300;color:#8A94A6}
+</style></head><body>
+<div class="screen">
+  <header>
+    <span class="lg"><svg width="30" height="33" viewBox="0 0 44 48" fill="none" stroke="#F5C97B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3c7 5 11 12 11 20v21H11V23C11 15 15 8 22 3Z"/><path d="M22 16c3 3.2 4.6 6.4 4.6 9.6 0 3.4-2 6-4.6 7.6-2.6-1.6-4.6-4.2-4.6-7.6C17.4 22.4 19 19.2 22 16Z" fill="rgba(245,201,123,.18)"/></svg></span>
+    <span class="tt"><span class="nm">في حضرته</span><span class="sb">سنة تعيشها معاه · عيلة البطاركة</span></span>
+    <span class="wk">الأسبوع <b>1</b> من 52</span>
+  </header>
+
+  <div class="wknum">
+    <span class="n">1</span>
+    <span class="lb"><b>الأسبوع الأول</b><span>السبت 2 يناير إلى الجمعة 8 يناير</span></span>
+  </div>
+  <div class="bar"><i></i></div>
+  <div class="cnt">2 من 7 أيام خلصت · مفيش أي يوم بيقفل</div>
+
+  <div class="days">
+    <a class="day" href="#"><div class="top"><span class="dn">1</span><span class="dt"><b>السبت</b><span>2 يناير</span></span><span class="st done">خلصته ✓</span></div>
+      <div class="refs"><span>لوقا 1:1 إلى 25</span><span>تكوين 1 إلى 2</span><span>مزامير 1</span></div></a>
+    <a class="day" href="#"><div class="top"><span class="dn">2</span><span class="dt"><b>الأحد</b><span>3 يناير</span></span><span class="st done">خلصته ✓</span></div>
+      <div class="refs"><span>لوقا 1:26 إلى 56</span><span>تكوين 3 إلى 5</span><span>مزامير 2</span></div></a>
+    <a class="day" href="#"><div class="top"><span class="dn">3</span><span class="dt"><b>الاثنين</b><span>4 يناير</span></span><span class="st now">دورك</span></div>
+      <div class="refs"><span>لوقا 1:57 إلى 80</span><span>تكوين 6 إلى 7</span><span>مزامير 3</span></div></a>
+    <a class="day" href="#"><div class="top"><span class="dn">4</span><span class="dt"><b>الثلاثاء</b><span>5 يناير</span></span><span class="st open">مفتوح</span></div>
+      <div class="refs"><span>لوقا 2:1 إلى 20</span><span>تكوين 8 إلى 10</span><span>مزامير 4</span></div></a>
+    <a class="day" href="#"><div class="top"><span class="dn">5</span><span class="dt"><b>الأربعاء</b><span>6 يناير</span></span><span class="st open">مفتوح</span></div>
+      <div class="refs"><span>لوقا 2:21 إلى 52</span><span>تكوين 11</span><span>مزامير 5</span></div></a>
+    <a class="day" href="#"><div class="top"><span class="dn">6</span><span class="dt"><b>الخميس</b><span>7 يناير</span></span><span class="st open">مفتوح</span></div>
+      <div class="refs"><span>لوقا 3:1 إلى 20</span><span>تكوين 12</span><span>مزامير 6</span></div></a>
+    <a class="day" href="#"><div class="top"><span class="dn">7</span><span class="dt"><b>الجمعة</b><span>8 يناير</span></span><span class="st open">مفتوح</span></div>
+      <div class="refs"><span>لوقا 3:21 إلى 38</span><span>تكوين 13 إلى 14</span><span>مزامير 7</span></div></a>
+  </div>
+
+  <p class="org">مسابقة الكتاب المقدس في سنة · عيلة البطاركة</p>
+</div>
+</body></html>

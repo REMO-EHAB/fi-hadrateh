@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent, ReactElement } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { WEEK_DAYS } from './data/days';
+import { VERSES } from './data/verses';
 import { COMMENTS, Comment } from './data/commentary';
 import { SessionProvider, useSession } from './lib/session';
 import { supabase } from './lib/supabase';
@@ -289,10 +290,9 @@ function StationPage() {
             </div>
             {tab === 'read' ? <div className="cin-panel">
                 <p className="cin-lab">القراية</p>
-                <p className="cin-big">الأصحاح كامل</p>
-                <p className="cin-note">المرجع على الشاشة، والقراية من الكتاب اللي معاك.</p>
-                <div className="cin-chips"><span className="cin-chip">{STATION_NAMES[part.station - 1]}</span><span className="cin-chip">الأسبوع {ar(WEEK_NO)}</span></div>
-                <a className="cin-book" href="#book">اقرا من كتابك ↗</a>
+                {VERSES[part.id]
+                    ? <div className="cin-verse">{VERSES[part.id].map((v) => <p key={v.n}><span className="vn">{v.n}</span>{v.t}</p>)}</div>
+                    : <p className="cin-note">النص لسه مش مضاف للمحطة دي.</p>}
             </div> : null}
             {tab === 'comment' ? <div className="cin-panel">
                 <p className="cin-lab">الجزء ده بيتكلم عن إيه</p>

@@ -20,6 +20,8 @@ body{font-family:var(--body);font-size:15px;line-height:1.8;color:var(--text);-w
 .num{font-variant-numeric:tabular-nums}
 .grain{position:fixed;inset:0;background-image:var(--grain);background-size:120px;opacity:.02;mix-blend-mode:overlay;pointer-events:none;z-index:9}
 a{text-decoration:none;color:inherit}
+.medal{flex:0 0 auto;display:block}
+.medal circle,.medal path,.medal line,.medal rect{vector-effect:non-scaling-stroke}
 
 body{background:
   radial-gradient(90% 34% at 50% -6%, rgba(255,217,160,.30), rgba(245,201,123,.10) 42%, transparent 70%),
@@ -50,10 +52,9 @@ h1{font-family:var(--display);font-size:42px;line-height:1.12;margin:8px 0 0;fon
 .frame .ghost{position:absolute;left:-6px;bottom:-26px;font-family:var(--display);font-size:76px;font-weight:700;
   color:rgba(245,201,123,.10);line-height:1}
 .frame .top2{display:flex;align-items:center;gap:10px}
+.frame .mk{color:var(--light);opacity:.9;flex:0 0 auto}
 .frame .nm{font-family:var(--display);font-size:20px;font-weight:700;flex:1}
 .frame .rf{display:block;font-size:12.5px;color:var(--text-2);margin-top:4px;font-family:var(--body);font-weight:400}
-.dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3);flex:0 0 auto}
-.dot.on{background:var(--light);box-shadow:0 0 10px rgba(245,201,123,.6)}
 .stt{font-size:11px;font-weight:700;color:var(--text-3)}
 .stt.on{color:var(--light)}
 .hint{margin:12px 0 0;font-size:11.5px;color:var(--text-3)}
@@ -68,33 +69,40 @@ h1{font-family:var(--display);font-size:42px;line-height:1.12;margin:8px 0 0;fon
 /* station */
 .crumb{display:flex;gap:8px;align-items:center;font-size:11px;color:var(--text-3);padding:14px 0 0}
 .crumb b{color:var(--text-2)}
-.shero{margin:26px 0 0;position:relative;padding:26px 0 24px;border-radius:20px;overflow:hidden;
+.shero{margin:22px 0 0;position:relative;padding:22px 0 20px;border-radius:20px;overflow:hidden;
   background:radial-gradient(90% 120% at 50% -30%, rgba(245,201,123,.22), transparent 65%)}
-.shero .k{font-size:11.5px;color:var(--light);font-weight:600}
-h2{font-family:var(--display);font-size:36px;line-height:1.16;margin:8px 0 0;font-weight:700;
+.shero .k{font-size:11.5px;color:var(--light);font-weight:600;margin:0}
+.shero .row2{display:flex;align-items:center;gap:12px;margin-top:6px}
+.shero .mk{color:var(--light);filter:drop-shadow(0 0 14px rgba(245,201,123,.4))}
+h2{font-family:var(--display);font-size:33px;line-height:1.16;margin:0;font-weight:700;
   text-shadow:0 0 44px rgba(245,201,123,.22)}
-.tabs{display:flex;gap:6px;padding:5px;border-radius:14px;background:rgba(12,16,24,.6);
-  border:1px solid rgba(255,255,255,.1);margin:6px 0 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
-.tabs a{flex:1;text-align:center;padding:10px 4px;border-radius:10px;font-size:12.5px;font-weight:600;color:var(--text-3)}
-.tabs a.on{color:var(--text);background:linear-gradient(180deg,rgba(245,201,123,.24),rgba(245,201,123,.1));
+.sw{display:flex;gap:6px;padding:5px;border-radius:14px;background:rgba(12,16,24,.6);
+  border:1px solid rgba(255,255,255,.1);margin:8px 0 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.sw a{flex:1;text-align:center;padding:10px 4px;border-radius:10px;font-size:12.5px;font-weight:600;color:var(--text-3)}
+.sw a.on{color:var(--text);background:linear-gradient(180deg,rgba(245,201,123,.24),rgba(245,201,123,.1));
   box-shadow:inset 0 1px 0 rgba(255,217,160,.45), 0 0 20px rgba(245,201,123,.14)}
-.panel{margin:16px 0 0;padding:22px 18px;border-radius:20px;position:relative;overflow:hidden;
+.pnl{margin:14px 0 0;padding:20px 18px;border-radius:20px;position:relative;overflow:hidden;
   background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.012) 60%),rgba(19,25,37,.7);
   border:1px solid rgba(255,255,255,.11);box-shadow:inset 0 1px 0 rgba(245,201,123,.24), 0 16px 34px rgba(4,8,16,.38);
   backdrop-filter:blur(16px) saturate(112%)}
-.panel:before{content:"";position:absolute;top:0;right:0;left:0;height:1px;
+.pnl:before{content:"";position:absolute;top:0;right:0;left:0;height:1px;
   background:linear-gradient(90deg,transparent,rgba(255,217,160,.8),transparent)}
-.lab{font-size:10.5px;font-weight:700;color:var(--light)}
-.big{font-family:var(--display);font-size:25px;font-weight:700;line-height:1.35;margin:10px 0 0}
+.lab{font-size:10.5px;font-weight:700;color:var(--light);margin:0}
+.big{font-family:var(--display);font-size:24px;font-weight:700;line-height:1.35;margin:10px 0 0}
 .note{margin:12px 0 0;font-size:13px;color:var(--text-2);line-height:1.9}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 0}
 .chip{font-size:10.5px;color:var(--text-2);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:3px 10px;
   background:rgba(255,255,255,.04)}
-.done{display:block;width:100%;margin-top:18px;border-radius:10px;padding:13px;text-align:center;
+.book{display:block;width:100%;margin-top:16px;border-radius:10px;padding:13px;text-align:center;
   font-family:var(--body);font-size:13.5px;font-weight:700;color:#20160A;
   background:linear-gradient(180deg,var(--light-2),var(--light));border:1px solid rgba(255,255,255,.4);
   box-shadow:0 10px 26px rgba(245,201,123,.24)}
-.sec{margin:30px 0 0}
+.olist{margin:12px 0 0;padding:0;list-style:none;counter-reset:pt}
+.olist li{counter-increment:pt;position:relative;padding:0 24px 0 0;margin:0 0 11px;font-size:13px;color:var(--text-2);line-height:1.8}
+.olist li:before{content:counter(pt);position:absolute;right:0;top:0;font-family:var(--display);font-size:11px;color:var(--light)}
+.cmt{margin:16px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;color:var(--text-2);line-height:1.95}
+.cmt em{font-style:normal;color:var(--text-3);font-size:11px;display:block;margin-top:8px}
+.sec{margin:26px 0 0}
 .sec h3{margin:0 0 10px;font-family:var(--display);font-size:15px;font-weight:700;color:var(--text)}
 .q{display:block;padding:14px 16px;margin:0 0 8px;border-radius:12px;background:rgba(255,255,255,.045);
   border:1px solid rgba(255,255,255,.09)}
@@ -121,16 +129,16 @@ h2{font-family:var(--display);font-size:36px;line-height:1.16;margin:8px 0 0;fon
   <div class="beam">
   <div class="node done"><a class="frame" href="comp2-station.html">
     <span class="ghost num">01</span>
-    <div class="top2"><span class="dot on"></span><span class="nm">الإنجيل<span class="rf num">لوقا 1:1 إلى 25</span></span><span class="stt on">خلصته ✓</span></div>
+    <div class="top2"><span class="mk"><svg class="medal " width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="11" opacity=".55"/><path d="M9 8h9a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9"/><path d="M9 8H7a2 2 0 0 0-2 2v1h4"/><path d="M6.5 15.5h4"/><path d="M11 12h6M11 15h4"/></svg></span><span class="nm">الإنجيل<span class="rf num">لوقا 1:1 إلى 25</span></span><span class="stt on">خلصته ✓</span></div>
     
   </a></div>  <div class="node done"><a class="frame" href="comp2-station.html">
     <span class="ghost num">02</span>
-    <div class="top2"><span class="dot on"></span><span class="nm">التوراة<span class="rf num">تكوين 1 إلى 2</span></span><span class="stt on">خلصته ✓</span></div>
+    <div class="top2"><span class="mk"><svg class="medal " width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="11" opacity=".55"/><path d="M10 18v-7.5a2.5 2.5 0 0 0-5 0V18"/><path d="M15 18v-7.5a2.5 2.5 0 0 1 5 0V18"/><path d="M8 18h3M14 18h3"/><path d="M12.5 6v12"/></svg></span><span class="nm">التوراة<span class="rf num">تكوين 1 إلى 2</span></span><span class="stt on">خلصته ✓</span></div>
     
   </a></div>  <div class="node"><a class="frame" href="comp2-station.html">
     <span class="ghost num">03</span>
-    <div class="top2"><span class="dot"></span><span class="nm">المزامير<span class="rf num">مزامير 1</span></span><span class="stt">مفتوح</span></div>
-    <p class="hint">افتح المحطة واقرا، وبعدها التفسير السريع والملخص.</p>
+    <div class="top2"><span class="mk"><svg class="medal " width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="11" opacity=".55"/><path d="M8 18c0-6.5 3.5-11 10-11"/><path d="M8 18h10"/><path d="M8 18 18 7"/><path d="M11 15.6V9.8M14 12.8V8.6"/></svg></span><span class="nm">المزامير<span class="rf num">مزامير 1</span></span><span class="stt">مفتوح</span></div>
+    <p class="hint">افتح المحطة: قراية، تفسير، وبعدها اختبر نفسك.</p>
   </a></div>
   </div>
   <div class="closing">
@@ -140,5 +148,16 @@ h2{font-family:var(--display);font-size:36px;line-height:1.16;margin:8px 0 0;fon
   <a class="cta" href="comp2-station.html">كمّل اليوم · مزامير 1</a>
   <p class="foot">مفيش درجات · القراية من الكتاب اللي معاك</p>
 </div>
+<script>
+document.querySelectorAll('.sw a').forEach(function(a,i){
+  a.addEventListener('click',function(e){
+    e.preventDefault();
+    document.querySelectorAll('.sw a').forEach(function(x){x.classList.remove('on');});
+    a.classList.add('on');
+    document.querySelectorAll('.pnl').forEach(function(p,j){p.hidden = (j!==i);});
+    window.scrollTo(0,0);
+  });
+});
+</script>
 </body>
 </html>

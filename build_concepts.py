@@ -23,17 +23,51 @@ body{{font-family:var(--body);font-size:15px;line-height:1.8;color:var(--text);-
 .num{{font-variant-numeric:tabular-nums}}
 .grain{{position:fixed;inset:0;background-image:var(--grain);background-size:120px;opacity:.02;mix-blend-mode:overlay;pointer-events:none;z-index:9}}
 a{{text-decoration:none;color:inherit}}
+.medal{{flex:0 0 auto;display:block}}
+.medal circle,.medal path,.medal line,.medal rect{{vector-effect:non-scaling-stroke}}
 {css}
 </style>
 </head>
 <body>
 <div class="grain"></div>
 {body}
+<script>
+document.querySelectorAll('.sw a').forEach(function(a,i){{
+  a.addEventListener('click',function(e){{
+    e.preventDefault();
+    document.querySelectorAll('.sw a').forEach(function(x){{x.classList.remove('on');}});
+    a.classList.add('on');
+    document.querySelectorAll('.pnl').forEach(function(p,j){{p.hidden = (j!==i);}});
+    window.scrollTo(0,0);
+  }});
+}});
+</script>
 </body>
 </html>
 """
 
-# ---------------------------------------------------------------- concept 1: تحريري
+# ------------------------------------------------------------------ shared data
+STATIONS = [
+    ("01", "الإنجيل", "لوقا 1:1 إلى 25", "خلصته ✓", True, "scroll"),
+    ("02", "التوراة", "تكوين 1 إلى 2", "خلصته ✓", True, "tablets"),
+    ("03", "المزامير", "مزامير 1", "مفتوح", False, "harp"),
+]
+
+GLYPH = {
+    "scroll": '<path d="M9 8h9a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9"/><path d="M9 8H7a2 2 0 0 0-2 2v1h4"/>'
+              '<path d="M6.5 15.5h4"/><path d="M11 12h6M11 15h4"/>',
+    "tablets": '<path d="M10 18v-7.5a2.5 2.5 0 0 0-5 0V18"/><path d="M15 18v-7.5a2.5 2.5 0 0 1 5 0V18"/>'
+               '<path d="M8 18h3M14 18h3"/><path d="M12.5 6v12"/>',
+    "harp": '<path d="M8 18c0-6.5 3.5-11 10-11"/><path d="M8 18h10"/><path d="M8 18 18 7"/>'
+            '<path d="M11 15.6V9.8M14 12.8V8.6"/>',
+}
+
+def medal(kind, size=30, cls=""):
+    return (f'<svg class="medal {cls}" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" '
+            f'stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            f'<circle cx="12" cy="12" r="11" opacity=".55"/>{GLYPH[kind]}</svg>')
+
+# ------------------------------------------------------------------ concept 1: تحريري
 C1_CSS = """
 body{background:linear-gradient(180deg,#1D2434 0%,#171D2A 55%,#111621 100%)}
 .wrap{max-width:390px;margin:0 auto;padding:0 20px 44px}
@@ -45,16 +79,16 @@ body{background:linear-gradient(180deg,#1D2434 0%,#171D2A 55%,#111621 100%)}
 h1{font-family:var(--display);font-size:38px;line-height:1.18;margin:6px 0 0;font-weight:700}
 .sub{margin:10px 0 0;font-size:12.5px;color:var(--text-2)}
 .rule{height:1px;background:rgba(255,255,255,.13);margin:18px 0 0}
-.list{margin:0;padding:0;list-style:none}
 .row{display:block;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.11)}
 .row:last-child{border-bottom:0}
-.row .in{display:flex;align-items:baseline;gap:12px}
-.n{font-family:var(--display);font-size:15px;font-weight:700;color:var(--light);flex:0 0 auto;width:24px}
+.row .in{display:flex;align-items:center;gap:12px}
+.mk{color:var(--light);opacity:.85;flex:0 0 auto}
+.n{font-family:var(--display);font-size:11.5px;font-weight:700;color:var(--light);flex:0 0 auto;width:16px}
 .name{font-family:var(--display);font-size:19px;font-weight:700;flex:1;min-width:0}
 .ref{display:block;font-size:12.5px;color:var(--text-2);margin-top:2px;font-family:var(--body);font-weight:400}
 .st{font-size:11.5px;font-weight:700;color:var(--text-3);flex:0 0 auto}
 .st.on{color:var(--light)}
-.hint{margin:12px 0 0;font-size:12px;color:var(--text-3);padding-right:36px}
+.hint{margin:12px 0 0;font-size:12px;color:var(--text-3);padding-right:76px}
 .pull{margin:26px 0 0;padding:4px 14px 4px 0;border-right:2px solid rgba(245,201,123,.6)}
 .pull h3{margin:0;font-family:var(--display);font-size:14px;font-weight:700;color:var(--light-2)}
 .pull p{margin:8px 0 0;font-size:13px;color:var(--text-2);line-height:1.9}
@@ -65,20 +99,27 @@ h1{font-family:var(--display);font-size:38px;line-height:1.18;margin:6px 0 0;fon
 /* station */
 .crumb{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--text-3);padding:14px 0 0}
 .crumb b{color:var(--text-2);font-weight:600}
-.skick{margin:24px 0 0;font-size:11.5px;color:var(--light);font-weight:600}
-h2{font-family:var(--display);font-size:34px;line-height:1.2;margin:6px 0 0;font-weight:700}
-.tabs{display:flex;gap:22px;margin:22px 0 0;border-bottom:1px solid rgba(255,255,255,.14)}
-.tabs a{padding:0 0 11px;font-size:13px;font-weight:600;color:var(--text-3);position:relative}
-.tabs a.on{color:var(--text)}
-.tabs a.on:after{content:"";position:absolute;right:0;left:0;bottom:-1px;height:2px;background:var(--light)}
+.shead{display:flex;align-items:center;gap:12px;margin:22px 0 0}
+.shead .mk{color:var(--light)}
+h2{font-family:var(--display);font-size:31px;line-height:1.2;margin:0;font-weight:700}
+.shead .k{font-size:11.5px;color:var(--light);font-weight:600;margin:0}
+.sw{display:flex;gap:20px;margin:20px 0 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.sw a{padding:0 0 11px;font-size:13px;font-weight:600;color:var(--text-3);position:relative}
+.sw a.on{color:var(--text)}
+.sw a.on:after{content:"";position:absolute;right:0;left:0;bottom:-1px;height:2px;background:var(--light)}
 .lab{margin:24px 0 0;font-size:11px;font-weight:700;color:var(--light)}
 .big{font-family:var(--display);font-size:23px;font-weight:700;line-height:1.4;margin:8px 0 0}
 .note{margin:10px 0 0;font-size:13px;color:var(--text-2);line-height:1.9}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
 .chip{font-size:11px;color:var(--text-2);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:3px 10px}
-.done{display:block;width:100%;margin-top:20px;background:transparent;color:var(--light);border:1px solid rgba(245,201,123,.5);
+.book{display:block;width:100%;margin-top:18px;background:transparent;color:var(--light);border:1px solid rgba(245,201,123,.5);
   border-radius:8px;padding:13px;font-family:var(--body);font-size:13.5px;font-weight:700;text-align:center}
-.sec{margin:28px 0 0}
+.olist{margin:16px 0 0;padding:0;list-style:none;counter-reset:pt}
+.olist li{counter-increment:pt;position:relative;padding:0 26px 0 0;margin:0 0 12px;font-size:13px;color:var(--text-2);line-height:1.85}
+.olist li:before{content:counter(pt);position:absolute;right:0;top:1px;font-family:var(--display);font-size:11px;color:var(--light)}
+.cmt{margin:18px 0 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;color:var(--text-2);line-height:1.95}
+.cmt em{font-style:normal;color:var(--text-3);font-size:11.5px;display:block;margin-top:8px}
+.sec{margin:26px 0 0}
 .sec h3{margin:0 0 4px;font-family:var(--display);font-size:15px;font-weight:700;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.13)}
 .q{display:flex;align-items:baseline;gap:10px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)}
 .q .qn{font-family:var(--display);font-size:12px;color:var(--light);flex:0 0 auto}
@@ -91,13 +132,14 @@ h2{font-family:var(--display);font-size:34px;line-height:1.2;margin:6px 0 0;font
 
 def c1_day():
     rows = []
-    for num, name, ref, st, done in STATIONS:
+    for num, name, ref, st, done, kind in STATIONS:
         cls = "st on" if done else "st"
-        rows.append(f'<a class="row" href="comp1-station.html"><div class="in"><span class="n num">{num}</span>'
+        rows.append(f'<a class="row" href="comp1-station.html"><div class="in">'
+                    f'<span class="mk">{medal(kind, 26)}</span><span class="n num">{num}</span>'
                     f'<span class="name">{name}<span class="ref num">{ref}</span></span>'
                     f'<span class="{cls}">{st}</span></div></a>')
         if not done:
-            rows.append('<p class="hint">افتح المحطة واقرا، وبعدها التفسير السريع والملخص.</p>')
+            rows.append('<p class="hint">افتح المحطة: قراية، تفسير، وبعدها اختبر نفسك.</p>')
     return f"""<div class="wrap">
   <div class="mast"><b>في حضرته</b><span class="sp"></span><span class="num">الأسبوع 1 من 52</span></div>
   <p class="date">السبت · 2 يناير 2027</p>
@@ -114,29 +156,47 @@ def c1_day():
 </div>"""
 
 def c1_station():
-    return """<div class="wrap">
+    return f"""<div class="wrap">
   <div class="mast"><b>في حضرته</b><span class="sp"></span><span class="num">الأسبوع 1 من 52</span></div>
   <div class="crumb"><a href="comp1-day.html">→</a><span>اليوم الأول</span><span>·</span><b class="num">المحطة 1 من 3</b></div>
-  <p class="skick">الإنجيل</p>
-  <h2 class="num">لوقا 1:1 إلى 25</h2>
-  <div class="tabs"><a class="on" href="#">القراية</a><a href="#">تفسير سريع</a><a href="#">ملخص سريع</a></div>
-  <p class="lab">القراية من الكتاب</p>
-  <p class="big">اقرا الأصحاح من كتابك</p>
-  <p class="note">الموقع بيقولك المرجع بس، عشان القراية تبقى من الكتاب اللي معاك — مش من الشاشة.</p>
-  <div class="chips"><span class="chip num">25 آية</span><span class="chip">إنجيل</span><span class="chip">الأسبوع الأول</span></div>
-  <a class="done" href="#">علّم إنك خلصت القراية ✓</a>
-  <div class="sec">
-    <h3>أسئلة المحطة</h3>
-    <div class="q"><span class="qn num">1</span><span class="qt">إيه اللي طلبه زكريا من الرب؟</span><span class="qs">اختيار</span></div>
-    <div class="q"><span class="qn num">2</span><span class="qt">رتّب الأحداث زي ما جت في الأصحاح</span><span class="qs">ترتيب</span></div>
+  <div class="shead"><span class="mk">{medal('scroll', 34)}</span><div><p class="k">الإنجيل</p><h2 class="num">لوقا 1:1 إلى 25</h2></div></div>
+
+  <div class="sw"><a class="on" href="#">القراية</a><a href="#">التفسير</a><a href="#">اختبر نفسك</a></div>
+
+  <div class="pnl">
+    <p class="lab">القراية</p>
+    <p class="big">الأصحاح الأول كامل</p>
+    <p class="note">من أول الآية لآخرها. المرجع بس على الشاشة، والقراية من الكتاب اللي معاك.</p>
+    <div class="chips"><span class="chip num">25 آية</span><span class="chip">إنجيل</span><span class="chip">الأسبوع الأول</span></div>
+    <a class="book" href="#">اقرا من كتابك ↗</a>
   </div>
-  <div class="sec">
-    <h3>النقط</h3>
-    <div class="pts"><b class="num">0</b><span>لسه ما جاوبتش على أسئلة المحطة دي</span></div>
+
+  <div class="pnl" hidden>
+    <p class="lab">الملخص</p>
+    <ol class="olist">
+      <li>لوقا بيكتب لمعلّم اسمه ثاوفيلس، عشان يتأكد من الحق اللي اتعلّمه.</li>
+      <li>زكريا وإليصابات كبار في السن، وماشيين في وصايا الرب بلا لوم.</li>
+      <li>جبرائيل بيبلّغ زكريا إنه هيبقى أب ليوحنا، وزكريا بيطلب علامة.</li>
+    </ol>
+    <p class="cmt">الأصحاح بيفتح في الهيكل: كاهن بيقدّم بخور، والشعب بيصلّي برّه في نفس الوقت. الوعد جه في لحظة عبادة عادية، والعلامة كانت صمت تسعة شهور.
+      <em>تفسير مختصر · 3 نقط</em></p>
+  </div>
+
+  <div class="pnl" hidden>
+    <div class="sec">
+      <h3>أسئلة المحطة</h3>
+      <div class="q"><span class="qn num">1</span><span class="qt">إيه اللي طلبه زكريا من الرب؟</span><span class="qs">اختيار</span></div>
+      <div class="q"><span class="qn num">2</span><span class="qt">رتّب الأحداث زي ما جت في الأصحاح</span><span class="qs">ترتيب</span></div>
+      <div class="q"><span class="qn num">3</span><span class="qt">مين الملاك اللي ظهر لزكريا؟</span><span class="qs">اختيار</span></div>
+    </div>
+    <div class="sec">
+      <h3>النقط</h3>
+      <div class="pts"><b class="num">0</b><span>لسه ما جاوبتش على أسئلة المحطة دي</span></div>
+    </div>
   </div>
 </div>"""
 
-# ---------------------------------------------------------------- concept 2: سينمائي
+# ------------------------------------------------------------------ concept 2: سينمائي
 C2_CSS = """
 body{background:
   radial-gradient(90% 34% at 50% -6%, rgba(255,217,160,.30), rgba(245,201,123,.10) 42%, transparent 70%),
@@ -167,10 +227,9 @@ h1{font-family:var(--display);font-size:42px;line-height:1.12;margin:8px 0 0;fon
 .frame .ghost{position:absolute;left:-6px;bottom:-26px;font-family:var(--display);font-size:76px;font-weight:700;
   color:rgba(245,201,123,.10);line-height:1}
 .frame .top2{display:flex;align-items:center;gap:10px}
+.frame .mk{color:var(--light);opacity:.9;flex:0 0 auto}
 .frame .nm{font-family:var(--display);font-size:20px;font-weight:700;flex:1}
 .frame .rf{display:block;font-size:12.5px;color:var(--text-2);margin-top:4px;font-family:var(--body);font-weight:400}
-.dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3);flex:0 0 auto}
-.dot.on{background:var(--light);box-shadow:0 0 10px rgba(245,201,123,.6)}
 .stt{font-size:11px;font-weight:700;color:var(--text-3)}
 .stt.on{color:var(--light)}
 .hint{margin:12px 0 0;font-size:11.5px;color:var(--text-3)}
@@ -185,33 +244,40 @@ h1{font-family:var(--display);font-size:42px;line-height:1.12;margin:8px 0 0;fon
 /* station */
 .crumb{display:flex;gap:8px;align-items:center;font-size:11px;color:var(--text-3);padding:14px 0 0}
 .crumb b{color:var(--text-2)}
-.shero{margin:26px 0 0;position:relative;padding:26px 0 24px;border-radius:20px;overflow:hidden;
+.shero{margin:22px 0 0;position:relative;padding:22px 0 20px;border-radius:20px;overflow:hidden;
   background:radial-gradient(90% 120% at 50% -30%, rgba(245,201,123,.22), transparent 65%)}
-.shero .k{font-size:11.5px;color:var(--light);font-weight:600}
-h2{font-family:var(--display);font-size:36px;line-height:1.16;margin:8px 0 0;font-weight:700;
+.shero .k{font-size:11.5px;color:var(--light);font-weight:600;margin:0}
+.shero .row2{display:flex;align-items:center;gap:12px;margin-top:6px}
+.shero .mk{color:var(--light);filter:drop-shadow(0 0 14px rgba(245,201,123,.4))}
+h2{font-family:var(--display);font-size:33px;line-height:1.16;margin:0;font-weight:700;
   text-shadow:0 0 44px rgba(245,201,123,.22)}
-.tabs{display:flex;gap:6px;padding:5px;border-radius:14px;background:rgba(12,16,24,.6);
-  border:1px solid rgba(255,255,255,.1);margin:6px 0 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
-.tabs a{flex:1;text-align:center;padding:10px 4px;border-radius:10px;font-size:12.5px;font-weight:600;color:var(--text-3)}
-.tabs a.on{color:var(--text);background:linear-gradient(180deg,rgba(245,201,123,.24),rgba(245,201,123,.1));
+.sw{display:flex;gap:6px;padding:5px;border-radius:14px;background:rgba(12,16,24,.6);
+  border:1px solid rgba(255,255,255,.1);margin:8px 0 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.sw a{flex:1;text-align:center;padding:10px 4px;border-radius:10px;font-size:12.5px;font-weight:600;color:var(--text-3)}
+.sw a.on{color:var(--text);background:linear-gradient(180deg,rgba(245,201,123,.24),rgba(245,201,123,.1));
   box-shadow:inset 0 1px 0 rgba(255,217,160,.45), 0 0 20px rgba(245,201,123,.14)}
-.panel{margin:16px 0 0;padding:22px 18px;border-radius:20px;position:relative;overflow:hidden;
+.pnl{margin:14px 0 0;padding:20px 18px;border-radius:20px;position:relative;overflow:hidden;
   background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.012) 60%),rgba(19,25,37,.7);
   border:1px solid rgba(255,255,255,.11);box-shadow:inset 0 1px 0 rgba(245,201,123,.24), 0 16px 34px rgba(4,8,16,.38);
   backdrop-filter:blur(16px) saturate(112%)}
-.panel:before{content:"";position:absolute;top:0;right:0;left:0;height:1px;
+.pnl:before{content:"";position:absolute;top:0;right:0;left:0;height:1px;
   background:linear-gradient(90deg,transparent,rgba(255,217,160,.8),transparent)}
-.lab{font-size:10.5px;font-weight:700;color:var(--light)}
-.big{font-family:var(--display);font-size:25px;font-weight:700;line-height:1.35;margin:10px 0 0}
+.lab{font-size:10.5px;font-weight:700;color:var(--light);margin:0}
+.big{font-family:var(--display);font-size:24px;font-weight:700;line-height:1.35;margin:10px 0 0}
 .note{margin:12px 0 0;font-size:13px;color:var(--text-2);line-height:1.9}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 0}
 .chip{font-size:10.5px;color:var(--text-2);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:3px 10px;
   background:rgba(255,255,255,.04)}
-.done{display:block;width:100%;margin-top:18px;border-radius:10px;padding:13px;text-align:center;
+.book{display:block;width:100%;margin-top:16px;border-radius:10px;padding:13px;text-align:center;
   font-family:var(--body);font-size:13.5px;font-weight:700;color:#20160A;
   background:linear-gradient(180deg,var(--light-2),var(--light));border:1px solid rgba(255,255,255,.4);
   box-shadow:0 10px 26px rgba(245,201,123,.24)}
-.sec{margin:30px 0 0}
+.olist{margin:12px 0 0;padding:0;list-style:none;counter-reset:pt}
+.olist li{counter-increment:pt;position:relative;padding:0 24px 0 0;margin:0 0 11px;font-size:13px;color:var(--text-2);line-height:1.8}
+.olist li:before{content:counter(pt);position:absolute;right:0;top:0;font-family:var(--display);font-size:11px;color:var(--light)}
+.cmt{margin:16px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;color:var(--text-2);line-height:1.95}
+.cmt em{font-style:normal;color:var(--text-3);font-size:11px;display:block;margin-top:8px}
+.sec{margin:26px 0 0}
 .sec h3{margin:0 0 10px;font-family:var(--display);font-size:15px;font-weight:700;color:var(--text)}
 .q{display:block;padding:14px 16px;margin:0 0 8px;border-radius:12px;background:rgba(255,255,255,.045);
   border:1px solid rgba(255,255,255,.09)}
@@ -227,14 +293,13 @@ h2{font-family:var(--display);font-size:36px;line-height:1.16;margin:8px 0 0;fon
 
 def c2_day():
     nodes = []
-    for i, (num, name, ref, st, done) in enumerate(STATIONS):
+    for num, name, ref, st, done, kind in STATIONS:
         cls = "node done" if done else "node"
         scls = "stt on" if done else "stt"
-        dcls = "dot on" if done else "dot"
-        extra = "" if done else '<p class="hint">افتح المحطة واقرا، وبعدها التفسير السريع والملخص.</p>'
+        extra = "" if done else '<p class="hint">افتح المحطة: قراية، تفسير، وبعدها اختبر نفسك.</p>'
         nodes.append(f"""  <div class="{cls}"><a class="frame" href="comp2-station.html">
     <span class="ghost num">{num}</span>
-    <div class="top2"><span class="{dcls}"></span><span class="nm">{name}<span class="rf num">{ref}</span></span><span class="{scls}">{st}</span></div>
+    <div class="top2"><span class="mk">{medal(kind, 28)}</span><span class="nm">{name}<span class="rf num">{ref}</span></span><span class="{scls}">{st}</span></div>
     {extra}
   </a></div>""")
     return f"""<div class="wrap">
@@ -256,33 +321,49 @@ def c2_day():
 </div>"""
 
 def c2_station():
-    return """<div class="wrap">
+    return f"""<div class="wrap">
   <div class="bar"><b>في حضرته</b><span class="sp"></span><span class="num">الأسبوع 1 من 52</span></div>
   <div class="crumb"><a href="comp2-day.html">→</a><span>اليوم الأول</span><span>·</span><b class="num">المحطة 1 من 3</b></div>
   <div class="shero">
     <p class="k">الإنجيل</p>
-    <h2 class="num">لوقا 1:1<br>إلى 25</h2>
+    <div class="row2"><span class="mk">{medal('scroll', 34)}</span><h2 class="num">لوقا 1:1<br>إلى 25</h2></div>
   </div>
-  <div class="tabs"><a class="on" href="#">القراية</a><a href="#">تفسير سريع</a><a href="#">ملخص سريع</a></div>
-  <div class="panel">
-    <p class="lab">القراية من الكتاب</p>
-    <p class="big">اقرا الأصحاح من كتابك</p>
-    <p class="note">الموقع بيقولك المرجع بس، عشان القراية تبقى من الكتاب اللي معاك — مش من الشاشة.</p>
+  <div class="sw"><a class="on" href="#">القراية</a><a href="#">التفسير</a><a href="#">اختبر نفسك</a></div>
+
+  <div class="pnl">
+    <p class="lab">القراية</p>
+    <p class="big">الأصحاح الأول كامل</p>
+    <p class="note">من أول الآية لآخرها. المرجع بس على الشاشة، والقراية من الكتاب اللي معاك.</p>
     <div class="chips"><span class="chip num">25 آية</span><span class="chip">إنجيل</span><span class="chip">الأسبوع الأول</span></div>
-    <a class="done" href="#">علّم إنك خلصت القراية ✓</a>
+    <a class="book" href="#">اقرا من كتابك ↗</a>
   </div>
-  <div class="sec">
-    <h3>أسئلة المحطة</h3>
-    <div class="q"><div class="top2"><span class="qn num">1</span><span class="qt">إيه اللي طلبه زكريا من الرب؟</span><span class="qs">اختيار</span></div></div>
-    <div class="q"><div class="top2"><span class="qn num">2</span><span class="qt">رتّب الأحداث زي ما جت في الأصحاح</span><span class="qs">ترتيب</span></div></div>
+
+  <div class="pnl" hidden>
+    <p class="lab">الملخص</p>
+    <ol class="olist">
+      <li>لوقا بيكتب لمعلّم اسمه ثاوفيلس، عشان يتأكد من الحق اللي اتعلّمه.</li>
+      <li>زكريا وإليصابات كبار في السن، وماشيين في وصايا الرب بلا لوم.</li>
+      <li>جبرائيل بيبلّغ زكريا إنه هيبقى أب ليوحنا، وزكريا بيطلب علامة.</li>
+    </ol>
+    <p class="cmt">الأصحاح بيفتح في الهيكل: كاهن بيقدّم بخور، والشعب بيصلّي برّه في نفس الوقت. الوعد جه في لحظة عبادة عادية، والعلامة كانت صمت تسعة شهور.
+      <em>تفسير مختصر · 3 نقط</em></p>
   </div>
-  <div class="sec">
-    <h3>النقط</h3>
-    <div class="pts"><b class="num">0</b><span>لسه ما جاوبتش على أسئلة المحطة دي</span></div>
+
+  <div class="pnl" hidden>
+    <div class="sec">
+      <h3>أسئلة المحطة</h3>
+      <div class="q"><div class="top2"><span class="qn num">1</span><span class="qt">إيه اللي طلبه زكريا من الرب؟</span><span class="qs">اختيار</span></div></div>
+      <div class="q"><div class="top2"><span class="qn num">2</span><span class="qt">رتّب الأحداث زي ما جت في الأصحاح</span><span class="qs">ترتيب</span></div></div>
+      <div class="q"><div class="top2"><span class="qn num">3</span><span class="qt">مين الملاك اللي ظهر لزكريا؟</span><span class="qs">اختيار</span></div></div>
+    </div>
+    <div class="sec">
+      <h3>النقط</h3>
+      <div class="pts"><b class="num">0</b><span>لسه ما جاوبتش على أسئلة المحطة دي</span></div>
+    </div>
   </div>
 </div>"""
 
-# ---------------------------------------------------------------- concept 3: مينيمال هندسي
+# ------------------------------------------------------------------ concept 3: مينيمال هندسي
 C3_CSS = """
 body{background:linear-gradient(180deg,#1B2231 0%,#151B27 100%)}
 .wrap{max-width:390px;margin:0 auto;padding:16px 14px 40px}
@@ -294,9 +375,9 @@ body{background:linear-gradient(180deg,#1B2231 0%,#151B27 100%)}
 h1{font-family:var(--display);font-size:30px;line-height:1.2;margin:8px 0 0;font-weight:700}
 .tblock .s{margin:8px 0 0;font-size:11.5px;color:var(--text-2)}
 .grid{margin:14px 0 0;border:1px solid rgba(255,255,255,.14);border-bottom:0}
-.grow{display:grid;grid-template-columns:34px 1fr auto;border-bottom:1px solid rgba(255,255,255,.14)}
+.grow{display:grid;grid-template-columns:44px 1fr auto;border-bottom:1px solid rgba(255,255,255,.14)}
 .grow>div{padding:14px 12px;align-items:center;display:flex}
-.grow .n{font-family:var(--display);font-size:12px;color:var(--light);border-left:1px solid rgba(255,255,255,.1);justify-content:center}
+.grow .n{justify-content:center;color:var(--light);border-left:1px solid rgba(255,255,255,.1);opacity:.9}
 .grow .mid{display:block;padding:13px 12px}
 .grow .mid b{font-family:var(--display);font-size:16px;font-weight:700;display:block}
 .grow .mid span{display:block;font-size:12px;color:var(--text-2);margin-top:2px}
@@ -316,21 +397,27 @@ h1{font-family:var(--display);font-size:30px;line-height:1.2;margin:8px 0 0;font
 /* station */
 .crumb{display:flex;gap:7px;align-items:center;font-size:11px;color:var(--text-3);padding:12px 2px 0}
 .crumb b{color:var(--text-2)}
-.ttl{margin:10px 0 0;border:1px solid rgba(255,255,255,.14);padding:16px 14px}
-.ttl .k{font-size:11px;color:var(--light);font-weight:600}
-h2{font-family:var(--display);font-size:28px;line-height:1.22;margin:8px 0 0;font-weight:700}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(255,255,255,.14);border-top:0}
-.tabs a{padding:12px 4px;text-align:center;font-size:12.5px;font-weight:600;color:var(--text-3);border-left:1px solid rgba(255,255,255,.12)}
-.tabs a:last-child{border-left:0}
-.tabs a.on{color:var(--light);background:rgba(245,201,123,.1);box-shadow:inset 0 -2px 0 var(--light)}
-.blk{margin:12px 0 0;border:1px solid rgba(255,255,255,.14);padding:18px 14px}
-.blk .lab{font-size:10.5px;font-weight:700;color:var(--light)}
+.ttl{margin:10px 0 0;border:1px solid rgba(255,255,255,.14);padding:16px 14px;display:flex;align-items:center;gap:14px}
+.ttl .mk{color:var(--light);flex:0 0 auto}
+.ttl .k{font-size:11px;color:var(--light);font-weight:600;margin:0}
+h2{font-family:var(--display);font-size:25px;line-height:1.22;margin:6px 0 0;font-weight:700}
+.sw{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(255,255,255,.14);border-top:0}
+.sw a{padding:12px 4px;text-align:center;font-size:12.5px;font-weight:600;color:var(--text-3);border-left:1px solid rgba(255,255,255,.12)}
+.sw a:last-child{border-left:0}
+.sw a.on{color:var(--light);background:rgba(245,201,123,.1);box-shadow:inset 0 -2px 0 var(--light)}
+.pnl{margin:12px 0 0;border:1px solid rgba(255,255,255,.14);padding:18px 14px}
+.lab{font-size:10.5px;font-weight:700;color:var(--light);margin:0}
 .big{font-family:var(--display);font-size:21px;font-weight:700;line-height:1.4;margin:9px 0 0}
 .note{margin:10px 0 0;font-size:12.5px;color:var(--text-2);line-height:1.85}
 .chips{display:flex;gap:6px;margin:14px 0 0;flex-wrap:wrap}
 .chip{font-size:10.5px;color:var(--text-2);border:1px solid rgba(255,255,255,.16);padding:3px 8px}
-.done{display:block;margin:16px 0 0;border:1px solid rgba(245,201,123,.5);color:var(--light);text-align:center;
+.book{display:block;margin:16px 0 0;border:1px solid rgba(245,201,123,.5);color:var(--light);text-align:center;
   padding:13px;font-size:13.5px;font-weight:700;border-radius:8px}
+.olist{margin:12px 0 0;padding:0;list-style:none;counter-reset:pt}
+.olist li{counter-increment:pt;position:relative;padding:0 22px 0 0;margin:0 0 10px;font-size:12.5px;color:var(--text-2);line-height:1.8}
+.olist li:before{content:counter(pt);position:absolute;right:0;top:0;font-family:var(--display);font-size:10.5px;color:var(--light)}
+.cmt{margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);font-size:12.5px;color:var(--text-2);line-height:1.9}
+.cmt em{font-style:normal;color:var(--text-3);font-size:10.5px;display:block;margin-top:8px}
 .sec{margin:14px 0 0;border:1px solid rgba(255,255,255,.14)}
 .sec .sh{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.14);font-family:var(--display);font-size:13.5px;font-weight:700}
 .q{display:grid;grid-template-columns:26px 1fr auto;border-bottom:1px solid rgba(255,255,255,.09)}
@@ -345,14 +432,14 @@ h2{font-family:var(--display);font-size:28px;line-height:1.22;margin:8px 0 0;fon
 
 def c3_day():
     rows = []
-    for num, name, ref, st, done in STATIONS:
+    for num, name, ref, st, done, kind in STATIONS:
         cls = "grow" if done else "grow open"
         scls = "st on" if done else "st"
-        rows.append(f'<a class="{cls}" href="comp3-station.html"><div class="n num">{num}</div>'
+        rows.append(f'<a class="{cls}" href="comp3-station.html"><div class="n">{medal(kind, 24)}</div>'
                     f'<div class="mid"><b>{name}</b><span class="num">{ref}</span></div>'
                     f'<div class="{scls}">{st}</div></a>')
         if not done:
-            rows.append('<p class="hint">افتح المحطة واقرا، وبعدها التفسير السريع والملخص.</p>')
+            rows.append('<p class="hint">افتح المحطة: قراية، تفسير، وبعدها اختبر نفسك.</p>')
     return f"""<div class="wrap">
   <div class="hd"><div class="b">في حضرته</div><div class="num">الأسبوع 1 من 52</div></div>
   <div class="tblock">
@@ -370,35 +457,47 @@ def c3_day():
 </div>"""
 
 def c3_station():
-    return """<div class="wrap">
+    return f"""<div class="wrap">
   <div class="hd"><div class="b">في حضرته</div><div class="num">الأسبوع 1 من 52</div></div>
   <div class="crumb"><a href="comp3-day.html">→</a><span>اليوم الأول</span><span>·</span><b class="num">المحطة 1 من 3</b></div>
   <div class="ttl">
-    <p class="k">الإنجيل</p>
-    <h2 class="num">لوقا 1:1 إلى 25</h2>
+    <span class="mk">{medal('scroll', 30)}</span>
+    <div><p class="k">الإنجيل</p><h2 class="num">لوقا 1:1 إلى 25</h2></div>
   </div>
-  <div class="tabs"><a class="on" href="#">القراية</a><a href="#">تفسير سريع</a><a href="#">ملخص سريع</a></div>
-  <div class="blk">
-    <p class="lab">القراية من الكتاب</p>
-    <p class="big">اقرا الأصحاح من كتابك</p>
-    <p class="note">الموقع بيقولك المرجع بس، عشان القراية تبقى من الكتاب اللي معاك — مش من الشاشة.</p>
+  <div class="sw"><a class="on" href="#">القراية</a><a href="#">التفسير</a><a href="#">اختبر نفسك</a></div>
+
+  <div class="pnl">
+    <p class="lab">القراية</p>
+    <p class="big">الأصحاح الأول كامل</p>
+    <p class="note">من أول الآية لآخرها. المرجع بس على الشاشة، والقراية من الكتاب اللي معاك.</p>
     <div class="chips"><span class="chip num">25 آية</span><span class="chip">إنجيل</span><span class="chip">الأسبوع الأول</span></div>
-    <a class="done" href="#">علّم إنك خلصت القراية ✓</a>
+    <a class="book" href="#">اقرا من كتابك ↗</a>
   </div>
-  <div class="sec">
-    <div class="sh">أسئلة المحطة</div>
-    <div class="q"><span class="qn num">1</span><span>إيه اللي طلبه زكريا من الرب؟</span><span class="qs">اختيار</span></div>
-    <div class="q"><span class="qn num">2</span><span>رتّب الأحداث زي ما جت في الأصحاح</span><span class="qs">ترتيب</span></div>
+
+  <div class="pnl" hidden>
+    <p class="lab">الملخص</p>
+    <ol class="olist">
+      <li>لوقا بيكتب لمعلّم اسمه ثاوفيلس، عشان يتأكد من الحق اللي اتعلّمه.</li>
+      <li>زكريا وإليصابات كبار في السن، وماشيين في وصايا الرب بلا لوم.</li>
+      <li>جبرائيل بيبلّغ زكريا إنه هيبقى أب ليوحنا، وزكريا بيطلب علامة.</li>
+    </ol>
+    <p class="cmt">الأصحاح بيفتح في الهيكل: كاهن بيقدّم بخور، والشعب بيصلّي برّه في نفس الوقت. الوعد جه في لحظة عبادة عادية، والعلامة كانت صمت تسعة شهور.
+      <em>تفسير مختصر · 3 نقط</em></p>
   </div>
-  <div class="sec">
-    <div class="sh">النقط</div>
-    <div class="pts"><b class="num">0</b><span>لسه ما جاوبتش على أسئلة المحطة دي</span></div>
+
+  <div class="pnl" hidden>
+    <div class="sec">
+      <div class="sh">أسئلة المحطة</div>
+      <div class="q"><span class="qn num">1</span><span>إيه اللي طلبه زكريا من الرب؟</span><span class="qs">اختيار</span></div>
+      <div class="q"><span class="qn num">2</span><span>رتّب الأحداث زي ما جت في الأصحاح</span><span class="qs">ترتيب</span></div>
+      <div class="q"><span class="qn num">3</span><span>مين الملاك اللي ظهر لزكريا؟</span><span class="qs">اختيار</span></div>
+    </div>
+    <div class="sec">
+      <div class="sh">النقط</div>
+      <div class="pts"><b class="num">0</b><span>لسه ما جاوبتش على أسئلة المحطة دي</span></div>
+    </div>
   </div>
 </div>"""
-
-STATIONS = [("01", "الإنجيل", "لوقا 1:1 إلى 25", "خلصته ✓", True),
-            ("02", "التوراة", "تكوين 1 إلى 2", "خلصته ✓", True),
-            ("03", "المزامير", "مزامير 1", "مفتوح", False)]
 
 PAGES = [
     ("comp1-day.html", "في حضرته · تحريري — اليوم", C1_CSS, c1_day),

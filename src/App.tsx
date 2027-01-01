@@ -468,7 +468,7 @@ function Question() {
         <section className="darb-hero is-compact">
             <p className="darb-eyebrow">الأسبوع الأول</p>
             <h1>سؤالين الأسبوع</h1>
-            <p className="darb-sub">مبنيين على قراية الأسبوع. مفيش درجات.</p>
+            <p className="darb-sub">قراية الأسبوع. مفيش درجات.</p>
         </section>
 
         <p className="darb-field-note">بتجاوب باسم: <strong>{profile?.name ?? '—'}</strong></p>

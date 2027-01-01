@@ -1277,3 +1277,5 @@ body {
 .wk:not(.is-current):not([open]) .wk-head{background:rgba(255,255,255,.045)}
 .wk:not(.is-current):not([open]) .wk-num{color:#B9C3D2}
 .wk:not([open]) .wk-head:hover{background:rgba(255,255,255,.07)}
+
+.darb-hero.is-compact .darb-sub{font-size:13px}

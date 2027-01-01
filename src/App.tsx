@@ -238,7 +238,7 @@ function DayPage() {
             <section className="cin-hero">
                 <p className="cin-date">{day.wd} · {DAY_DATES[day.day - 1]} 2027</p>
                 <h1>اليوم {ar(day.day)}</h1>
-                <p className="cin-sub">{ar(day.parts.length)} محطات · {ar(doneCount)} خلصت</p>
+                <p className="cin-sub">{ar(day.parts.length)} محطات · خلصت {ar(doneCount)}</p>
             </section>
             <div className="cin-beam">
                 {day.parts.map((part) => {
@@ -288,7 +288,7 @@ function StationPage() {
     return <div className="cin-page">
         <div className="cin-wrap">
             <TopBar />
-            <div className="cin-crumb"><Link to={`/d/${day.day}`}>→</Link><span>اليوم {ar(day.day)}</span><span>·</span><b>المحطة {ar(part.station)} من {ar(day.parts.length)}</b></div>
+            <div className="cin-crumb"><Link to="/">الأسابيع</Link><span>·</span><Link to={`/d/${day.day}`}>اليوم {ar(day.day)}</Link><span>·</span><b>المحطة {ar(part.station)} من {ar(day.parts.length)}</b></div>
             <div className="cin-shero">
                 <p className="k">{STATION_NAMES[part.station - 1]}</p>
                 <div className="row2">

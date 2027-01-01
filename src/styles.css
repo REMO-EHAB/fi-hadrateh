@@ -1,18 +1,22 @@
 :root {
-    --darb-sand: #F3EBDD;
-    --darb-sand-2: #EADFCB;
-    --darb-paper: #FFFCF5;
-    --darb-ink: #1D2A23;
-    --darb-ink2: #5A675E;
-    --darb-green: #1F5347;
-    --darb-green-2: #2C7360;
-    --darb-mint: #9BD8C0;
-    --darb-clay: #B0603A;
-    --darb-clay-soft: #F2E1D4;
-    --darb-olive: #6E7A4B;
-    --darb-line: #E3D6C2;
-    --darb-shadow: 0 10px 26px rgba(29, 42, 35, 0.08);
-    --darb-shadow-sm: 0 4px 12px rgba(29, 42, 35, 0.06);
+    --darb-sand: #F7EFDF;
+    --darb-sand-2: #EFE2CB;
+    --darb-paper: #FFFDF6;
+    --darb-ink: #2A211A;
+    --darb-ink2: #6B5A48;
+    --darb-green: #24513F;
+    --darb-green-2: #2F6B52;
+    --darb-mint: #9FD3B4;
+    --darb-clay: #B9603C;
+    --darb-clay-soft: #F7E2D4;
+    --darb-olive: #7C8A4B;
+    --darb-gold: #C9A227;
+    --darb-gold-2: #E7C766;
+    --darb-gold-soft: #F6E7B8;
+    --darb-line: #E7D9C0;
+    --darb-shadow: 0 14px 34px rgba(74, 54, 32, 0.10), 0 2px 6px rgba(74, 54, 32, 0.06);
+    --darb-shadow-sm: 0 6px 16px rgba(74, 54, 32, 0.08);
+    --darb-glow: 0 0 0 1px rgba(201, 162, 39, 0.18), 0 10px 30px rgba(201, 162, 39, 0.16);
     --ds-font-display: 'Amiri', 'Times New Roman', serif;
     --ds-font-text: 'Plex Arabic', system-ui, sans-serif;
 }
@@ -399,3 +403,156 @@ html, body { background: var(--darb-sand); }
 
 /* the app shell */
 #root { min-height: 100vh; background: var(--darb-sand); }
+
+
+/* ============================================================
+   الصفحة المضيئة — ورق كريمي، حبر بني، وذهبي هو النور
+   ============================================================ */
+
+.darb-grain {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .5; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E");
+}
+
+html, body, #root { background: var(--darb-sand); }
+body {
+    background:
+        radial-gradient(120% 70% at 50% -10%, #FFF9EA 0%, rgba(255, 249, 234, 0) 60%),
+        radial-gradient(80% 50% at 100% 0%, rgba(231, 199, 102, 0.22) 0%, rgba(231, 199, 102, 0) 55%),
+        linear-gradient(180deg, #F9F2E2 0%, #F5EBD8 45%, #F1E5CE 100%);
+    background-attachment: fixed;
+}
+
+.darb-app { background: transparent; position: relative; z-index: 1; }
+
+/* العناوين بخط أميري */
+.darb-hero h1, .darb-h2, .darb-brand-text strong, .darb-refcard-ref,
+.darb-daycard-title strong, .darb-part-top h2, .darb-entry-head b,
+.darb-q-prompt, .darb-key, .darb-station-name {
+    font-family: var(--ds-font-display);
+    font-weight: 700;
+    letter-spacing: 0;
+}
+.darb-hero h1 { font-size: 30px; line-height: 1.35; }
+.darb-h2 { font-size: 18px; }
+
+/* الشريط العلوي: أخضر عميق وحرف ذهبي */
+.darb-top {
+    background: linear-gradient(150deg, #2C5F4B 0%, #24513F 55%, #1C4234 100%);
+    border: 1px solid rgba(201, 162, 39, 0.35);
+    box-shadow: 0 16px 36px rgba(36, 81, 63, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.darb-top::before {
+    content: ''; position: absolute; inset-inline: 18px; bottom: 10px; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201, 162, 39, 0.55), transparent);
+}
+.darb-top::after {
+    background: radial-gradient(closest-side, rgba(231, 199, 102, 0.28), transparent 70%);
+}
+.darb-logo { color: var(--darb-gold-2); border-color: rgba(231, 199, 102, 0.4); background: rgba(231, 199, 102, 0.10); }
+.darb-brand-text em { color: rgba(255, 246, 225, 0.7); }
+
+/* بوابة الدخول */
+.darb-gate { padding: 34px 20px 0; text-align: center; }
+.darb-gate .darb-mark {
+    width: 62px; height: 62px; margin: 0 auto 14px; border-radius: 20px; display: grid; place-items: center;
+    background: linear-gradient(160deg, #FFFDF6, #F3E7C9); border: 1px solid rgba(201, 162, 39, 0.45);
+    color: var(--darb-green); box-shadow: 0 10px 24px rgba(201, 162, 39, 0.22), inset 0 1px 0 #fff;
+}
+.darb-gate h1 {
+    font-family: var(--ds-font-display); font-size: 44px; line-height: 1.15; margin: 0;
+    color: var(--darb-green); text-shadow: 0 1px 0 #fff, 0 12px 26px rgba(201, 162, 39, 0.22);
+}
+.darb-gate .darb-gate-sub { margin: 10px 0 0; font-size: 13.5px; font-weight: 600; color: var(--darb-ink2); }
+.darb-gate .darb-gate-rule {
+    display: flex; align-items: center; gap: 10px; justify-content: center; margin: 18px auto 0; width: 70%;
+    color: var(--darb-gold);
+}
+.darb-gate .darb-gate-rule::before, .darb-gate .darb-gate-rule::after {
+    content: ''; height: 1px; flex: 1; background: linear-gradient(90deg, transparent, rgba(201, 162, 39, 0.6));
+}
+.darb-gate .darb-gate-rule::after { background: linear-gradient(270deg, transparent, rgba(201, 162, 39, 0.6)); }
+
+.darb-card {
+    margin: 22px 12px 0; padding: 18px 16px 20px; border-radius: 22px; position: relative;
+    background: linear-gradient(180deg, #FFFDF7 0%, #FDF7E9 100%);
+    border: 1px solid var(--darb-line);
+    box-shadow: 0 18px 40px rgba(74, 54, 32, 0.12), 0 2px 0 #fff inset, 0 0 0 6px rgba(255, 253, 246, 0.5);
+}
+.darb-card::before {
+    content: ''; position: absolute; inset-inline: 16px; top: 0; height: 2px; border-radius: 2px;
+    background: linear-gradient(90deg, transparent, rgba(201, 162, 39, 0.75), transparent);
+}
+
+/* الحقول */
+.darb-field > span { color: var(--darb-ink2); font-weight: 700; }
+.darb-field input {
+    background: #FFFDF7; border: 1px solid #E3D4B8; box-shadow: inset 0 2px 4px rgba(74, 54, 32, 0.06);
+    transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.darb-field input::placeholder { color: #B7A48A; }
+.darb-field input:hover { border-color: #D9C69F; }
+.darb-field input:focus {
+    border-color: var(--darb-gold); background: #FFFEF9;
+    box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.16), inset 0 1px 2px rgba(74, 54, 32, 0.04);
+    outline: none;
+}
+
+/* الأزرار: الذهبي هو النور */
+.darb-submit, .darb-btn.is-primary {
+    background: linear-gradient(180deg, #E7C766 0%, #C9A227 55%, #B08C18 100%);
+    color: #2A211A; border: 1px solid rgba(140, 110, 20, 0.35);
+    box-shadow: 0 12px 26px rgba(201, 162, 39, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+    transition: transform .16s ease, box-shadow .2s ease, filter .2s ease;
+}
+.darb-submit:hover:not(:disabled), .darb-btn.is-primary:hover { filter: brightness(1.04); box-shadow: 0 16px 32px rgba(201, 162, 39, 0.4), inset 0 1px 0 rgba(255,255,255,.6); }
+.darb-submit:active:not(:disabled) { transform: translateY(1px) scale(.995); }
+.darb-submit:disabled { background: linear-gradient(180deg, #E4D9BF, #D6C7A6); color: #8B7B60; box-shadow: none; }
+.darb-btn.is-ghost { background: #FFFDF7; color: var(--darb-green); border: 1px solid rgba(201, 162, 39, 0.4); }
+
+/* الكروت */
+.darb-station, .darb-daycard, .darb-day, .darb-part, .darb-entry, .darb-refcard, .darb-cta {
+    background: linear-gradient(180deg, #FFFDF7 0%, #FCF6E8 100%);
+    border-color: var(--darb-line);
+    box-shadow: var(--darb-shadow-sm);
+    transition: transform .18s ease, box-shadow .22s ease, border-color .18s ease;
+}
+.darb-station:hover, .darb-daycard:hover, .darb-day:hover, .darb-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px rgba(74, 54, 32, 0.14);
+    border-color: rgba(201, 162, 39, 0.5);
+}
+.darb-cta { background: linear-gradient(160deg, #FBEFD9, #F5E2C6); border-color: #E8D3AF; }
+.darb-cta-pill { background: linear-gradient(180deg, #D2703F, #B9603C); box-shadow: 0 6px 14px rgba(185, 96, 60, 0.28); }
+.darb-cta-go { color: #9A4A28; }
+
+/* الطريق */
+.darb-road::before { background: linear-gradient(90deg, transparent, rgba(201, 162, 39, 0.45), transparent); }
+.darb-node.is-done::after { background: var(--darb-gold); border-color: #B08C18; box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.18); }
+
+/* التابات والمفاتيح */
+.darb-tabs a { background: rgba(255, 253, 247, 0.7); border-color: rgba(231, 217, 192, 0.9); }
+.darb-tabs a[aria-current="page"] { background: #FFFDF7; color: var(--darb-green); border-color: rgba(201, 162, 39, 0.5); box-shadow: var(--darb-shadow-sm); }
+.darb-seg { background: rgba(255, 253, 247, 0.8); }
+.darb-seg button.is-on { background: linear-gradient(180deg, #2F6B52, #24513F); }
+
+/* الشارات والحالات */
+.darb-pill { background: linear-gradient(180deg, #2F6B52, #24513F); }
+.darb-badge { background: rgba(201, 162, 39, 0.14); color: #8A6D12; }
+.darb-check.is-done { color: #8A6D12; border-color: rgba(201, 162, 39, 0.45); background: rgba(201, 162, 39, 0.1); }
+.darb-check.is-done .darb-check-box { background: var(--darb-gold); border-color: #B08C18; color: #2A211A; }
+.darb-option.is-picked { border-color: var(--darb-gold); background: rgba(201, 162, 39, 0.1); box-shadow: inset 0 0 0 1px rgba(201, 162, 39, 0.5); }
+.darb-option.is-picked .darb-radio { background: var(--darb-gold); border-color: #B08C18; color: #2A211A; }
+.darb-numkey { background: #FFFDF7; transition: transform .14s ease, box-shadow .18s ease, border-color .18s ease; }
+.darb-numkey:hover { border-color: rgba(201, 162, 39, 0.55); box-shadow: 0 8px 18px rgba(74, 54, 32, 0.1); }
+
+/* حركة الدخول */
+@keyframes darbRise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.darb-gate, .darb-card, .darb-hero, .darb-top { animation: darbRise .5s cubic-bezier(.22,.61,.36,1) both; }
+.darb-card { animation-delay: .06s; }
+.darb-hero { animation-delay: .04s; }
+
+@media (prefers-reduced-motion: reduce) {
+    .darb-gate, .darb-card, .darb-hero, .darb-top { animation: none !important; }
+}

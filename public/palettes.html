@@ -8,74 +8,74 @@
 <style>
   *{box-sizing:border-box}
   html,body{margin:0;height:100%}
-  body{background:#0A0A0B;font-family:'IBM Plex Sans Arabic',sans-serif;padding:16px;display:flex;gap:16px;align-items:stretch}
-  .panel{flex:1;border-radius:20px;padding:16px 16px 14px;display:flex;flex-direction:column;position:relative;overflow:hidden}
-  .panel::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;
-    background:radial-gradient(120% 80% at 50% -10%,rgba(255,255,255,.06),transparent 60%)}
+  body{font-family:'IBM Plex Sans Arabic',sans-serif;padding:16px;display:flex;gap:16px;align-items:stretch}
+  .panel{flex:1;border-radius:20px;padding:16px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+  .panel::before{content:'';position:absolute;inset:0;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.10'/%3E%3C/svg%3E");opacity:.8}
   .head{display:flex;align-items:center;gap:10px;position:relative;z-index:1}
   .num{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:14px;font-weight:700;flex:0 0 auto}
   .titles{display:flex;flex-direction:column;line-height:1.25}
   .titles b{font-size:14px;font-weight:700}
-  .titles span{font-size:10px;opacity:.62;letter-spacing:.02em}
+  .titles span{font-size:10px;opacity:.66}
   .chips{display:flex;gap:6px;margin-inline-start:auto}
-  .chips i{width:18px;height:18px;border-radius:6px;display:block;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
-  .stage{flex:1;display:grid;place-items:center;position:relative;z-index:1;margin-top:12px}
+  .chips i{width:18px;height:18px;border-radius:6px;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+  .stage{flex:1;display:grid;place-items:center;position:relative;z-index:1;margin-top:10px}
 
-  .phone{width:252px;border-radius:30px;padding:20px 16px 16px;position:relative;overflow:hidden}
-  .phone::after{content:'';position:absolute;inset:0;border-radius:30px;pointer-events:none;
-    background:radial-gradient(100% 60% at 50% 0%,rgba(255,255,255,.07),transparent 55%)}
-  .mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;margin:0 auto 10px}
-  .mark svg{width:17px;height:17px}
-  .brand{font-family:'Amiri',serif;font-size:23px;text-align:center;margin:0;line-height:1.1}
+  .phone{width:256px;border-radius:30px;padding:20px 16px 16px;position:relative;overflow:hidden}
+  .mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;margin:0 auto 10px}
+  .mark svg{width:18px;height:18px}
+  .brand{font-family:'Amiri',serif;font-size:26px;text-align:center;margin:0;line-height:1.15}
   .kicker{text-align:center;font-size:9px;letter-spacing:.08em;margin:7px 0 0}
-  .rule{height:1px;margin:13px auto;width:44px;opacity:.5}
+  .rule{height:1px;margin:13px auto;width:48px}
   .card{border-radius:16px;padding:13px 12px 14px}
-  .lbl{font-size:9px;margin:0 0 5px;letter-spacing:.02em}
+  .lbl{font-size:9px;margin:0 0 5px}
   .inp{height:33px;border-radius:10px;margin-bottom:11px;display:flex;align-items:center;padding:0 11px;font-size:10.5px}
-  .btn{height:36px;border-radius:11px;display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:6px;letter-spacing:.01em}
-  .foot{text-align:center;font-size:9px;margin-top:12px;opacity:.85}
+  .btn{height:37px;border-radius:11px;display:grid;place-items:center;font-size:12.5px;font-weight:700;margin-top:6px}
+  .foot{text-align:center;font-size:9px;margin-top:12px}
 
-  /* ١ — ink / warm gold / cream */
-  .p1{background:#14110D;color:#F6EFE1}
-  .p1 .num{background:#C9A227;color:#14110D}
-  .p1 .titles b{color:#F3E8D2}.p1 .titles span{color:#A2937A}
-  .p1 .phone{background:linear-gradient(168deg,#221C15 0%,#171310 52%,#100E0B 100%);border:1px solid #352C22;
-    box-shadow:0 22px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(246,239,225,.07)}
-  .p1 .mark{background:rgba(201,162,39,.13);border:1px solid rgba(201,162,39,.5);color:#D8B23C}
-  .p1 .brand{color:#F8F1E2}.p1 .kicker{color:#C9A227}
+  /* ١ كريمي + ذهبي + زيتوني فاتح */
+  .p1{background:linear-gradient(180deg,#FBF4E3,#F4E9D2);color:#2A211A}
+  .p1 .num{background:#8FA35B;color:#FFFDF6}
+  .p1 .titles b{color:#2A211A}.p1 .titles span{color:#7A6A52}
+  .p1 .phone{background:linear-gradient(180deg,#FFFDF7,#FBF3E1);border:1px solid #E7D9C0;
+    box-shadow:0 20px 40px rgba(74,54,32,.14),inset 0 1px 0 #fff}
+  .p1 .mark{background:linear-gradient(160deg,#FFFDF6,#F1E6C8);border:1px solid rgba(201,162,39,.5);color:#24513F}
+  .p1 .brand{color:#24513F}.p1 .kicker{color:#8A6D12}
   .p1 .rule{background:linear-gradient(90deg,transparent,#C9A227,transparent)}
-  .p1 .card{background:rgba(246,239,225,.05);border:1px solid rgba(201,162,39,.24);box-shadow:inset 0 1px 0 rgba(246,239,225,.05)}
-  .p1 .lbl{color:#B3A488}
-  .p1 .inp{background:rgba(246,239,225,.06);border:1px solid rgba(246,239,225,.13);color:#EFE4CE}
-  .p1 .btn{background:linear-gradient(180deg,#E0BC4A,#B9901D);color:#1A1408;box-shadow:0 8px 18px rgba(201,162,39,.25),inset 0 1px 0 rgba(255,255,255,.35)}
-  .p1 .foot{color:#8E8168}
+  .p1 .card{background:#FFFDF7;border:1px solid #E7D9C0;box-shadow:0 10px 24px rgba(74,54,32,.08)}
+  .p1 .lbl{color:#7A6A52}
+  .p1 .inp{background:#FFFEF9;border:1px solid #E3D4B8;color:#2A211A;box-shadow:inset 0 2px 4px rgba(74,54,32,.05)}
+  .p1 .btn{background:linear-gradient(180deg,#E7C766,#C9A227 60%,#B08C18);color:#2A211A;
+    box-shadow:0 12px 24px rgba(201,162,39,.32),inset 0 1px 0 rgba(255,255,255,.55)}
+  .p1 .foot{color:#8A7A60}
 
-  /* ٢ — burgundy / sand / olive */
-  .p2{background:#2A0D15;color:#EFE3CE}
-  .p2 .num{background:#EFE3CE;color:#4A1220}
-  .p2 .titles b{color:#F2E7D3}.p2 .titles span{color:#BFA98C}
-  .p2 .phone{background:linear-gradient(168deg,#63202F 0%,#4C1321 55%,#390D18 100%);border:1px solid #74293C;
-    box-shadow:0 22px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(239,227,206,.08)}
-  .p2 .mark{background:rgba(239,227,206,.13);border:1px solid rgba(239,227,206,.42);color:#F0E5D1}
-  .p2 .brand{color:#F5EBD9}.p2 .kicker{color:#CBB78F}
-  .p2 .rule{background:linear-gradient(90deg,transparent,#CBB78F,transparent)}
-  .p2 .card{background:rgba(239,227,206,.075);border:1px solid rgba(239,227,206,.18)}
-  .p2 .lbl{color:#DCCAA9}
-  .p2 .inp{background:rgba(239,227,206,.1);border:1px solid rgba(239,227,206,.2);color:#F5EBD9}
-  .p2 .btn{background:linear-gradient(180deg,#868E58,#606A39);color:#FAF6EA;box-shadow:0 8px 18px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.18)}
-  .p2 .foot{color:#C0A588}
+  /* ٢ عاجي + طوبي + ذهبي */
+  .p2{background:linear-gradient(180deg,#FDF7EA,#F6EBD8);color:#33241C}
+  .p2 .num{background:#B9603C;color:#FFF9EF}
+  .p2 .titles b{color:#33241C}.p2 .titles span{color:#8B7355}
+  .p2 .phone{background:linear-gradient(180deg,#FFFCF4,#FBF2E2);border:1px solid #EBDCC2;
+    box-shadow:0 20px 40px rgba(90,58,34,.15),inset 0 1px 0 #fff}
+  .p2 .mark{background:linear-gradient(160deg,#FFF9EF,#F6E2D3);border:1px solid rgba(185,96,60,.45);color:#B9603C}
+  .p2 .brand{color:#8E3F22}.p2 .kicker{color:#B9603C}
+  .p2 .rule{background:linear-gradient(90deg,transparent,#D9A93E,transparent)}
+  .p2 .card{background:#FFFDF6;border:1px solid #EBDCC2;box-shadow:0 10px 24px rgba(90,58,34,.08)}
+  .p2 .lbl{color:#8B7355}
+  .p2 .inp{background:#FFFDF8;border:1px solid #E8D6BB;color:#33241C;box-shadow:inset 0 2px 4px rgba(90,58,34,.05)}
+  .p2 .btn{background:linear-gradient(180deg,#C9764E,#B9603C 60%,#9E4E2F);color:#FFF9EF;
+    box-shadow:0 12px 24px rgba(185,96,60,.3),inset 0 1px 0 rgba(255,255,255,.3)}
+  .p2 .foot{color:#9A8163}
 </style>
 </head>
 <body>
   <section class="panel p1">
     <div class="head">
       <span class="num">١</span>
-      <span class="titles"><b>حبر داكن + ذهبي دافي + كريمي</b><span>رصين — إحساس الكتاب القديم</span></span>
-      <span class="chips"><i style="background:#14110D"></i><i style="background:#C9A227"></i><i style="background:#F6EFE1"></i></span>
+      <span class="titles"><b>كريمي + ذهبي + زيتوني فاتح</b><span>مبهج وهادي — كتاب في نور</span></span>
+      <span class="chips"><i style="background:#F7EFDF"></i><i style="background:#C9A227"></i><i style="background:#8FA35B"></i></span>
     </div>
     <div class="stage">
       <div class="phone">
-        <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M5 9h14"/></svg></div>
+        <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 5.5c2.6-1.2 5.4-1.2 8 .5 2.6-1.7 5.4-1.7 8-.5v12c-2.6-1.2-5.4-1.2-8 .5-2.6-1.7-5.4-1.7-8-.5v-12Z"/><path d="M12 6v12"/></svg></div>
         <p class="brand">في حضرته</p>
         <p class="kicker">رحلة سنة في كلمة الله</p>
         <div class="rule"></div>
@@ -93,12 +93,12 @@
   <section class="panel p2">
     <div class="head">
       <span class="num">٢</span>
-      <span class="titles"><b>نبيتي غامق + رمل فاتح + زيتوني</b><span>دافي — له شخصية</span></span>
-      <span class="chips"><i style="background:#4A1220"></i><i style="background:#EFE3CE"></i><i style="background:#6B7345"></i></span>
+      <span class="titles"><b>عاجي + طوبي + ذهبي</b><span>دافي وله شخصية</span></span>
+      <span class="chips"><i style="background:#FBF4E6"></i><i style="background:#B9603C"></i><i style="background:#D9A93E"></i></span>
     </div>
     <div class="stage">
       <div class="phone">
-        <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M5 9h14"/></svg></div>
+        <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 5.5c2.6-1.2 5.4-1.2 8 .5 2.6-1.7 5.4-1.7 8-.5v12c-2.6-1.2-5.4-1.2-8 .5-2.6-1.7-5.4-1.7-8-.5v-12Z"/><path d="M12 6v12"/></svg></div>
         <p class="brand">في حضرته</p>
         <p class="kicker">رحلة سنة في كلمة الله</p>
         <div class="rule"></div>

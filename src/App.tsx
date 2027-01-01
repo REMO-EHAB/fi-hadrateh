@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { PointerEvent as ReactPointerEvent } from 'react';
+import type { PointerEvent as ReactPointerEvent, ReactElement } from 'react';
 import { Link, NavLink, Route, Routes, useParams } from 'react-router-dom';
 import { WEEK_DAYS } from './data/days';
 import { COMMENTS, Comment } from './data/commentary';
@@ -190,53 +190,131 @@ function QuestionPanel() {
     </div>;
 }
 
+
+/* ===== cinematic base: medallions, day screen, station screen ===== */
+type MedalKind = 'scroll' | 'tablets' | 'harp';
+const MEDAL_BY_STATION: MedalKind[] = ['scroll', 'tablets', 'harp'];
+const MEDAL_PATHS: Record<MedalKind, ReactElement> = {
+    scroll: <><path d="M9 8h9a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9" /><path d="M9 8H7a2 2 0 0 0-2 2v1h4" /><path d="M6.5 15.5h4" /><path d="M11 12h6M11 15h4" /></>,
+    tablets: <><path d="M10 18v-7.5a2.5 2.5 0 0 0-5 0V18" /><path d="M15 18v-7.5a2.5 2.5 0 0 1 5 0V18" /><path d="M8 18h3M14 18h3" /><path d="M12.5 6v12" /></>,
+    harp: <><path d="M8 18c0-6.5 3.5-11 10-11" /><path d="M8 18h10" /><path d="M8 18 18 7" /><path d="M11 15.6V9.8M14 12.8V8.6" /></>,
+};
+function Medal({ kind, size = 32 }: { kind: MedalKind; size?: number }) {
+    return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.4}
+        strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="11" opacity=".7" fill="currentColor" fillOpacity=".07" />
+        {MEDAL_PATHS[kind]}
+    </svg>;
+}
+
+const LINK_TEXT = 'التلات محطات بيجمعهم خيط واحد: البداية. لوقا بيفتح ببداية إعلان، وتكوين ببداية الخليقة، ومزمور 1 ببداية الطريق. البداية عند ربنا مش صدفة — وده اللي بيشد اليوم كله.';
+const PALS = [
+    { initial: 'م', cls: '' }, { initial: 'ي', cls: 'b' }, { initial: 'ك', cls: 'c' }, { initial: 'ن', cls: 'd' },
+];
+
 function DayPage() {
     const params = useParams();
     const dayNumber = Number(params.day ?? '1');
-    const { done, toggle, ready } = useProgress();
-    const [tab, setTab] = useState<'read' | 'comment' | 'question'>('read');
+    const { done } = useProgress();
     const day = WEEK_DAYS.find((d) => d.day === dayNumber) || WEEK_DAYS[0];
-    return <div className="darb-page">
-        <section className="darb-hero is-compact">
-            <p className="darb-eyebrow">الأسبوع {WEEK_NO} · {day.wd}</p>
-            <h1>اليوم {ar(day.day)}</h1>
-            <p className="darb-sub">{DAY_DATES[day.day - 1]} 2027 · {ar(day.parts.length)} محطات</p>
-        </section>
-        <div className="darb-seg" role="tablist">
-            <button type="button" role="tab" aria-selected={tab === 'read'} className={tab === 'read' ? 'is-on' : ''} onClick={() => setTab('read')}>القراية</button>
-            <button type="button" role="tab" aria-selected={tab === 'comment'} className={tab === 'comment' ? 'is-on' : ''} onClick={() => setTab('comment')}>التفسير</button>
-            <button type="button" role="tab" aria-selected={tab === 'question'} className={tab === 'question' ? 'is-on' : ''} onClick={() => setTab('question')}>السؤال</button>
+    const doneCount = day.parts.filter((part) => done.includes(part.id)).length;
+    const nextOpen = day.parts.find((part) => !done.includes(part.id)) || day.parts[0];
+    return <div className="cin-page">
+        <div className="cin-wrap">
+            <TopBar />
+            <section className="cin-hero">
+                <p className="cin-date">{day.wd} · {DAY_DATES[day.day - 1]} 2027</p>
+                <h1>اليوم {ar(day.day)}</h1>
+                <p className="cin-sub">{ar(day.parts.length)} محطات · {ar(doneCount)} خلصت</p>
+            </section>
+            <div className="cin-beam">
+                {day.parts.map((part) => {
+                    const isDone = done.includes(part.id);
+                    return <Link key={part.id} to={`/d/${day.day}/s/${part.station}`}
+                        className={`cin-node s${part.station}${isDone ? ' is-done' : ''}`}>
+                        <div className="cin-card">
+                            <span className="cin-ghost">{ar(part.station).padStart(2, '0')}</span>
+                            <div className="cin-card-top">
+                                <span className="cin-medal"><Medal kind={MEDAL_BY_STATION[part.station - 1]} size={32} /></span>
+                                <span className="cin-name">{STATION_NAMES[part.station - 1]}
+                                    <span className="cin-ref">{fmtRef(part.ref)}</span></span>
+                                <span className={`cin-state${isDone ? ' is-done' : ''}`}>{isDone ? 'خلصته ✓' : 'مفتوح'}</span>
+                            </div>
+                            {isDone ? null : <p className="cin-hint">افتح المحطة: قراية، تفسير، وبعدها الأسئلة.</p>}
+                        </div>
+                    </Link>;
+                })}
+            </div>
+            <section className="cin-link">
+                <h3>الرابط بين المحطات</h3>
+                <p>{LINK_TEXT}</p>
+            </section>
+            <section className="cin-pals">
+                <p className="ph">اللي بتتابعهم</p>
+                <div className="pr">
+                    <span className="cl">{PALS.map((p) => <span key={p.initial} className={`av ${p.cls}`}>{p.initial}</span>)}<span className="more">+2</span></span>
+                    <span className="ptxt"><b>4</b> خلّصوا النهارده من <b>6</b></span>
+                </div>
+                <a className="pbtn" href="#follow">تابع صاحبك ↗</a>
+            </section>
+            <Link className="cin-cta" to={`/d/${day.day}/s/${nextOpen.station}`}>كمّل اليوم · {STATION_NAMES[nextOpen.station - 1]}</Link>
+            <p className="cin-foot">مفيش درجات · القراية من الكتاب اللي معاك</p>
         </div>
-        {tab === 'question' ? <QuestionPanel /> : <div className="darb-parts">
-            {day.parts.map((part, index) => {
-                const isDone = done.includes(part.id);
-                return <article key={part.id} className={`darb-part is-s${part.station}`} style={{ ['--i' as string]: index }}>
-                    <div className="darb-part-top">
-                        <span className="darb-badge">المحطة {ar(part.station)}</span>
-                        <span className="darb-part-id">
-                            <b>{STATION_NAMES[part.station - 1]}</b>
-                            <i aria-hidden="true">·</i>
-                            <span>{fmtRef(part.ref)}</span>
-                        </span>
-                        {tab === 'read' ? <button type="button" className={`darb-check${isDone ? ' is-done' : ''}`} disabled={!ready}
-                            aria-pressed={isDone} onClick={() => toggle(part.id)}>
-                            <span className="darb-check-box">{isDone ? <Mark /> : null}</span>
-                            <span>{isDone ? 'خلصته' : 'علّم'}</span>
-                        </button> : null}
-                    </div>
-                    {tab === 'read' ? <div className="darb-refcard">
-                        <p className="darb-refcard-ref">{fmtRef(part.ref)}</p>
-                        <p className="darb-refcard-key">{COMMENTS[part.id].key.q}</p>
-                        <p className="darb-refcard-sum">{COMMENTS[part.id].sum}</p>
-                        <button type="button" className="darb-refcard-more" onClick={() => setTab('comment')}>التفسير كامل ←</button>
-                    </div> : <CommentaryBlock c={COMMENTS[part.id]} />}
-                </article>;
-            })}
-        </div>}
-        <p className="darb-note">{day.parts.filter((part) => done.includes(part.id)).length} من {day.parts.length} أجزاء النهارده</p>
-        <div className="darb-actions">
-            <Link to="/" className="darb-btn is-ghost">رجوع للأسبوع</Link>
-            <Link to="/question" className="darb-btn is-primary">سؤالين الأسبوع</Link>
+    </div>;
+}
+
+function StationPage() {
+    const params = useParams();
+    const dayNumber = Number(params.day ?? '1');
+    const station = Number(params.station ?? '1');
+    const day = WEEK_DAYS.find((d) => d.day === dayNumber) || WEEK_DAYS[0];
+    const part = day.parts.find((p) => p.station === station) || day.parts[0];
+    const c = COMMENTS[part.id];
+    const [tab, setTab] = useState<'read' | 'comment' | 'quiz'>('read');
+    return <div className="cin-page">
+        <div className="cin-wrap">
+            <TopBar />
+            <div className="cin-crumb"><Link to={`/d/${day.day}`}>→</Link><span>اليوم {ar(day.day)}</span><span>·</span><b>المحطة {ar(part.station)} من {ar(day.parts.length)}</b></div>
+            <div className="cin-shero">
+                <p className="k">{STATION_NAMES[part.station - 1]}</p>
+                <div className="row2">
+                    <span className="cin-medal" style={{ color: 'var(--cin-light)' }}><Medal kind={MEDAL_BY_STATION[part.station - 1]} size={38} /></span>
+                    <h2>{fmtRef(part.ref)}</h2>
+                </div>
+            </div>
+            <div className="cin-sw" role="tablist">
+                <button type="button" role="tab" aria-selected={tab === 'read'} className={tab === 'read' ? 'is-on' : ''} onClick={() => setTab('read')}>القراية</button>
+                <button type="button" role="tab" aria-selected={tab === 'comment'} className={tab === 'comment' ? 'is-on' : ''} onClick={() => setTab('comment')}>التفسير</button>
+                <button type="button" role="tab" aria-selected={tab === 'quiz'} className={tab === 'quiz' ? 'is-on' : ''} onClick={() => setTab('quiz')}>أسئلة اتأكد من قرايتك</button>
+            </div>
+            {tab === 'read' ? <div className="cin-panel">
+                <p className="cin-lab">القراية</p>
+                <p className="cin-big">الأصحاح كامل</p>
+                <p className="cin-note">المرجع على الشاشة، والقراية من الكتاب اللي معاك.</p>
+                <div className="cin-chips"><span className="cin-chip">{STATION_NAMES[part.station - 1]}</span><span className="cin-chip">الأسبوع {ar(WEEK_NO)}</span></div>
+                <a className="cin-book" href="#book">اقرا من كتابك ↗</a>
+            </div> : null}
+            {tab === 'comment' ? <div className="cin-panel">
+                <p className="cin-lab">الجزء ده بيتكلم عن إيه</p>
+                <p className="cin-big" style={{ fontSize: '21px' }}>{c.sum}</p>
+                <ol className="cin-olist">{c.say.map((line) => <li key={line}>{line}</li>)}</ol>
+                <p className="cin-lab" style={{ marginTop: '22px' }}>وقفة تأمل</p>
+                <p className="cin-note">{c.key.q}</p>
+                <p className="cin-note">{c.life}</p>
+            </div> : null}
+            {tab === 'quiz' ? <div>
+                <div className="cin-sec">
+                    <h3>أسئلة المحطة</h3>
+                    {QUESTIONS.map((q, i) => <div key={q.id} className="cin-q"><div className="top2">
+                        <span className="qn">{ar(i + 1)}</span><span className="qt">{q.prompt}</span>
+                        <span className="qs">{q.type === 'mcq' ? 'اختيار' : q.type === 'order' ? 'ترتيب' : 'رقم'}</span>
+                    </div></div>)}
+                </div>
+                <div className="cin-sec">
+                    <h3>نقاط قرايتك</h3>
+                    <div className="cin-pts"><b>0</b><span>لسه ما جاوبتش على أسئلة المحطة دي</span></div>
+                </div>
+            </div> : null}
         </div>
     </div>;
 }
@@ -534,6 +612,7 @@ function Shell() {
         <Routes>
             <Route path="/" element={<Week />} />
             <Route path="/d/:day" element={<DayPage />} />
+            <Route path="/d/:day/s/:station" element={<StationPage />} />
             <Route path="/question" element={<Question />} />
             <Route path="/admin" element={<Admin />} />
             <Route path="*" element={<Week />} />

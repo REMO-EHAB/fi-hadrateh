@@ -162,9 +162,8 @@ function Week() {
                             <b>الأسبوع {ar(n)}</b>
                             <em>{rangeLabel(first.day, last.day)}</em>
                         </span>
-                        <span className={`wk-state${dn === days.length ? ' is-done' : ''}`}>
-                            {dn === days.length ? 'خلص ✓' : dn ? `${ar(dn)} من ${ar(days.length)}` : 'لسه'}
-                        </span>
+                        {dn === days.length ? <span className="wk-state is-done">خلص ✓</span>
+                            : dn ? <span className="wk-state">{ar(dn)} من {ar(days.length)}</span> : null}
                     </summary>
                     <div className="wk-days">
                         {days.map((day) => {

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import type React from 'react';
 import { Link, NavLink, Route, Routes, useParams } from 'react-router-dom';
 import { WEEK_DAYS } from './data/days';
 import { COMMENTS, Comment } from './data/commentary';

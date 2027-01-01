@@ -23,8 +23,9 @@
     --ease: cubic-bezier(.2, .7, .3, 1);
     --dur: .28s;
 
-    --font-display: 'Alexandria', sans-serif;
-    --font-text: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+    --font-display: 'Noto Kufi Arabic', sans-serif;
+    --font-text: 'Noto Kufi Arabic', system-ui, sans-serif;
+    --font-verse: 'Amiri', serif;
 
     /* عائلة لون واحدة: كحلي حبر + نور دافي، والطوبي للزرار وبادج واحد */
     --bg: #0F1626;
@@ -1091,16 +1092,18 @@ body {
 
 /* ===== cinematic base (concept 2) — lighter navy, one warm light ===== */
 :root{
-  --cin-1:#2A3348; --cin-2:#222A3B; --cin-3:#1C2331;
+  --display: var(--font-display);
+  --body: var(--font-text);
+  --cin-1:#1A2136; --cin-2:#171E31; --cin-3:#141A2C;
   --cin-light:#F7D08F; --cin-light-2:#FFDCA8;
-  --cin-card:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 55%),rgba(43,53,72,.62);
+  --cin-card:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.035) 58%),#1B2233;
   --cin-stroke:rgba(255,255,255,.16);
 }
 .cin-page{
   background:
-    radial-gradient(92% 36% at 50% -8%, rgba(255,220,168,.30), rgba(247,208,143,.10) 44%, transparent 72%),
-    radial-gradient(120% 72% at 50% 0%, var(--cin-1), var(--cin-2) 58%, var(--cin-3) 100%);
-  min-height:100vh; font-size:16.5px; line-height:1.85; padding:0 18px 46px; position:relative;
+    radial-gradient(120% 46% at 50% -6%, rgba(255,217,160,.15), rgba(247,208,143,.05) 44%, transparent 66%),
+    linear-gradient(180deg, var(--cin-1) 0%, var(--cin-2) 46%, var(--cin-3) 100%);
+  min-height:100vh; font-size:16px; line-height:1.9; padding:0 18px 46px; position:relative;
 }
 .cin-wrap{max-width:390px;margin:0 auto;position:relative}
 .cin-hero{margin:26px 0 0}

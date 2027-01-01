@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent, ReactElement } from 'react';
-import { Link, NavLink, Route, Routes, useParams } from 'react-router-dom';
+import { Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { WEEK_DAYS } from './data/days';
 import { COMMENTS, Comment } from './data/commentary';
 import { SessionProvider, useSession } from './lib/session';
@@ -594,6 +594,7 @@ export function App() {
 
 function Shell() {
     const { ready, user, configured, signOut, profile, isAdmin } = useSession();
+    const cinematic = useLocation().pathname.startsWith('/d/');
     if (!configured) {
         return <div className="darb-app">
             <p className="darb-error">مفاتيح Supabase مش متظبطة. (.env)</p>
@@ -603,12 +604,12 @@ function Shell() {
     if (!user) return <div className="darb-app"><div className="darb-grain" aria-hidden="true" /><Auth /></div>;
     return <div className="darb-app">
         <div className="darb-grain" aria-hidden="true" />
-        <TopBar />
-        <nav className="darb-tabs" aria-label="صفحات المسابقة">
+        {cinematic ? null : <TopBar />}
+        {cinematic ? null : <nav className="darb-tabs" aria-label="صفحات المسابقة">
             <NavLink to="/" end>الأسبوع</NavLink>
             <NavLink to="/question">الأسئلة</NavLink>
             {isAdmin ? <NavLink to="/admin">الإجابات</NavLink> : null}
-        </nav>
+        </nav>}
         <Routes>
             <Route path="/" element={<Week />} />
             <Route path="/d/:day" element={<DayPage />} />
@@ -617,6 +618,6 @@ function Shell() {
             <Route path="/admin" element={<Admin />} />
             <Route path="*" element={<Week />} />
         </Routes>
-        <p className="darb-user">داخل باسم {profile?.name ?? '—'} · <button type="button" className="darb-linkbtn" onClick={() => void signOut()}>خروج</button></p>
+        {cinematic ? null : <p className="darb-user">داخل باسم {profile?.name ?? '—'} · <button type="button" className="darb-linkbtn" onClick={() => void signOut()}>خروج</button></p>}
     </div>;
 }

@@ -233,7 +233,6 @@ function DayPage() {
                     return <Link key={part.id} to={`/d/${day.day}/s/${part.station}`}
                         className={`cin-node s${part.station}${isDone ? ' is-done' : ''}`}>
                         <div className="cin-card">
-                            <span className="cin-ghost">{ar(part.station).padStart(2, '0')}</span>
                             <div className="cin-card-top">
                                 <span className="cin-medal"><Medal kind={MEDAL_BY_STATION[part.station - 1]} size={32} /></span>
                                 <span className="cin-name">{STATION_NAMES[part.station - 1]}
@@ -259,6 +258,7 @@ function DayPage() {
             </section>
             <Link className="cin-cta" to={`/d/${day.day}/s/${nextOpen.station}`}>كمّل اليوم · {STATION_NAMES[nextOpen.station - 1]}</Link>
             <p className="cin-foot">مفيش درجات · القراية من الكتاب اللي معاك</p>
+            <p className="cin-org">مسابقة الكتاب المقدس في سنة · عيلة البطاركة</p>
         </div>
     </div>;
 }
@@ -285,7 +285,7 @@ function StationPage() {
             <div className="cin-sw" role="tablist">
                 <button type="button" role="tab" aria-selected={tab === 'read'} className={tab === 'read' ? 'is-on' : ''} onClick={() => setTab('read')}>القراية</button>
                 <button type="button" role="tab" aria-selected={tab === 'comment'} className={tab === 'comment' ? 'is-on' : ''} onClick={() => setTab('comment')}>التفسير</button>
-                <button type="button" role="tab" aria-selected={tab === 'quiz'} className={tab === 'quiz' ? 'is-on' : ''} onClick={() => setTab('quiz')}>أسئلة اتأكد من قرايتك</button>
+                <button type="button" role="tab" aria-selected={tab === 'quiz'} className={tab === 'quiz' ? 'is-on' : ''} onClick={() => setTab('quiz')}>الأسئلة</button>
             </div>
             {tab === 'read' ? <div className="cin-panel">
                 <p className="cin-lab">القراية</p>
@@ -315,6 +315,7 @@ function StationPage() {
                     <div className="cin-pts"><b>0</b><span>لسه ما جاوبتش على أسئلة المحطة دي</span></div>
                 </div>
             </div> : null}
+            <p className="cin-org">مسابقة الكتاب المقدس في سنة · عيلة البطاركة</p>
         </div>
     </div>;
 }

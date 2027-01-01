@@ -1208,7 +1208,7 @@ body {
 /* ===== خلفية صورة الشمع، مموّهة ومخفّضة، والكروت إزاز فوقها ===== */
 .cin-page:before{
   content:""; position:fixed; inset:-40px; z-index:0; pointer-events:none;
-  background:url('brand/photo.jpg') center 30%/cover no-repeat;
+  background:url('/fi-hadrateh/brand/photo.jpg') center 30%/cover no-repeat;
   filter:blur(13px) saturate(1.05) brightness(.85);
 }
 .cin-page:after{

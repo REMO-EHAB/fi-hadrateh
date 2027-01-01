@@ -40,12 +40,12 @@
   --focus:0 0 0 3px rgba(47,155,255,.3);
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:var(--font-text);color:var(--text);background:#0A0F1C;padding:26px 18px 70px;-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:var(--font-text);color:#E9EDF8;background:#0A0F1C;padding:26px 18px 70px;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1080px;margin:0 auto}
 .eyebrow{font-size:var(--fs-xs);letter-spacing:.2em;color:#7C86A8;margin:0 0 8px}
-h1.page{font-family:var(--font-display);font-size:24px;margin:0 0 26px;font-weight:700}
+h1.page{font-family:var(--font-display);font-size:24px;margin:0 0 26px;font-weight:700;color:#F1F4FF}
 .block{border-radius:22px;padding:24px;margin-bottom:22px;position:relative;overflow:hidden}
-.block.jewel{background:var(--grad);background-color:#1A5A6E}
+.block.jewel{background:linear-gradient(rgba(8,14,30,.14),rgba(8,14,30,.14)),var(--grad);background-color:#1A5A6E}
 .block.light{background:linear-gradient(140deg,#EDE7FF 0%,#DCEBFF 46%,#FFE7E1 100%)}
 .block.jewel{--bg:#111A2E}
 .tname{font-family:var(--font-display);font-size:13px;letter-spacing:.06em;margin:0 0 18px;opacity:.9}
@@ -89,15 +89,16 @@ h1.page{font-family:var(--font-display);font-size:24px;margin:0 0 26px;font-weig
 .field.is-error .hint{color:var(--pink)}
 
 /* ===== glass card ===== */
-.glass{border-radius:var(--r-lg);padding:20px;background:var(--surface);border:1px solid var(--stroke);
+.glass{border-radius:var(--r-lg);padding:20px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.26);
   backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);
-  box-shadow:0 18px 40px rgba(6,10,26,.28), inset 0 1px 0 rgba(255,255,255,.18);
+  box-shadow:0 18px 40px rgba(6,10,26,.32), inset 0 1px 0 rgba(255,255,255,.4);
   transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease),border-color var(--dur) var(--ease)}
 .glass:hover{transform:translateY(-2px);box-shadow:0 24px 50px rgba(6,10,26,.34), inset 0 1px 0 rgba(255,255,255,.24);border-color:var(--stroke-2)}
 .glass h3{font-family:var(--font-display);font-size:17px;margin:0 0 6px}
 .glass p{margin:0;font-size:var(--fs-sm);color:var(--text-2);line-height:1.8}
 .glass .num{font-family:var(--font-display);font-size:30px;color:#fff;letter-spacing:.01em;font-variant-numeric:tabular-nums;margin:0 0 4px}
 .light .glass .num{color:#171B33}
+.theme-light .glass{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.45));border-color:rgba(255,255,255,.9);box-shadow:0 18px 40px rgba(40,44,80,.14), inset 0 1px 0 rgba(255,255,255,.9)}
 .glass .num em{font-style:normal;font-family:var(--font-text);font-size:12px;color:var(--text-3)}
 
 /* ===== segmented + chip ===== */

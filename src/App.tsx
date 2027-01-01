@@ -130,6 +130,14 @@ function CinHeader() {
     </header>;
 }
 
+function rangeLabel(fromDay: number, toDay: number) {
+    const a = DAY_DATES[fromDay - 1] || '';
+    const b = DAY_DATES[toDay - 1] || '';
+    const [na, ma] = a.split(' ');
+    const [nb, mb] = b.split(' ');
+    return ma === mb ? `${na} – ${nb} ${mb}` : `${na} ${ma} – ${nb} ${mb}`;
+}
+
 function Week() {
     const { done } = useProgress();
     const weeks: Day[][] = [];
@@ -152,7 +160,7 @@ function Week() {
                         <span className="wk-num">{ar(n)}</span>
                         <span className="wk-meta">
                             <b>الأسبوع {ar(n)}</b>
-                            <em>{DAY_DATES[first.day - 1]} إلى {DAY_DATES[last.day - 1]}</em>
+                            <em>{rangeLabel(first.day, last.day)}</em>
                         </span>
                         <span className={`wk-state${dn === days.length ? ' is-done' : ''}`}>
                             {dn === days.length ? 'خلص ✓' : dn ? `${ar(dn)} من ${ar(days.length)}` : 'لسه'}
@@ -164,11 +172,9 @@ function Week() {
                             const all = cnt === day.parts.length;
                             const isNext = !all && day.day === days.find((d) => d.parts.some((p) => !done.includes(p.id)))?.day;
                             return <Link key={day.day} to={`/d/${day.day}`} className="wk-day">
-                                <span className="wk-dn">{ar(day.day)}</span>
                                 <span className="wk-dt"><b>{day.wd}</b><em>{DAY_DATES[day.day - 1]}</em></span>
-                                <span className={`wk-st ${all ? 'is-done' : isNext ? 'is-now' : 'is-soon'}`}>
-                                    {all ? 'خلصته ✓' : isNext ? 'دورك' : 'لسه'}
-                                </span>
+                                {all ? <span className="wk-st is-done">قريتها ✓</span>
+                                    : isNext ? <span className="wk-st is-now">دورك</span> : null}
                             </Link>;
                         })}
                     </div>
@@ -201,7 +207,7 @@ function QuestionPanel() {
             <p className="darb-q-prompt">{q.prompt}</p>
         </div>)}
         <div className="darb-actions">
-            <Link to="/question" className="darb-btn is-primary">جاوب سؤالين الأسبوع</Link>
+            <Link to="/question" className="darb-btn is-primary">جاوب سؤالَي الأسبوع</Link>
         </div>
     </div>;
 }
@@ -452,7 +458,7 @@ function Question() {
     if (state === 'sent') {
         return <div className="cin-page"><div className="cin-wrap">
             <section className="darb-hero is-compact">
-                <p className="darb-eyebrow">سؤالين الأسبوع</p>
+                <p className="darb-eyebrow">سؤالا الأسبوع</p>
                 <h1>إجاباتك اتسجلت</h1>
                 <p className="darb-sub">شكرًا يا {profile?.name || 'صديقي'}. ريمون بيشوفها من صفحة الإجابات.</p>
             </section>
@@ -467,11 +473,11 @@ function Question() {
     return <div className="cin-page"><div className="cin-wrap">
         <section className="darb-hero is-compact">
             <p className="darb-eyebrow">الأسبوع الأول</p>
-            <h1>سؤالين الأسبوع</h1>
+            <h1>سؤالا الأسبوع</h1>
             <p className="darb-sub">قراية الأسبوع. مفيش درجات.</p>
         </section>
 
-        <p className="darb-field-note">بتجاوب باسم: <strong>{profile?.name ?? '—'}</strong></p>
+        <p className="darb-field-note">بتجاوب باسم {profile?.name ?? '—'}</p>
 
         <div className="darb-part">
             <div className="darb-part-top"><span className="darb-badge">سؤال 1 · اختيار</span></div>

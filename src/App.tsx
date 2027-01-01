@@ -162,7 +162,9 @@ function Week() {
                             <em>{rangeLabel(first.day, last.day)}</em>
                         </span>
                         {dn === days.length ? <span className="wk-state is-done">خلص ✓</span>
-                            : dn ? <span className="wk-state">{ar(dn)} من {ar(days.length)}</span> : null}
+                            : dn ? <span className="wk-bars" aria-label={`${dn} من ${days.length}`}>
+                                {days.map((d) => <i key={d.day} className={d.parts.every((p) => done.includes(p.id)) ? 'on' : ''} />)}
+                            </span> : null}
                     </summary>
                     <div className="wk-days">
                         {days.map((day) => {

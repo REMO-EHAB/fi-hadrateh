@@ -779,3 +779,9 @@ body {
 .darb-ring span { font-family: var(--ds-font-display); font-size: 15px; font-weight: 700; color: var(--darb-gold); }
 /* اسم الموقع: أميري عادي بيفضل سطر واحد مقروء */
 .darb-gate h1 { font-weight: 400; font-size: 44px; line-height: 1.35; }
+/* اسم الموقع: «في» صغيرة فوق «حضرته» — سطر عنوان مقصود */
+.darb-gate h1.darb-gate-word {
+    display: flex; flex-direction: column; align-items: center; gap: 0;
+    font-size: 46px; line-height: 1.05; white-space: normal; font-weight: 700; color: var(--darb-navy);
+}
+.darb-gate-word-in { font-size: 19px; font-weight: 400; color: var(--darb-gold); letter-spacing: .06em; line-height: 1; margin-bottom: 6px; }

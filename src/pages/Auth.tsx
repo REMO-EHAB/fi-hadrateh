@@ -41,7 +41,7 @@ export function Auth() {
             <div className="darb-mark" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 5.5c2.6-1.2 5.4-1.2 8 .5 2.6-1.7 5.4-1.7 8-.5v12c-2.6-1.2-5.4-1.2-8 .5-2.6-1.7-5.4-1.7-8-.5v-12Z" /><path d="M12 6v12" /></svg>
             </div>
-            <h1>في حضرته</h1>
+            <h1 className="darb-gate-word"><span className="darb-gate-word-in">في</span><span>حضرته</span></h1>
             <p className="darb-gate-sub">رحلة سنة في كلمة الله</p>
             <div className="darb-gate-rule" aria-hidden="true">✦</div>
         </section>

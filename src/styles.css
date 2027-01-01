@@ -75,6 +75,7 @@ body {
 /* ===================== shell ===================== */
 .darb-app {
     position: relative;
+    text-align: start;
     min-height: 100vh;
     max-width: 480px;
     margin-inline: auto;
@@ -928,7 +929,13 @@ body {
 
 .darb-submit.is-brick:hover { background: var(--accent-2); }
 .darb-submit:active { transform: translateY(1px) scale(.995); }
-.darb-submit:disabled { opacity: .45; cursor: default; box-shadow: none; }
+.darb-submit:disabled {
+    background: rgba(255, 255, 255, .1);
+    border-color: var(--stroke);
+    color: var(--text-3);
+    box-shadow: none;
+    cursor: default;
+}
 
 /* ===================== الدخول ===================== */
 .darb-gate {

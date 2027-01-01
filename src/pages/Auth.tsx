@@ -65,7 +65,7 @@ export function Auth() {
             </label>
             {error ? <p className="darb-error">{error}</p> : null}
             {sent ? <p className="darb-note">{sent}</p> : null}
-            <button type="submit" className="darb-submit" disabled={busy}>{busy ? 'لحظة…' : mode === 'login' ? 'دخول' : 'تسجيل'}</button>
+            <button type="submit" className="darb-submit is-brick" disabled={busy}>{busy ? 'لحظة…' : mode === 'login' ? 'دخول' : 'تسجيل'}</button>
         </form>
         </div>
 

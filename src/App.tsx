@@ -100,7 +100,7 @@ function Week() {
     const doneDays = WEEK_DAYS.filter((day) => day.parts.every((part) => done.includes(part.id))).length;
     return <div className="darb-page">
         <section className="darb-hero">
-            <p className="darb-eyebrow">الأسبوع {WEEK_NO} من {TOTAL_WEEKS}</p>
+            <p className="darb-eyebrow">{WEEK_DATES.split(' إلى ')[0]}</p>
             <h1>{WEEK_TITLE}</h1>
             <p className="darb-sub">{WEEK_DATES}</p>
             <div className="darb-stats">
@@ -365,7 +365,7 @@ function Question() {
 
     return <div className="darb-page">
         <section className="darb-hero is-compact">
-            <p className="darb-eyebrow">الأسبوع {WEEK_NO} من {TOTAL_WEEKS}</p>
+            <p className="darb-eyebrow">مبنيين على قراية الأسبوع</p>
             <h1>سؤالين الأسبوع</h1>
             <p className="darb-sub">مبنيين على قراية الأسبوع وتفسيرها. مفيش درجات.</p>
         </section>

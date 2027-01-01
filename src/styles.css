@@ -712,6 +712,22 @@ body {
 
 .darb-options { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
 
+/* قزاز جوه قزاز بيبقى تقيل: البلوكات جوه كارت المحطة بقت مسطحة */
+.darb-part .darb-q,
+.darb-part .darb-comment,
+.darb-part .darb-num {
+    background: none;
+    border: 0;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    padding: 0;
+    margin-top: 12px;
+}
+
+.darb-part .darb-q::after,
+.darb-part .darb-comment::after { display: none; }
+
 /* الإجابة المختارة ذهبي = نور، مش أحمر = غلط */
 .darb-option {
     display: flex;
@@ -731,6 +747,8 @@ body {
 }
 
 .darb-option:hover { border-color: var(--stroke-2); background: rgba(255, 255, 255, .12); }
+
+.darb-option > span:last-child { flex: 1; min-width: 0; text-align: start; }
 
 .darb-option.is-picked {
     border-color: var(--light);
@@ -899,6 +917,16 @@ body {
 }
 
 .darb-submit:hover { background: #F6CD76; }
+
+/* شاشة الدخول: النبيتي هو الـCTA، مش النور */
+.darb-submit.is-brick {
+    background: var(--accent);
+    color: var(--on-accent);
+    border-color: rgba(255, 255, 255, .22);
+    box-shadow: 0 12px 26px rgba(155, 63, 72, .4), inset 0 1px 0 rgba(255, 255, 255, .3);
+}
+
+.darb-submit.is-brick:hover { background: var(--accent-2); }
 .darb-submit:active { transform: translateY(1px) scale(.995); }
 .darb-submit:disabled { opacity: .45; cursor: default; box-shadow: none; }
 

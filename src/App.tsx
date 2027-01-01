@@ -1,0 +1,546 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, NavLink, Route, Routes, useParams } from 'react-router-dom';
+import { WEEK_DAYS } from './data/days';
+import { COMMENTS, Comment } from './data/commentary';
+import { SessionProvider, useSession } from './lib/session';
+import { supabase } from './lib/supabase';
+import { Auth } from './pages/Auth';
+
+const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+const ar = (value: number | string) => String(value).replace(/\d/g, (d) => AR_DIGITS[Number(d)]);
+
+const WEEK_TITLE = 'من الهيكل للمذود';
+const WEEK_DATES = 'السبت ٢ يناير إلى الجمعة ٨ يناير';
+const TREASURE = 'طوبيا ١-٣';
+const TOTAL_PARTS = WEEK_DAYS.length * 3;
+const STATION_NAMES = ['الإنجيل', 'التوراة', 'المزامير'];
+const DAY_DATES = ['٢ يناير', '٣ يناير', '٤ يناير', '٥ يناير', '٦ يناير', '٧ يناير', '٨ يناير'];
+
+type Station = { id: string; n: number; name: string; range: string; note: string; tone: string };
+
+const STATIONS: Station[] = [
+    { id: 's1', n: 1, name: 'الإنجيل', range: 'لوقا ١:١ إلى ٣:٣٨', note: 'من البشارة بميلاد يوحنا لميلاد المسيح وأول ظهور له.', tone: 'green' },
+    { id: 's2', n: 2, name: 'التوراة', range: 'تكوين ١ إلى ١٤', note: 'الخلقة، والطوفان، وبداية طريق إبراهيم.', tone: 'clay' },
+    { id: 's3', n: 3, name: 'المزامير', range: 'مزامير ١ إلى ٧', note: 'سبع مزامير، واحد كل يوم.', tone: 'olive' },
+];
+
+type Mcq = { id: string; type: 'mcq'; prompt: string; options: string[] };
+type Order = { id: string; type: 'order'; prompt: string; items: string[]; start: number[] };
+type Num = { id: string; type: 'num'; prompt: string; hint: string };
+type NumberQ = { id: string; type: 'number'; prompt: string; unit: string };
+type Question = Mcq | Order | NumberQ;
+
+const QUESTIONS: Question[] = [
+    {
+        id: 'q1',
+        type: 'mcq',
+        prompt: 'زكريا ومريم سمعوا وعدًا مستحيلًا. إيه اللي بيفرق بينهم في اللي قرأته؟',
+        options: [
+            'زكريا كان أضعف في الإيمان، ومريم كانت أقوى منه',
+            'الاتنين آمنوا، لكن مريم سلّمت من غير ما تطلب آية',
+            'زكريا كان عايز يعرف التفاصيل، ومريم ماكانتش فاهمة',
+            'مفيش فرق، الاتنين اتقالهم نفس الكلام ونفس الرد',
+        ],
+    },
+    {
+        id: 'q2',
+        type: 'order',
+        prompt: 'رتّب اللي حصل في الأسبوع ده من الأول للآخر.',
+        items: [
+            'البشارة لزكريا في الهيكل',
+            'البشارة لمريم في الناصرة',
+            'زيارة مريم لأليصابات وتسبحتها',
+            'ميلاد يوحنا وتسبحة زكريا',
+            'ميلاد المسيح والبشارة للرعاة',
+            'عماد المسيح في الأردن',
+        ],
+        start: [3, 0, 5, 1, 4, 2],
+    },
+];
+
+const DEMO_NUM: Num = {
+    id: 'demo-num',
+    type: 'num',
+    prompt: 'في تكوين ١، كم مرة تتكرر عبارة «وَكَانَ مَسَاءٌ وَكَانَ صَبَاحٌ»؟ اكتب الرقم.',
+    hint: 'اكتب الرقم بلوحة الأرقام تحت.',
+};
+
+/* Progress and answers live in Supabase, scoped to the signed-in student. */
+const WEEK_NUMBER = 1;
+
+function useProgress() {
+    const { done, togglePart, progressReady } = useSession();
+    return { done, toggle: (id: string) => { void togglePart(id); }, ready: progressReady };
+}
+
+const Mark = () => <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+const Chev = () => <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true"><path d="M14 6l-6 6 6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+const BookIcon = () => <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M4 5.5c2.6-1.2 5.4-1.2 8 .5 2.6-1.7 5.4-1.7 8-.5v12c-2.6-1.2-5.4-1.2-8 .5-2.6-1.7-5.4-1.7-8-.5v-12Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" /><path d="M12 6v12" stroke="currentColor" strokeWidth="1.6" /></svg>;
+
+/* Arabic-Indic ranges read badly with a hyphen in RTL: "1:1-25" flips. Use "إلى". */
+function fmtRef(ref: string): string {
+    return ref
+        .replace(/([٠-٩]+):([٠-٩]+)-([٠-٩]+)/g, '$1:$2 إلى $3')
+        .replace(/([٠-٩]+)-([٠-٩]+)/g, '$1 إلى $2');
+}
+
+function Ring({ done }: { done: number }) {
+    const pct = Math.min(1, done / TOTAL_PARTS);
+    const r = 20;
+    const c = 2 * Math.PI * r;
+    return <div className="darb-ring" aria-label={`${ar(done)} من ${ar(TOTAL_PARTS)} جزء`}>
+        <svg viewBox="0 0 48 48" width="48" height="48">
+            <circle cx="24" cy="24" r={r} fill="none" stroke="rgba(255,255,255,.22)" strokeWidth="3.5" />
+            <circle cx="24" cy="24" r={r} fill="none" stroke="var(--darb-mint)" strokeWidth="3.5" strokeLinecap="round"
+                strokeDasharray={`${c}`} strokeDashoffset={`${c * (1 - pct)}`} transform="rotate(-90 24 24)" className="darb-ring-arc" />
+        </svg>
+        <span>{ar(done)}<em>/{ar(TOTAL_PARTS)}</em></span>
+    </div>;
+}
+
+function TopBar({ done }: { done: number }) {
+    return <header className="darb-top">
+        <div className="darb-brand">
+            <span className="darb-logo"><BookIcon /></span>
+            <span className="darb-brand-text">
+                <strong>في حضرته</strong>
+                <em>رحلة سنة في كلمة الله</em>
+            </span>
+        </div>
+        <Ring done={done} />
+    </header>;
+}
+
+function Week() {
+    const { done } = useProgress();
+    return <div className="darb-page">
+        <TopBar done={done.length} />
+        <section className="darb-hero">
+            <p className="darb-eyebrow">الأسبوع الأول</p>
+            <h1>{WEEK_TITLE}</h1>
+            <p className="darb-sub">{WEEK_DATES} · ٢١ جزء</p>
+            <div className="darb-road" aria-hidden="true">
+                {WEEK_DAYS.map((day, i) => {
+                    const count = day.parts.filter((part) => done.includes(part.id)).length;
+                    return <span key={day.day} className={`darb-node${count === 3 ? ' is-done' : count > 0 ? ' is-part' : ''}`} style={{ ['--i' as string]: i }} />;
+                })}
+            </div>
+        </section>
+
+        <Link to="/question" className="darb-cta">
+            <span className="darb-cta-pill">سؤالين الأسبوع</span>
+            <span className="darb-cta-text">إجابة واحدة من الاختيارات، وواحدة بالترتيب. بتتقفل الجمعة.</span>
+            <span className="darb-cta-go">ابدأ <Chev /></span>
+        </Link>
+
+        <h2 className="darb-h2">أيام الأسبوع السبعة</h2>
+        <div className="darb-daylist">
+            {WEEK_DAYS.map((day, i) => {
+                const count = day.parts.filter((part) => done.includes(part.id)).length;
+                const allDone = count === 3;
+                return <Link key={day.day} to={`/d/${day.day}`} className={`darb-daycard${allDone ? ' is-done' : ''}`} style={{ ['--i' as string]: i }}>
+                    <span className="darb-daycard-head">
+                        <span className="darb-daycard-num">{allDone ? <Mark /> : ar(day.day)}</span>
+                        <span className="darb-daycard-title">
+                            <strong>اليوم {ar(day.day)} · {day.wd}</strong>
+                            <em>{DAY_DATES[day.day - 1]} ٢٠٢٧</em>
+                        </span>
+                        <span className="darb-daycard-count">{ar(count)} من {ar(3)}</span>
+                    </span>
+                    <span className="darb-daycard-parts">
+                        {day.parts.map((part) => <span key={part.id} className={`darb-line is-s${part.station}${done.includes(part.id) ? ' is-done' : ''}`}>
+                            <i className="darb-line-dot" aria-hidden="true" />
+                            <span className="darb-line-station">{STATION_NAMES[part.station - 1]}</span>
+                            <span className="darb-line-sep" aria-hidden="true">·</span>
+                            <span className="darb-line-ref">{fmtRef(part.ref)}</span>
+                        </span>)}
+                    </span>
+                </Link>;
+            })}
+        </div>
+
+        <div className="darb-treasure">
+            <span className="darb-treasure-label">كنز الجمعة</span>
+            <p>{TREASURE} — القراية الزيادة اللي الكتاب بيحطها آخر الأسبوع.</p>
+        </div>
+
+        <p className="darb-note">القراية من كتاب «في حضرته» اللي معاك. مفيش درجات ومفيش رسوب.</p>
+    </div>;
+}
+
+function CommentaryBlock({ c }: { c: Comment }) {
+    return <div className="darb-comment">
+        <span className="darb-pill">التفسير</span>
+        <ol className="darb-say">{c.say.map((line) => <li key={line}>{line}</li>)}</ol>
+        <blockquote className="darb-key">{c.key.q}<span>{c.key.m}</span></blockquote>
+        <div className="darb-two">
+            <div><h4>ملخص</h4><p>{c.sum}</p></div>
+            <div><h4>في حياتنا</h4><p>{c.life}</p></div>
+        </div>
+        {c.more ? <details className="darb-more"><summary>اقرا أكتر</summary><p>{c.more}</p></details> : null}
+    </div>;
+}
+
+function QuestionPanel() {
+    return <div className="darb-parts">
+        {QUESTIONS.map((q, i) => <div key={q.id} className="darb-part" style={{ ['--i' as string]: i }}>
+            <div className="darb-part-top">
+                <span className="darb-badge">سؤال {ar(i + 1)} · {q.type === 'mcq' ? 'اختيار' : q.type === 'order' ? 'ترتيب' : 'رقم'}</span>
+            </div>
+            <p className="darb-q-prompt">{q.prompt}</p>
+        </div>)}
+        <div className="darb-actions">
+            <Link to="/question" className="darb-btn is-primary">جاوب سؤالين الأسبوع</Link>
+        </div>
+    </div>;
+}
+
+function DayPage() {
+    const params = useParams();
+    const dayNumber = Number(params.day ?? '1');
+    const { done, toggle, ready } = useProgress();
+    const [tab, setTab] = useState<'read' | 'comment' | 'question'>('read');
+    const day = WEEK_DAYS.find((d) => d.day === dayNumber) || WEEK_DAYS[0];
+    return <div className="darb-page">
+        <TopBar done={done.length} />
+        <section className="darb-hero is-compact">
+            <p className="darb-eyebrow">الأسبوع الأول · {day.wd}</p>
+            <h1>اليوم {ar(day.day)}</h1>
+            <p className="darb-sub">{DAY_DATES[day.day - 1]} ٢٠٢٧ · ٣ محطات</p>
+        </section>
+        <div className="darb-seg" role="tablist">
+            <button type="button" role="tab" aria-selected={tab === 'read'} className={tab === 'read' ? 'is-on' : ''} onClick={() => setTab('read')}>القراية</button>
+            <button type="button" role="tab" aria-selected={tab === 'comment'} className={tab === 'comment' ? 'is-on' : ''} onClick={() => setTab('comment')}>التفسير</button>
+            <button type="button" role="tab" aria-selected={tab === 'question'} className={tab === 'question' ? 'is-on' : ''} onClick={() => setTab('question')}>السؤال</button>
+        </div>
+        {tab === 'question' ? <QuestionPanel /> : <div className="darb-parts">
+            {day.parts.map((part, index) => {
+                const isDone = done.includes(part.id);
+                return <article key={part.id} className={`darb-part is-s${part.station}`} style={{ ['--i' as string]: index }}>
+                    <div className="darb-part-top">
+                        <span className="darb-badge">المحطة {ar(part.station)} · {STATION_NAMES[part.station - 1]}</span>
+                        {tab === 'read' ? null : <h2>{fmtRef(part.ref)}</h2>}
+                        {tab === 'read' ? <button type="button" className={`darb-check${isDone ? ' is-done' : ''}`} disabled={!ready}
+                            aria-pressed={isDone} onClick={() => toggle(part.id)}>
+                            <span className="darb-check-box">{isDone ? <Mark /> : null}</span>
+                            <span>{isDone ? 'خلصته' : 'علّم'}</span>
+                        </button> : null}
+                    </div>
+                    {tab === 'read' ? <div className="darb-refcard">
+                        <p className="darb-refcard-ref">{fmtRef(part.ref)}</p>
+                        <p className="darb-refcard-key">{COMMENTS[part.id].key.q}</p>
+                        <p className="darb-refcard-sum">{COMMENTS[part.id].sum}</p>
+                        <button type="button" className="darb-refcard-more" onClick={() => setTab('comment')}>التفسير كامل ←</button>
+                    </div> : <CommentaryBlock c={COMMENTS[part.id]} />}
+                </article>;
+            })}
+        </div>}
+        <div className="darb-actions">
+            <Link to="/" className="darb-btn is-ghost">رجوع للأسبوع</Link>
+            <Link to="/question" className="darb-btn is-primary">سؤالين الأسبوع</Link>
+        </div>
+    </div>;
+}
+
+function NumberCard({ value, onChange }: { value: string; onChange: (next: string) => void }) {
+    const keys = ['١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩', '٠', '⌫'];
+    return <div className="darb-num">
+        <div className={`darb-num-display${value ? ' is-filled' : ''}`}>{value || <span>اكتب الرقم هنا</span>}</div>
+        <div className="darb-keypad">
+            {keys.map((key) => key === '⌫'
+                ? <button key={key} type="button" className="darb-numkey is-del" onClick={() => onChange(value.slice(0, -1))}>مسح</button>
+                : <button key={key} type="button" className="darb-numkey" onClick={() => onChange((value + key).slice(0, 3))}>{key}</button>)}
+        </div>
+        <p className="darb-num-hint">{DEMO_NUM.hint}</p>
+    </div>;
+}
+
+function McqCard({ q, value, onPick }: { q: Mcq; value: number | null; onPick: (i: number) => void }) {
+    return <div className="darb-q">
+        <p className="darb-q-prompt">{q.prompt}</p>
+        <div className="darb-options">
+            {q.options.map((option, i) => <button key={option} type="button"
+                className={`darb-option${value === i ? ' is-picked' : ''}`} onClick={() => onPick(i)} aria-pressed={value === i}>
+                <span className="darb-radio">{value === i ? <Mark /> : null}</span>
+                <span>{option}</span>
+            </button>)}
+        </div>
+    </div>;
+}
+
+function OrderCard({ q, order, setOrder }: { q: Order; order: number[]; setOrder: (next: number[]) => void }) {
+    const [drag, setDrag] = useState<number | null>(null);
+    const rowRefs = useRef<(HTMLLIElement | null)[]>([]);
+
+    const move = (from: number, to: number) => {
+        if (to < 0 || to >= order.length || from === to) return;
+        const next = order.slice();
+        const [item] = next.splice(from, 1);
+        next.splice(to, 0, item);
+        setOrder(next);
+    };
+
+    const onPointerDown = (index: number) => (event: React.PointerEvent<HTMLLIElement>) => {
+        if ((event.target as HTMLElement).closest('.darb-arrows')) return;
+        setDrag(index);
+        event.currentTarget.setPointerCapture(event.pointerId);
+    };
+    const onPointerMove = (event: React.PointerEvent<HTMLLIElement>) => {
+        if (drag === null) return;
+        const y = event.clientY;
+        rowRefs.current.forEach((row, index) => {
+            if (!row || index === drag) return;
+            const box = row.getBoundingClientRect();
+            if (y > box.top && y < box.bottom) move(drag, index);
+        });
+    };
+    const onPointerUp = () => setDrag(null);
+
+    return <div className="darb-q">
+        <p className="darb-q-prompt">{q.prompt}</p>
+        <p className="darb-q-hint">اسحب السطر لمكانه، أو استخدم الأسهم.</p>
+        <ol className="darb-order">
+            {order.map((itemIndex, position) => <li key={q.items[itemIndex]}
+                ref={(el) => { rowRefs.current[position] = el; }}
+                className={`darb-order-row${drag === position ? ' is-dragging' : ''}`}
+                onPointerDown={onPointerDown(position)}
+                onPointerMove={onPointerMove}
+                onPointerUp={onPointerUp}
+                onPointerCancel={onPointerUp}
+            >
+                <span className="darb-order-num">{ar(position + 1)}</span>
+                <span className="darb-order-text">{q.items[itemIndex]}</span>
+                <span className="darb-arrows">
+                    <button type="button" aria-label="فوق" onClick={() => move(position, position - 1)}>▲</button>
+                    <button type="button" aria-label="تحت" onClick={() => move(position, position + 1)}>▼</button>
+                </span>
+            </li>)}
+        </ol>
+    </div>;
+}
+
+function Question() {
+    const { profile, user } = useSession();
+    const [pick, setPick] = useState<number | null>(null);
+    const [order, setOrder] = useState<number[]>(() => {
+        const q = QUESTIONS.find((item) => item.type === 'order') as Order;
+        return q.start;
+    });
+    const [num, setNum] = useState('');
+    const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+    const [error, setError] = useState('');
+
+    const complete = useMemo(() => pick !== null, [pick]);
+
+    const send = async () => {
+        if (state === 'sending' || !user) return;
+        setState('sending');
+        setError('');
+        try {
+            const rows = [
+                { user_id: user.id, week: WEEK_NUMBER, qid: 'q1', type: 'mcq', value: { pick } },
+                { user_id: user.id, week: WEEK_NUMBER, qid: 'q2', type: 'order', value: { order: order.map((k) => (QUESTIONS[1] as Order).items[k]) } },
+            ];
+            const { error: dbError } = await supabase.from('answers').upsert(rows, { onConflict: 'user_id,week,qid' });
+            if (dbError) throw new Error(dbError.message);
+            setState('sent');
+        } catch (e) {
+            setState('error');
+            setError(e instanceof Error ? e.message : 'حصلت مشكلة');
+        }
+    };
+
+    if (state === 'sent') {
+        return <div className="darb-page">
+            <TopBar done={0} />
+            <section className="darb-hero is-compact">
+                <p className="darb-eyebrow">سؤالين الأسبوع</p>
+                <h1>إجاباتك اتسجلت</h1>
+                <p className="darb-sub">شكرًا يا {profile?.name || 'صديقي'}. ريمون بيشوفها من صفحة الإجابات.</p>
+            </section>
+            <div className="darb-actions">
+                <Link to="/" className="darb-btn is-ghost">رجوع للأسبوع</Link>
+                <Link to="/admin" className="darb-btn is-primary">الإجابات</Link>
+            </div>
+        </div>;
+    }
+
+    return <div className="darb-page">
+        <TopBar done={0} />
+        <section className="darb-hero is-compact">
+            <p className="darb-eyebrow">الأسبوع الأول</p>
+            <h1>سؤالين الأسبوع</h1>
+            <p className="darb-sub">مبنيين على قراية الأسبوع وتفسيرها. مفيش درجات.</p>
+        </section>
+
+        <p className="darb-field-note">بتجاوب باسم: <strong>{profile?.name ?? '—'}</strong></p>
+
+        <div className="darb-part">
+            <div className="darb-part-top"><span className="darb-badge">سؤال ١ · اختيار</span></div>
+            <McqCard q={QUESTIONS[0] as Mcq} value={pick} onPick={setPick} />
+        </div>
+
+        <div className="darb-part">
+            <div className="darb-part-top"><span className="darb-badge">سؤال ٢ · ترتيب</span></div>
+            <OrderCard q={QUESTIONS[1] as Order} order={order} setOrder={setOrder} />
+        </div>
+
+        <div className="darb-part is-demo">
+            <div className="darb-part-top">
+                <span className="darb-badge is-clay">نموذج · سؤال رقم</span>
+            </div>
+            <NumberCard value={num} onChange={setNum} />
+            <p className="darb-demo-note">ده عرض لشكل السؤال الرقمي. كل أسبوع فيه سؤالين بالكتير، فالنموذج ده مش بيتحسب ولا بيتبعت.</p>
+        </div>
+
+        <button type="button" className="darb-submit" onClick={send} disabled={state === 'sending' || !complete}>
+            {state === 'sending' ? 'بيتبعت…' : 'ابعت الإجابات'}
+        </button>
+        {!complete ? <p className="darb-note">اختار إجابة السؤال الأول الأول.</p> : null}
+        {state === 'error' ? <p className="darb-error">الإجابات مااتسجلتش. جرّب تاني. ({error})</p> : null}
+    </div>;
+}
+
+type AdminStudent = {
+    id: string;
+    name: string;
+    phone: string;
+    role: string;
+    done: number;
+    answers: { week: number; qid: string; type: string; value: Record<string, unknown>; created_at: string }[];
+};
+
+async function callAdmin<T>(body: Record<string, unknown>): Promise<T> {
+    const { data } = await supabase.auth.getSession();
+    const token = data.session?.access_token;
+    if (!token) throw new Error('محتاج تدخل تاني');
+    const res = await fetch('/api/admin', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
+        body: JSON.stringify(body),
+    });
+    const payload = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error((payload as { error?: string }).error ?? `فشل الطلب (${res.status})`);
+    return payload as T;
+}
+
+function Admin() {
+    const { isAdmin, profile } = useSession();
+    const [students, setStudents] = useState<AdminStudent[] | null>(null);
+    const [error, setError] = useState('');
+    const [busy, setBusy] = useState('');
+    const [notice, setNotice] = useState('');
+
+    const load = () => {
+        setError('');
+        callAdmin<{ students: AdminStudent[] }>({ action: 'list' })
+            .then((payload) => setStudents(payload.students))
+            .catch((e) => setError(e instanceof Error ? e.message : 'حصلت مشكلة'));
+    };
+
+    useEffect(() => {
+        if (!isAdmin) return;
+        load();
+    }, [isAdmin]);
+
+    const resetPassword = async (student: AdminStudent) => {
+        const next = window.prompt(`باسورد جديد لـ ${student.name} (٦ حروف على الأقل)`);
+        if (!next || next.length < 6) return;
+        setBusy(student.id);
+        setNotice('');
+        try {
+            await callAdmin({ action: 'reset-password', userId: student.id, password: next });
+            setNotice(`باسورد ${student.name} اتغير.`);
+        } catch (e) {
+            setError(e instanceof Error ? e.message : 'حصلت مشكلة');
+        } finally {
+            setBusy('');
+        }
+    };
+
+    if (!isAdmin) {
+        return <div className="darb-page">
+            <TopBar done={0} />
+            <section className="darb-hero is-compact">
+                <p className="darb-eyebrow">لوحة ريمون</p>
+                <h1>الإجابات</h1>
+                <p className="darb-sub">الصفحة دي لصاحب المسابقة بس. انت داخل باسم {profile?.name ?? '—'}.</p>
+            </section>
+            <div className="darb-actions">
+                <Link to="/" className="darb-btn is-ghost">رجوع للأسبوع</Link>
+            </div>
+        </div>;
+    }
+
+    return <div className="darb-page">
+        <TopBar done={0} />
+        <section className="darb-hero is-compact">
+            <p className="darb-eyebrow">لوحة ريمون</p>
+            <h1>الطلبة والإجابات</h1>
+            <p className="darb-sub">{students ? `${ar(students.length)} طالب مسجل` : 'بتتحمّل…'}</p>
+        </section>
+        {error ? <p className="darb-error">{error}</p> : null}
+        {notice ? <p className="darb-note">{notice}</p> : null}
+        {students && students.length === 0 ? <p className="darb-note">لسه مفيش حد سجل.</p> : null}
+        {students ? <div className="darb-entries">
+            {students.map((student) => <div key={student.id} className="darb-entry">
+                <div className="darb-entry-head">
+                    <b>{student.name}</b>
+                    <span>{student.phone} · {ar(student.done)} جزء</span>
+                </div>
+                {student.answers.length === 0
+                    ? <p className="darb-entry-empty">لسه ماجاوبش.</p>
+                    : student.answers.map((answer) => <div key={`${answer.week}-${answer.qid}`} className="darb-entry-answer">
+                        <span className="darb-entry-q">{answer.qid === 'q1' ? 'اختيار' : answer.qid === 'q2' ? 'ترتيب' : answer.type}</span>
+                        <p>{describeAnswer(answer)}</p>
+                    </div>)}
+                <button type="button" className="darb-entry-reset" disabled={busy === student.id} onClick={() => void resetPassword(student)}>
+                    {busy === student.id ? 'بيتغير…' : 'تغيير الباسورد'}
+                </button>
+            </div>)}
+        </div> : null}
+    </div>;
+}
+
+function describeAnswer(answer: { qid: string; type: string; value: Record<string, unknown> }): string {
+    if (answer.qid === 'q1') {
+        const pick = Number(answer.value?.pick);
+        const options = (QUESTIONS[0] as Mcq).options;
+        return Number.isFinite(pick) && options[pick] ? options[pick] : '—';
+    }
+    if (answer.qid === 'q2') {
+        const order = answer.value?.order;
+        if (Array.isArray(order)) return order.map((line, i) => `${ar(i + 1)}. ${String(line)}`).join('  ');
+    }
+    return '—';
+}
+
+export function App() {
+    return <SessionProvider><Shell /></SessionProvider>;
+}
+
+function Shell() {
+    const { ready, user, configured, signOut, profile, isAdmin } = useSession();
+    if (!configured) {
+        return <div className="darb-app">
+            <p className="darb-error">مفاتيح Supabase مش متظبطة. (.env)</p>
+        </div>;
+    }
+    if (!ready) return <div className="darb-app"><p className="darb-note">لحظة…</p></div>;
+    if (!user) return <div className="darb-app"><Auth /></div>;
+    return <div className="darb-app">
+        <nav className="darb-tabs" aria-label="صفحات المسابقة">
+            <NavLink to="/" end>الأسبوع</NavLink>
+            <NavLink to="/question">الأسئلة</NavLink>
+            {isAdmin ? <NavLink to="/admin">الإجابات</NavLink> : null}
+        </nav>
+        <Routes>
+            <Route path="/" element={<Week />} />
+            <Route path="/d/:day" element={<DayPage />} />
+            <Route path="/question" element={<Question />} />
+            <Route path="/admin" element={<Admin />} />
+            <Route path="*" element={<Week />} />
+        </Routes>
+        <p className="darb-user">داخل باسم {profile?.name ?? '—'} · <button type="button" className="darb-linkbtn" onClick={() => void signOut()}>خروج</button></p>
+    </div>;
+}

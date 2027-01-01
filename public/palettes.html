@@ -6,92 +6,112 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; }
-  body { margin:0; background:#0b0b0c; font-family:'IBM Plex Sans Arabic',sans-serif; padding:18px; }
-  .wrap { display:flex; gap:18px; }
-  .panel { flex:1; border-radius:18px; padding:14px; position:relative; overflow:hidden; }
-  .tag { display:flex; align-items:center; gap:10px; margin-bottom:12px; font-size:14px; font-weight:600; }
-  .num { width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:13px; font-weight:700; }
-  .name { font-size:13.5px; opacity:.9; }
-  .sw { display:flex; gap:6px; margin-inline-start:auto; }
-  .sw i { width:16px; height:16px; border-radius:5px; display:block; }
-  /* mini phone */
-  .phone { width:230px; margin:0 auto; border-radius:26px; padding:18px 14px; position:relative; overflow:hidden; }
-  .brand { display:flex; align-items:center; gap:8px; justify-content:center; margin-bottom:16px; }
-  .logo { width:30px; height:30px; border-radius:9px; display:grid; place-items:center; }
-  .brand h1 { font-family:'Amiri',serif; font-size:20px; margin:0; line-height:1; }
-  .kicker { text-align:center; font-size:8.5px; letter-spacing:.06em; margin:4px 0 14px; }
-  .card { border-radius:16px; padding:14px 12px; }
-  .lbl { font-size:9px; margin:0 0 5px; }
-  .inp { height:32px; border-radius:9px; margin-bottom:10px; display:flex; align-items:center; padding:0 10px; font-size:10px; }
-  .btn { height:34px; border-radius:10px; display:grid; place-items:center; font-size:11.5px; font-weight:600; margin-top:4px; }
-  .foot { text-align:center; font-size:8.5px; margin-top:10px; }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:#0A0A0B;font-family:'IBM Plex Sans Arabic',sans-serif;padding:16px;display:flex;gap:16px;align-items:stretch}
+  .panel{flex:1;border-radius:20px;padding:16px 16px 14px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+  .panel::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background:radial-gradient(120% 80% at 50% -10%,rgba(255,255,255,.06),transparent 60%)}
+  .head{display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+  .num{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:14px;font-weight:700;flex:0 0 auto}
+  .titles{display:flex;flex-direction:column;line-height:1.25}
+  .titles b{font-size:14px;font-weight:700}
+  .titles span{font-size:10px;opacity:.62;letter-spacing:.02em}
+  .chips{display:flex;gap:6px;margin-inline-start:auto}
+  .chips i{width:18px;height:18px;border-radius:6px;display:block;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+  .stage{flex:1;display:grid;place-items:center;position:relative;z-index:1;margin-top:12px}
 
-  /* palette 1 — ink + warm gold + cream */
-  .p1 { background:#14110d; color:#F6EFE1; }
-  .p1 .tag { color:#E8D9BC; }
-  .p1 .num { background:#C9A227; color:#14110d; }
-  .p1 .phone { background:linear-gradient(170deg,#1D1813 0%,#14110d 55%,#0F0D0A 100%); border:1px solid #2E2620; box-shadow:inset 0 1px 0 rgba(246,239,225,.06); }
-  .p1 .logo { background:rgba(201,162,39,.14); border:1px solid rgba(201,162,39,.45); color:#C9A227; }
-  .p1 .brand h1 { color:#F6EFE1; }
-  .p1 .kicker { color:#C9A227; }
-  .p1 .card { background:rgba(246,239,225,.045); border:1px solid rgba(201,162,39,.22); }
-  .p1 .lbl { color:#B8A98E; }
-  .p1 .inp { background:rgba(246,239,225,.06); border:1px solid rgba(246,239,225,.12); color:#EFE4CE; }
-  .p1 .btn { background:linear-gradient(180deg,#D8B23C,#B98F1C); color:#191308; box-shadow:0 6px 14px rgba(201,162,39,.22); }
-  .p1 .foot { color:#8C7F68; }
+  .phone{width:252px;border-radius:30px;padding:20px 16px 16px;position:relative;overflow:hidden}
+  .phone::after{content:'';position:absolute;inset:0;border-radius:30px;pointer-events:none;
+    background:radial-gradient(100% 60% at 50% 0%,rgba(255,255,255,.07),transparent 55%)}
+  .mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;margin:0 auto 10px}
+  .mark svg{width:17px;height:17px}
+  .brand{font-family:'Amiri',serif;font-size:23px;text-align:center;margin:0;line-height:1.1}
+  .kicker{text-align:center;font-size:9px;letter-spacing:.08em;margin:7px 0 0}
+  .rule{height:1px;margin:13px auto;width:44px;opacity:.5}
+  .card{border-radius:16px;padding:13px 12px 14px}
+  .lbl{font-size:9px;margin:0 0 5px;letter-spacing:.02em}
+  .inp{height:33px;border-radius:10px;margin-bottom:11px;display:flex;align-items:center;padding:0 11px;font-size:10.5px}
+  .btn{height:36px;border-radius:11px;display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:6px;letter-spacing:.01em}
+  .foot{text-align:center;font-size:9px;margin-top:12px;opacity:.85}
 
-  /* palette 2 — deep burgundy + sand + olive */
-  .p2 { background:#2A0D15; color:#EFE3CE; }
-  .p2 .tag { color:#EFE3CE; }
-  .p2 .num { background:#EFE3CE; color:#4A1220; }
-  .p2 .phone { background:linear-gradient(170deg,#5C1A2B 0%,#4A1220 60%,#380D18 100%); border:1px solid #6E2537; box-shadow:inset 0 1px 0 rgba(239,227,206,.07); }
-  .p2 .logo { background:rgba(239,227,206,.12); border:1px solid rgba(239,227,206,.4); color:#EFE3CE; }
-  .p2 .brand h1 { color:#EFE3CE; }
-  .p2 .kicker { color:#C9B98F; }
-  .p2 .card { background:rgba(239,227,206,.07); border:1px solid rgba(239,227,206,.16); }
-  .p2 .lbl { color:#D9C7A6; }
-  .p2 .inp { background:rgba(239,227,206,.09); border:1px solid rgba(239,227,206,.18); color:#F3E9D6; }
-  .p2 .btn { background:linear-gradient(180deg,#7C8452,#5F6738); color:#F7F2E4; box-shadow:0 6px 14px rgba(0,0,0,.25); }
-  .p2 .foot { color:#B79C7F; }
+  /* ١ — ink / warm gold / cream */
+  .p1{background:#14110D;color:#F6EFE1}
+  .p1 .num{background:#C9A227;color:#14110D}
+  .p1 .titles b{color:#F3E8D2}.p1 .titles span{color:#A2937A}
+  .p1 .phone{background:linear-gradient(168deg,#221C15 0%,#171310 52%,#100E0B 100%);border:1px solid #352C22;
+    box-shadow:0 22px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(246,239,225,.07)}
+  .p1 .mark{background:rgba(201,162,39,.13);border:1px solid rgba(201,162,39,.5);color:#D8B23C}
+  .p1 .brand{color:#F8F1E2}.p1 .kicker{color:#C9A227}
+  .p1 .rule{background:linear-gradient(90deg,transparent,#C9A227,transparent)}
+  .p1 .card{background:rgba(246,239,225,.05);border:1px solid rgba(201,162,39,.24);box-shadow:inset 0 1px 0 rgba(246,239,225,.05)}
+  .p1 .lbl{color:#B3A488}
+  .p1 .inp{background:rgba(246,239,225,.06);border:1px solid rgba(246,239,225,.13);color:#EFE4CE}
+  .p1 .btn{background:linear-gradient(180deg,#E0BC4A,#B9901D);color:#1A1408;box-shadow:0 8px 18px rgba(201,162,39,.25),inset 0 1px 0 rgba(255,255,255,.35)}
+  .p1 .foot{color:#8E8168}
+
+  /* ٢ — burgundy / sand / olive */
+  .p2{background:#2A0D15;color:#EFE3CE}
+  .p2 .num{background:#EFE3CE;color:#4A1220}
+  .p2 .titles b{color:#F2E7D3}.p2 .titles span{color:#BFA98C}
+  .p2 .phone{background:linear-gradient(168deg,#63202F 0%,#4C1321 55%,#390D18 100%);border:1px solid #74293C;
+    box-shadow:0 22px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(239,227,206,.08)}
+  .p2 .mark{background:rgba(239,227,206,.13);border:1px solid rgba(239,227,206,.42);color:#F0E5D1}
+  .p2 .brand{color:#F5EBD9}.p2 .kicker{color:#CBB78F}
+  .p2 .rule{background:linear-gradient(90deg,transparent,#CBB78F,transparent)}
+  .p2 .card{background:rgba(239,227,206,.075);border:1px solid rgba(239,227,206,.18)}
+  .p2 .lbl{color:#DCCAA9}
+  .p2 .inp{background:rgba(239,227,206,.1);border:1px solid rgba(239,227,206,.2);color:#F5EBD9}
+  .p2 .btn{background:linear-gradient(180deg,#868E58,#606A39);color:#FAF6EA;box-shadow:0 8px 18px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.18)}
+  .p2 .foot{color:#C0A588}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="panel p1">
-    <div class="tag"><span class="num">١</span><span class="name">حبر داكن + ذهبي دافي + كريمي</span>
-      <span class="sw"><i style="background:#14110d;border:1px solid #3a322a"></i><i style="background:#C9A227"></i><i style="background:#F6EFE1"></i></span>
+  <section class="panel p1">
+    <div class="head">
+      <span class="num">١</span>
+      <span class="titles"><b>حبر داكن + ذهبي دافي + كريمي</b><span>رصين — إحساس الكتاب القديم</span></span>
+      <span class="chips"><i style="background:#14110D"></i><i style="background:#C9A227"></i><i style="background:#F6EFE1"></i></span>
     </div>
-    <div class="phone">
-      <div class="brand"><span class="logo">✚</span><h1>في حضرته</h1></div>
-      <div class="kicker">رحلة سنة في كلمة الله</div>
-      <div class="card">
-        <p class="lbl">رقم الموبايل</p>
-        <div class="inp">01xxxxxxxxx</div>
-        <p class="lbl">الباسورد</p>
-        <div class="inp">••••••••</div>
-        <div class="btn">دخول</div>
+    <div class="stage">
+      <div class="phone">
+        <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M5 9h14"/></svg></div>
+        <p class="brand">في حضرته</p>
+        <p class="kicker">رحلة سنة في كلمة الله</p>
+        <div class="rule"></div>
+        <div class="card">
+          <p class="lbl">رقم الموبايل</p>
+          <div class="inp">01xxxxxxxxx</div>
+          <p class="lbl">الباسورد</p>
+          <div class="inp">••••••••</div>
+          <div class="btn">دخول</div>
+        </div>
+        <div class="foot">أول مرة معانا؟ اعمل حساب</div>
       </div>
-      <div class="foot">أول مرة معانا؟ اعمل حساب</div>
     </div>
-  </div>
-  <div class="panel p2">
-    <div class="tag"><span class="num">٢</span><span class="name">نبيتي غامق + رمل فاتح + زيتوني</span>
-      <span class="sw"><i style="background:#4A1220"></i><i style="background:#EFE3CE"></i><i style="background:#6B7345"></i></span>
+  </section>
+  <section class="panel p2">
+    <div class="head">
+      <span class="num">٢</span>
+      <span class="titles"><b>نبيتي غامق + رمل فاتح + زيتوني</b><span>دافي — له شخصية</span></span>
+      <span class="chips"><i style="background:#4A1220"></i><i style="background:#EFE3CE"></i><i style="background:#6B7345"></i></span>
     </div>
-    <div class="phone">
-      <div class="brand"><span class="logo">✚</span><h1>في حضرته</h1></div>
-      <div class="kicker">رحلة سنة في كلمة الله</div>
-      <div class="card">
-        <p class="lbl">رقم الموبايل</p>
-        <div class="inp">01xxxxxxxxx</div>
-        <p class="lbl">الباسورد</p>
-        <div class="inp">••••••••</div>
-        <div class="btn">دخول</div>
+    <div class="stage">
+      <div class="phone">
+        <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M5 9h14"/></svg></div>
+        <p class="brand">في حضرته</p>
+        <p class="kicker">رحلة سنة في كلمة الله</p>
+        <div class="rule"></div>
+        <div class="card">
+          <p class="lbl">رقم الموبايل</p>
+          <div class="inp">01xxxxxxxxx</div>
+          <p class="lbl">الباسورد</p>
+          <div class="inp">••••••••</div>
+          <div class="btn">دخول</div>
+        </div>
+        <div class="foot">أول مرة معانا؟ اعمل حساب</div>
       </div>
-      <div class="foot">أول مرة معانا؟ اعمل حساب</div>
     </div>
-  </div>
-</div>
+  </section>
 </body>
 </html>

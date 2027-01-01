@@ -579,3 +579,157 @@ body {
 .darb-field input { padding: 15px 16px; border-radius: 15px; }
 .darb-submit { padding: 17px; border-radius: 17px; font-size: 15px; }
 .darb-note { margin-top: 22px; }
+
+/* ============================================================
+   اللغة التحريرية: صفحة كتاب، مش تطبيق
+   ============================================================ */
+
+/* الشريط العلوي: سطر تحريري بخط رفيع، بدون بلوك أخضر */
+.darb-top {
+    background: transparent; border: 0; border-radius: 0; box-shadow: none;
+    margin: 0; padding: 22px 22px 14px; color: var(--darb-ink);
+    border-bottom: 1px solid rgba(42, 33, 26, 0.12);
+}
+.darb-top::before, .darb-top::after { display: none; }
+.darb-top .darb-logo {
+    background: transparent; border: 0; border-radius: 0; color: var(--darb-green); width: 26px; height: 26px;
+}
+.darb-top .darb-brand-text strong {
+    font-family: var(--ds-font-display); font-size: 21px; font-weight: 700; color: var(--darb-green);
+}
+.darb-top .darb-brand-text em { color: var(--darb-ink2); font-size: 10.5px; letter-spacing: .04em; }
+.darb-ring span { color: var(--darb-ink); }
+.darb-ring span em { color: var(--darb-ink2); }
+
+/* التابات: سطر تحريري بأحرف صغيرة، بدون أزرار */
+.darb-tabs {
+    gap: 18px; padding: 14px 22px 0; justify-content: flex-start;
+    border-bottom: 1px solid rgba(42, 33, 26, 0.1); margin: 0 0 4px;
+}
+.darb-tabs a {
+    flex: 0 0 auto; padding: 0 0 12px; border-radius: 0; background: none; border: 0;
+    font-size: 12.5px; font-weight: 600; letter-spacing: .02em; color: var(--darb-ink2);
+    position: relative;
+}
+.darb-tabs a[aria-current="page"] {
+    background: none; border: 0; box-shadow: none; color: var(--darb-green); font-weight: 700;
+}
+.darb-tabs a[aria-current="page"]::after {
+    content: ''; position: absolute; inset-inline: 0; bottom: -1px; height: 2px; background: var(--darb-gold);
+}
+
+/* العناوين: كبيرة، أميري، مساحة واسعة */
+.darb-hero { padding: 30px 22px 6px; }
+.darb-eyebrow {
+    font-size: 10.5px; letter-spacing: .18em; color: var(--darb-gold); text-transform: uppercase;
+    font-weight: 600; margin: 0 0 12px;
+}
+.darb-hero h1 { font-size: 34px; line-height: 1.35; color: var(--darb-green); }
+.darb-sub { color: var(--darb-ink2); font-size: 12.5px; }
+.darb-h2 {
+    margin: 34px 22px 6px; font-size: 17px; color: var(--darb-green);
+    padding-bottom: 10px; border-bottom: 1px solid rgba(42, 33, 26, 0.12);
+    display: flex; align-items: baseline; gap: 10px;
+}
+.darb-h2::before { content: ''; width: 18px; height: 1px; background: var(--darb-gold); display: inline-block; }
+
+/* الكروت بقت سطور في صفحة: بدون خلفية أو ظل أو زوايا */
+.darb-card, .darb-station, .darb-daycard, .darb-day, .darb-part, .darb-entry,
+.darb-refcard, .darb-cta, .darb-treasure, .darb-inline, .darb-seg {
+    background: transparent; border: 0; border-radius: 0; box-shadow: none;
+}
+.darb-card {
+    margin: 26px 22px 0; padding: 22px 0 0; border-top: 1px solid rgba(42, 33, 26, 0.12);
+}
+.darb-card::before { display: none; }
+
+.darb-stations, .darb-daylist, .darb-days, .darb-entries { padding: 0 22px; gap: 0; }
+.darb-station, .darb-daycard, .darb-day {
+    padding: 16px 0; border-bottom: 1px solid rgba(42, 33, 26, 0.1); align-items: flex-start;
+}
+.darb-station:hover, .darb-daycard:hover, .darb-day:hover {
+    transform: none; box-shadow: none; border-color: rgba(42, 33, 26, 0.1);
+    background: linear-gradient(90deg, rgba(201, 162, 39, 0.06), transparent);
+}
+.darb-station-name, .darb-daycard-title strong { font-family: var(--ds-font-text); font-size: 14px; font-weight: 700; }
+.darb-station-range, .darb-day-ref, .darb-daycard-title em { font-size: 11.5px; color: var(--darb-ink2); }
+
+/* الأرقام بشكل فهرس تحريري */
+.darb-daycard-num, .darb-day-node, .darb-order-num {
+    width: auto; height: auto; min-width: 26px; border-radius: 0; border: 0; background: none;
+    font-family: var(--ds-font-display); font-size: 17px; font-weight: 700; color: var(--darb-gold);
+    padding-top: 1px;
+}
+.darb-daycard.is-done .darb-daycard-num, .darb-day.is-done .darb-day-node { background: none; color: var(--darb-green); }
+
+/* الطريق: خط رفيع ونقاط صغيرة ذهبية */
+.darb-road::before { background: rgba(42, 33, 26, 0.14); height: 1px; }
+.darb-node::after { width: 7px; height: 7px; border: 1px solid var(--darb-gold); background: transparent; }
+.darb-node.is-part::after { background: var(--darb-gold-soft); border-color: var(--darb-gold); }
+.darb-node.is-done::after { background: var(--darb-green); border-color: var(--darb-green); box-shadow: none; }
+
+/* الأزرار: حدود رفيعة، مش أشكال ملوّنة */
+.darb-submit, .darb-btn.is-primary {
+    background: transparent; color: var(--darb-green); border: 1px solid var(--darb-green);
+    border-radius: 2px; box-shadow: none; text-shadow: none; font-weight: 700; letter-spacing: .01em;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.darb-submit:hover:not(:disabled), .darb-btn.is-primary:hover {
+    background: rgba(36, 81, 63, 0.06); filter: none; box-shadow: none;
+}
+.darb-submit:disabled { background: transparent; color: #A89B86; border-color: #DCD0BA; }
+.darb-btn.is-ghost { background: transparent; border: 1px solid rgba(42, 33, 26, 0.2); color: var(--darb-ink2); border-radius: 2px; }
+
+/* الحقول: خط سفلي فقط */
+.darb-field > span { font-size: 10.5px; letter-spacing: .12em; color: var(--darb-gold); font-weight: 600; }
+.darb-field input {
+    background: transparent; border: 0; border-bottom: 1px solid rgba(42, 33, 26, 0.22);
+    border-radius: 0; box-shadow: none; padding: 12px 2px; font-size: 16px; color: var(--darb-ink);
+}
+.darb-field input:hover { border-color: rgba(42, 33, 26, 0.35); }
+.darb-field input:focus {
+    background: transparent; border-color: var(--darb-green);
+    box-shadow: 0 1px 0 0 var(--darb-green); outline: none;
+}
+
+/* كارت القراءة: اقتباس تحريري بخط جانبي */
+.darb-refcard { margin: 18px 22px 0; padding: 0 0 0 16px; border-inline-start: 2px solid var(--darb-gold); }
+.darb-refcard::before { display: none; }
+.darb-refcard-ref { font-size: 24px; color: var(--darb-green); }
+.darb-refcard-key { color: var(--darb-ink); font-family: var(--ds-font-text); font-weight: 700; }
+.darb-refcard-book { letter-spacing: .14em; color: var(--darb-gold); font-size: 10px; }
+
+/* الأجزاء اليومية */
+.darb-part { margin: 0 22px; padding: 22px 0; border-bottom: 1px solid rgba(42, 33, 26, 0.1); }
+.darb-part-top h2 { font-size: 19px; color: var(--darb-green); }
+.darb-paper { background: transparent; border: 0; border-radius: 0; padding: 0; }
+.darb-badge { background: none; color: var(--darb-gold); padding: 0; letter-spacing: .12em; font-size: 10px; }
+.darb-key { background: none; border: 0; border-inline-start: 2px solid var(--darb-gold); border-radius: 0; padding: 4px 0 4px 14px; color: var(--darb-green); }
+.darb-inline { background: none; border: 0; border-top: 1px solid rgba(42,33,26,.1); border-radius: 0; margin: 14px 0 0; padding: 14px 0 0; }
+.darb-treasure { border: 0; border-top: 1px solid rgba(42,33,26,.12); border-radius: 0; margin: 26px 22px 0; padding: 18px 0 0; }
+.darb-cta { margin: 22px 22px 0; padding: 18px 0; border-top: 1px solid rgba(42,33,26,.12); border-bottom: 1px solid rgba(42,33,26,.12); border-radius: 0; }
+.darb-cta-pill { background: none; color: var(--darb-gold); padding: 0; letter-spacing: .14em; font-size: 10px; box-shadow: none; }
+.darb-cta-text { color: var(--darb-ink); font-size: 13.5px; }
+.darb-cta-go { color: var(--darb-green); }
+.darb-check { border-radius: 2px; border: 1px solid rgba(42,33,26,.2); background: transparent; }
+.darb-check-box { border-radius: 50%; }
+.darb-option, .darb-order-row, .darb-numkey, .darb-num-display, .darb-entry {
+    border-radius: 2px; background: transparent; border: 1px solid rgba(42,33,26,.14);
+}
+.darb-option.is-picked { border-color: var(--darb-green); background: rgba(36,81,63,.05); box-shadow: none; }
+.darb-option.is-picked .darb-radio { background: var(--darb-green); border-color: var(--darb-green); color: #fff; }
+.darb-seg { border: 0; border-bottom: 1px solid rgba(42,33,26,.12); border-radius: 0; padding: 0; margin: 18px 22px 0; gap: 16px; }
+.darb-seg button { border-radius: 0; padding: 10px 0 12px; font-weight: 600; color: var(--darb-ink2); position: relative; }
+.darb-seg button.is-on { background: none; color: var(--darb-green); font-weight: 700; box-shadow: none; }
+.darb-seg button.is-on::after { content: ''; position: absolute; inset-inline: 0; bottom: -1px; height: 2px; background: var(--darb-gold); }
+.darb-user { margin: 34px 22px 26px; padding-top: 16px; border-top: 1px solid rgba(42,33,26,.1); }
+.darb-note { margin: 20px 22px 0; }
+.darb-form { padding: 0; }
+
+/* البوابة */
+.darb-gate { padding: 54px 24px 0; }
+.darb-gate h1 { font-size: 52px; color: var(--darb-green); text-shadow: none; }
+.darb-gate .darb-mark { background: none; border: 0; box-shadow: none; color: var(--darb-gold); width: auto; height: auto; margin-bottom: 12px; }
+.darb-gate .darb-gate-rule { color: var(--darb-gold); width: 46%; }
+.darb-gate-title { font-size: 22px; color: var(--darb-ink); }
+.darb-card .darb-eyebrow { text-align: center; }

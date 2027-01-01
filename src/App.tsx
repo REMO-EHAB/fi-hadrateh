@@ -123,6 +123,13 @@ function TopBar() {
     </header>;
 }
 
+function CinHeader() {
+    return <header className="wk-top">
+        <span className="wk-logo"><Medal kind="scroll" size={30} /></span>
+        <span className="wk-brand"><b>في حضرته</b><em>سنة تعيشها معاه · عيلة البطاركة</em></span>
+    </header>;
+}
+
 function Week() {
     const { done } = useProgress();
     const weeks: Day[][] = [];
@@ -134,10 +141,6 @@ function Week() {
     const current = (weeks.findIndex((days) => weekDone(days) < days.length) + 1) || 52;
     return <div className="cin-page">
         <div className="cin-wrap">
-            <header className="wk-top">
-                <span className="wk-logo"><Medal kind="scroll" size={30} /></span>
-                <span className="wk-brand"><b>في حضرته</b><em>سنة تعيشها معاه · عيلة البطاركة</em></span>
-            </header>
             {weeks.map((days, i) => {
                 const n = i + 1;
                 const dn = weekDone(days);
@@ -447,7 +450,7 @@ function Question() {
     };
 
     if (state === 'sent') {
-        return <div className="darb-page">
+        return <div className="cin-page"><div className="cin-wrap">
             <section className="darb-hero is-compact">
                 <p className="darb-eyebrow">سؤالين الأسبوع</p>
                 <h1>إجاباتك اتسجلت</h1>
@@ -457,10 +460,11 @@ function Question() {
                 <Link to="/" className="darb-btn is-ghost">رجوع للأسبوع</Link>
                 <Link to="/admin" className="darb-btn is-primary">الإجابات</Link>
             </div>
-        </div>;
+            <p className="cin-org">مسابقة الكتاب المقدس في سنة · عيلة البطاركة</p>
+        </div></div>;
     }
 
-    return <div className="darb-page">
+    return <div className="cin-page"><div className="cin-wrap">
         <section className="darb-hero is-compact">
             <p className="darb-eyebrow">الأسبوع الأول</p>
             <h1>سؤالين الأسبوع</h1>
@@ -492,7 +496,8 @@ function Question() {
         </button>
         {!complete ? <p className="darb-note">اختار إجابة السؤال الأول الأول.</p> : null}
         {state === 'error' ? <p className="darb-error">الإجابات مااتسجلتش. جرّب تاني. ({error})</p> : null}
-    </div>;
+        <p className="cin-org">مسابقة الكتاب المقدس في سنة · عيلة البطاركة</p>
+    </div></div>;
 }
 
 type AdminStudent = {
@@ -613,7 +618,8 @@ export function App() {
 
 function Shell() {
     const { ready, user, configured, signOut, profile, isAdmin } = useSession();
-    const cinematic = useLocation().pathname === '/' || useLocation().pathname.startsWith('/d/');
+    const path = useLocation().pathname;
+    const cinematic = path === '/' || path.startsWith('/d/') || path === '/question';
     if (!configured) {
         return <div className="darb-app">
             <p className="darb-error">مفاتيح Supabase مش متظبطة. (.env)</p>
@@ -623,7 +629,7 @@ function Shell() {
     if (!user) return <div className="darb-app"><div className="darb-grain" aria-hidden="true" /><Auth /></div>;
     return <div className="darb-app">
         <div className="darb-grain" aria-hidden="true" />
-        {cinematic ? null : <TopBar />}
+        {cinematic ? <CinHeader /> : <TopBar />}
         {cinematic ? null : <nav className="darb-tabs" aria-label="صفحات المسابقة">
             <NavLink to="/" end>الأسبوع</NavLink>
             <NavLink to="/question">الأسئلة</NavLink>

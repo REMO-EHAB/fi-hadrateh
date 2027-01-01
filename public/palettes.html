@@ -1,186 +1,23 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
+<head><meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box}
   html,body{margin:0;height:100%}
-  body{font-family:'IBM Plex Sans Arabic',sans-serif;padding:14px;display:flex;gap:12px;align-items:stretch}
-  .panel{flex:1;border-radius:18px;padding:13px 12px;display:flex;flex-direction:column;position:relative;overflow:hidden}
-  .panel::before{content:'';position:absolute;inset:0;pointer-events:none;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='150' height='150' filter='url(%23n)' opacity='0.09'/%3E%3C/svg%3E")}
-  .head{display:flex;align-items:center;gap:8px;position:relative;z-index:1}
-  .num{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:700;flex:0 0 auto}
-  .titles{display:flex;flex-direction:column;line-height:1.2;min-width:0}
-  .titles b{font-size:11px;font-weight:700}
-  .titles span{font-size:8.5px;opacity:.62}
-  .chips{display:flex;gap:4px;margin-inline-start:auto}
-  .chips i{width:14px;height:14px;border-radius:5px;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
-  .stage{flex:1;display:grid;place-items:center;position:relative;z-index:1;margin-top:8px}
-  .phone{width:210px;border-radius:26px;padding:16px 13px 13px;position:relative;overflow:hidden}
-  .mark{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;margin:0 auto 8px}
-  .mark svg{width:15px;height:15px}
-  .brand{font-family:'Amiri',serif;font-size:21px;text-align:center;margin:0;line-height:1.15}
-  .kicker{text-align:center;font-size:8px;letter-spacing:.07em;margin:5px 0 0}
-  .rule{height:1px;margin:10px auto;width:40px}
-  .card{border-radius:14px;padding:11px 10px 12px}
-  .lbl{font-size:8px;margin:0 0 4px}
-  .inp{height:28px;border-radius:9px;margin-bottom:9px;display:flex;align-items:center;padding:0 9px;font-size:9px}
-  .btn{height:31px;border-radius:10px;display:grid;place-items:center;font-size:11px;font-weight:700;margin-top:4px}
-  .foot{text-align:center;font-size:8px;margin-top:9px}
-
-  .p1{background:linear-gradient(180deg,#FCF5EA,#F6EADA);color:#2A211A}
-  .p1 .num{background:#9B3F48;color:#FFF7EC}
-  .p1 .titles b{color:#33261D}.p1 .titles span{color:#7C6C55}
-  .p1 .phone{background:linear-gradient(180deg,#FFFCF5,#FBF2E3);border:1px solid #EBDCC4;
-    box-shadow:0 16px 32px rgba(90,48,40,.15),inset 0 1px 0 #fff}
-  .p1 .mark{background:linear-gradient(160deg,#FFF9EF,#F6E3DA);border:1px solid rgba(155,63,72,.42);color:#9B3F48}
-  .p1 .brand{color:#8E3441}.p1 .kicker{color:#9B3F48}
-  .p1 .rule{background:linear-gradient(90deg,transparent,#C9A227,transparent)}
-  .p1 .card{background:#FFFDF7;border:1px solid #EBDCC4;box-shadow:0 8px 20px rgba(74,54,32,.07)}
-  .p1 .lbl{color:#8B7355}
-  .p1 .inp{background:#FFFDF8;border:1px solid #E8D6BB;color:#3A2620;box-shadow:inset 0 2px 3px rgba(74,54,32,.05)}
-  .p1 .btn{background:linear-gradient(180deg,#B05159,#9B3F48 60%,#85323C);color:#FFF8EF;box-shadow:0 10px 20px rgba(155,63,72,.3),inset 0 1px 0 rgba(255,255,255,.3)}
-  .p1 .foot{color:#9A8163}
-
-  .p2{background:linear-gradient(180deg,#FAF2E4,#F3E8D5);color:#2A211A}
-  .p2 .num{background:#4A5468;color:#FBF4E6}
-  .p2 .titles b{color:#33261D}.p2 .titles span{color:#7C6C55}
-  .p2 .phone{background:linear-gradient(180deg,#FFFDF6,#F9F1E1);border:1px solid #E4D8C2;
-    box-shadow:0 16px 32px rgba(74,84,104,.16),inset 0 1px 0 #fff}
-  .p2 .mark{background:linear-gradient(160deg,#FFFBF2,#F2E6D6);border:1px solid rgba(74,84,104,.35);color:#4A5468}
-  .p2 .brand{color:#3C4557}.p2 .kicker{color:#A9604A}
-  .p2 .rule{background:linear-gradient(90deg,transparent,#C9A227,transparent)}
-  .p2 .card{background:#FFFDF7;border:1px solid #E4D8C2;box-shadow:0 8px 20px rgba(74,54,32,.07)}
-  .p2 .lbl{color:#877A64}
-  .p2 .inp{background:#FFFDF8;border:1px solid #E2D4BC;color:#2B2F3A;box-shadow:inset 0 2px 3px rgba(74,54,32,.05)}
-  .p2 .btn{background:linear-gradient(180deg,#5A6580,#4A5468 60%,#3C4557);color:#FBF4E6;box-shadow:0 10px 20px rgba(74,84,104,.3),inset 0 1px 0 rgba(255,255,255,.3)}
-  .p2 .foot{color:#8D8168}
-
-  .p3{background:linear-gradient(180deg,#FCF6EA,#F5EBD8);color:#2A211A}
-  .p3 .num{background:#2C3A52;color:#FBF4E6}
-  .p3 .titles b{color:#33261D}.p3 .titles span{color:#7C6C55}
-  .p3 .phone{background:linear-gradient(180deg,#FFFDF6,#FAF2E2);border:1px solid #E6DAC3;
-    box-shadow:0 16px 32px rgba(44,58,82,.16),inset 0 1px 0 #fff}
-  .p3 .mark{background:linear-gradient(160deg,#FFFBF2,#F1E7D2);border:1px solid rgba(44,58,82,.32);color:#2C3A52}
-  .p3 .brand{color:#243044}.p3 .kicker{color:#B9603C}
-  .p3 .rule{background:linear-gradient(90deg,transparent,#C9A227,transparent)}
-  .p3 .card{background:#FFFDF7;border:1px solid #E6DAC3;box-shadow:0 8px 20px rgba(74,54,32,.07)}
-  .p3 .lbl{color:#867A63}
-  .p3 .inp{background:#FFFDF8;border:1px solid #E3D5BD;color:#243044;box-shadow:inset 0 2px 3px rgba(74,54,32,.05)}
-  .p3 .btn{background:linear-gradient(180deg,#3A4A66,#2C3A52 60%,#223044);color:#FBF4E6;box-shadow:0 10px 20px rgba(44,58,82,.32),inset 0 1px 0 rgba(255,255,255,.3)}
-  .p3 .foot{color:#8C8067}
-
-  .p4{background:linear-gradient(180deg,#FAF3E6,#F2E9D8);color:#2A211A}
-  .p4 .num{background:#8A9A5B;color:#FFFDF6}
-  .p4 .titles b{color:#33261D}.p4 .titles span{color:#7C6C55}
-  .p4 .phone{background:linear-gradient(180deg,#FFFCF4,#FAF1E0);border:1px solid #E7DAC3;
-    box-shadow:0 16px 32px rgba(96,74,52,.15),inset 0 1px 0 #fff}
-  .p4 .mark{background:linear-gradient(160deg,#FFFBF1,#F3E5D5);border:1px solid rgba(192,138,118,.5);color:#8A9A5B}
-  .p4 .brand{color:#6E5B3F}.p4 .kicker{color:#B07A62}
-  .p4 .rule{background:linear-gradient(90deg,transparent,#C08A76,transparent)}
-  .p4 .card{background:#FFFDF6;border:1px solid #E7DAC3;box-shadow:0 8px 20px rgba(74,54,32,.07)}
-  .p4 .lbl{color:#8C7A5E}
-  .p4 .inp{background:#FFFDF8;border:1px solid #E5D6BC;color:#3B322A;box-shadow:inset 0 2px 3px rgba(74,54,32,.05)}
-  .p4 .btn{background:linear-gradient(180deg,#C79B88,#C08A76 60%,#A9745F);color:#FFFBF2;box-shadow:0 10px 20px rgba(192,138,118,.3),inset 0 1px 0 rgba(255,255,255,.3)}
-  .p4 .foot{color:#9A8163}
-</style>
-</head>
-<body>
-  <section class="panel p1">
-    <div class="head">
-      <span class="num">١</span>
-      <span class="titles"><b>طوبي مايل للنبيتي + عاجي + ذهبي</b><span>دفء ونبيت هادي</span></span>
-      <span class="chips"><i style="background:#FBF3E8"></i><i style="background:#9B3F48"></i><i style="background:#C9A227"></i></span>
-    </div>
-    <div class="stage">
-      <div class="phone">
-        <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 5.5c2.6-1.2 5.4-1.2 8 .5 2.6-1.7 5.4-1.7 8-.5v12c-2.6-1.2-5.4-1.2-8 .5-2.6-1.7-5.4-1.7-8-.5v-12Z"/><path d="M12 6v12"/></svg></div>
-        <p class="brand">في حضرته</p>
-        <p class="kicker">رحلة سنة في كلمة الله</p>
-        <div class="rule"></div>
-        <div class="card">
-          <p class="lbl">رقم الموبايل</p>
-          <div class="inp">01xxxxxxxxx</div>
-          <p class="lbl">الباسورد</p>
-          <div class="inp">••••••••</div>
-          <div class="btn">دخول</div>
-        </div>
-        <div class="foot">أول مرة معانا؟ اعمل حساب</div>
-      </div>
-    </div>
-  </section>
-  <section class="panel p2">
-    <div class="head">
-      <span class="num">٢</span>
-      <span class="titles"><b>طوبي مايل للكحلي + كريمي + ذهبي</b><span>طوبي هادي مع كحلي</span></span>
-      <span class="chips"><i style="background:#F8F0E2"></i><i style="background:#A9604A"></i><i style="background:#4A5468"></i></span>
-    </div>
-    <div class="stage">
-      <div class="phone">
-        <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 5.5c2.6-1.2 5.4-1.2 8 .5 2.6-1.7 5.4-1.7 8-.5v12c-2.6-1.2-5.4-1.2-8 .5-2.6-1.7-5.4-1.7-8-.5v-12Z"/><path d="M12 6v12"/></svg></div>
-        <p class="brand">في حضرته</p>
-        <p class="kicker">رحلة سنة في كلمة الله</p>
-        <div class="rule"></div>
-        <div class="card">
-          <p class="lbl">رقم الموبايل</p>
-          <div class="inp">01xxxxxxxxx</div>
-          <p class="lbl">الباسورد</p>
-          <div class="inp">••••••••</div>
-          <div class="btn">دخول</div>
-        </div>
-        <div class="foot">أول مرة معانا؟ اعمل حساب</div>
-      </div>
-    </div>
-  </section>
-  <section class="panel p3">
-    <div class="head">
-      <span class="num">٣</span>
-      <span class="titles"><b>كحلي أساسي + عاجي + ذهبي</b><span>وقار مع لمسة طوبي</span></span>
-      <span class="chips"><i style="background:#FBF4E6"></i><i style="background:#2C3A52"></i><i style="background:#C9A227"></i></span>
-    </div>
-    <div class="stage">
-      <div class="phone">
-        <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 5.5c2.6-1.2 5.4-1.2 8 .5 2.6-1.7 5.4-1.7 8-.5v12c-2.6-1.2-5.4-1.2-8 .5-2.6-1.7-5.4-1.7-8-.5v-12Z"/><path d="M12 6v12"/></svg></div>
-        <p class="brand">في حضرته</p>
-        <p class="kicker">رحلة سنة في كلمة الله</p>
-        <div class="rule"></div>
-        <div class="card">
-          <p class="lbl">رقم الموبايل</p>
-          <div class="inp">01xxxxxxxxx</div>
-          <p class="lbl">الباسورد</p>
-          <div class="inp">••••••••</div>
-          <div class="btn">دخول</div>
-        </div>
-        <div class="foot">أول مرة معانا؟ اعمل حساب</div>
-      </div>
-    </div>
-  </section>
-  <section class="panel p4">
-    <div class="head">
-      <span class="num">٤</span>
-      <span class="titles"><b>طوبي باهت مغبّر + كريمي + زيتوني</b><span>هاد، ورقي، دافي</span></span>
-      <span class="chips"><i style="background:#F9F2E4"></i><i style="background:#C08A76"></i><i style="background:#8A9A5B"></i></span>
-    </div>
-    <div class="stage">
-      <div class="phone">
-        <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 5.5c2.6-1.2 5.4-1.2 8 .5 2.6-1.7 5.4-1.7 8-.5v12c-2.6-1.2-5.4-1.2-8 .5-2.6-1.7-5.4-1.7-8-.5v-12Z"/><path d="M12 6v12"/></svg></div>
-        <p class="brand">في حضرته</p>
-        <p class="kicker">رحلة سنة في كلمة الله</p>
-        <div class="rule"></div>
-        <div class="card">
-          <p class="lbl">رقم الموبايل</p>
-          <div class="inp">01xxxxxxxxx</div>
-          <p class="lbl">الباسورد</p>
-          <div class="inp">••••••••</div>
-          <div class="btn">دخول</div>
-        </div>
-        <div class="foot">أول مرة معانا؟ اعمل حساب</div>
-      </div>
-    </div>
-  </section>
-</body>
-</html>
+  body{background:linear-gradient(180deg,#FBF6EC,#F4EBD9);font-family:'IBM Plex Sans Arabic',sans-serif;color:#2A211A;padding:26px 30px;display:flex;flex-direction:column;gap:16px;justify-content:center}
+  .row{display:flex;align-items:center;gap:22px;background:#FFFDF7;border:1px solid #EADFCB;border-radius:18px;padding:14px 18px;box-shadow:0 10px 26px rgba(74,54,32,.08)}
+  .label{display:flex;align-items:center;gap:10px;width:250px;flex:0 0 auto}
+  .num{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:13px;font-weight:700;background:#24513F;color:#FFF9EF;flex:0 0 auto}
+  .txt{display:flex;flex-direction:column;line-height:1.3}
+  .txt b{font-family:'Amiri',serif;font-size:17px;font-weight:700;color:#24513F}
+  .txt span{font-size:10.5px;color:#8A7A60}
+  .strip{display:flex;gap:10px;flex:1}
+  .sw{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1}
+  .chip{width:100%;height:64px;border-radius:14px;display:grid;place-items:center;font-size:11px;font-weight:700;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),0 6px 14px rgba(74,54,32,.08)}
+  .sw b{font-size:11px;letter-spacing:.03em;color:#6B5A48;font-weight:600}
+</style></head>
+<body><div class="row"><div class="label"><span class="num">١</span><div class="txt"><b>طوبي مايل للنبيتي + عاجي + ذهبي</b><span>دفء ونبيت هادي</span></div></div><div class="strip"><div class="sw"><div class="chip" style="background:#FBF3E8"><span style="color:#5A4A38">خلفية</span></div><b>#FBF3E8</b></div><div class="sw"><div class="chip" style="background:#FFFDF7"><span style="color:#5A4A38">سطح</span></div><b>#FFFDF7</b></div><div class="sw"><div class="chip" style="background:#3A2620"><span style="color:#FFF9EF">نص</span></div><b>#3A2620</b></div><div class="sw"><div class="chip" style="background:#9B3F48"><span style="color:#FFF9EF">أساسي</span></div><b>#9B3F48</b></div><div class="sw"><div class="chip" style="background:#C9A227"><span style="color:#5A4A38">لمسة</span></div><b>#C9A227</b></div></div></div><div class="row"><div class="label"><span class="num">٢</span><div class="txt"><b>طوبي مايل للكحلي + كريمي + ذهبي</b><span>طوبي هادي مع كحلي</span></div></div><div class="strip"><div class="sw"><div class="chip" style="background:#F8F0E2"><span style="color:#5A4A38">خلفية</span></div><b>#F8F0E2</b></div><div class="sw"><div class="chip" style="background:#FFFDF7"><span style="color:#5A4A38">سطح</span></div><b>#FFFDF7</b></div><div class="sw"><div class="chip" style="background:#2B2F3A"><span style="color:#FFF9EF">نص</span></div><b>#2B2F3A</b></div><div class="sw"><div class="chip" style="background:#A9604A"><span style="color:#FFF9EF">أساسي</span></div><b>#A9604A</b></div><div class="sw"><div class="chip" style="background:#4A5468"><span style="color:#5A4A38">لمسة</span></div><b>#4A5468</b></div></div></div><div class="row"><div class="label"><span class="num">٣</span><div class="txt"><b>كحلي أساسي + عاجي + ذهبي</b><span>وقار مع لمسة طوبي صغيرة</span></div></div><div class="strip"><div class="sw"><div class="chip" style="background:#FBF4E6"><span style="color:#5A4A38">خلفية</span></div><b>#FBF4E6</b></div><div class="sw"><div class="chip" style="background:#FFFDF7"><span style="color:#5A4A38">سطح</span></div><b>#FFFDF7</b></div><div class="sw"><div class="chip" style="background:#243044"><span style="color:#FFF9EF">نص</span></div><b>#243044</b></div><div class="sw"><div class="chip" style="background:#2C3A52"><span style="color:#FFF9EF">أساسي</span></div><b>#2C3A52</b></div><div class="sw"><div class="chip" style="background:#C9A227"><span style="color:#5A4A38">لمسة</span></div><b>#C9A227</b></div></div></div><div class="row"><div class="label"><span class="num">٤</span><div class="txt"><b>طوبي باهت مغبّر + كريمي + زيتوني</b><span>هاد ورقي</span></div></div><div class="strip"><div class="sw"><div class="chip" style="background:#F9F2E4"><span style="color:#5A4A38">خلفية</span></div><b>#F9F2E4</b></div><div class="sw"><div class="chip" style="background:#FFFDF6"><span style="color:#5A4A38">سطح</span></div><b>#FFFDF6</b></div><div class="sw"><div class="chip" style="background:#3B322A"><span style="color:#FFF9EF">نص</span></div><b>#3B322A</b></div><div class="sw"><div class="chip" style="background:#C08A76"><span style="color:#FFF9EF">أساسي</span></div><b>#C08A76</b></div><div class="sw"><div class="chip" style="background:#8A9A5B"><span style="color:#5A4A38">لمسة</span></div><b>#8A9A5B</b></div></div></div></body></html>

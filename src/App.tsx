@@ -78,16 +78,8 @@ function fmtRef(ref: string): string {
 }
 
 function Ring({ done }: { done: number }) {
-    const pct = Math.min(1, done / TOTAL_PARTS);
-    const r = 20;
-    const c = 2 * Math.PI * r;
     return <div className="darb-ring" aria-label={`${ar(done)} من ${ar(TOTAL_PARTS)} جزء`}>
-        <svg viewBox="0 0 48 48" width="48" height="48">
-            <circle cx="24" cy="24" r={r} fill="none" stroke="rgba(255,255,255,.22)" strokeWidth="3.5" />
-            <circle cx="24" cy="24" r={r} fill="none" stroke="var(--darb-mint)" strokeWidth="3.5" strokeLinecap="round"
-                strokeDasharray={`${c}`} strokeDashoffset={`${c * (1 - pct)}`} transform="rotate(-90 24 24)" className="darb-ring-arc" />
-        </svg>
-        <span>{ar(done)}<em>/{ar(TOTAL_PARTS)}</em></span>
+        <span>{ar(done)}<em> من {ar(TOTAL_PARTS)}</em></span>
     </div>;
 }
 
@@ -107,7 +99,6 @@ function TopBar({ done }: { done: number }) {
 function Week() {
     const { done } = useProgress();
     return <div className="darb-page">
-        <TopBar done={done.length} />
         <section className="darb-hero">
             <p className="darb-eyebrow">الأسبوع الأول</p>
             <h1>{WEEK_TITLE}</h1>
@@ -138,7 +129,7 @@ function Week() {
                             <strong>اليوم {ar(day.day)} · {day.wd}</strong>
                             <em>{DAY_DATES[day.day - 1]} ٢٠٢٧</em>
                         </span>
-                        <span className="darb-daycard-count">{ar(count)} من {ar(3)}</span>
+                        <span className="darb-daycard-count">{ar(count)}<em> من {ar(3)}</em></span>
                     </span>
                     <span className="darb-daycard-parts">
                         {day.parts.map((part) => <span key={part.id} className={`darb-line is-s${part.station}${done.includes(part.id) ? ' is-done' : ''}`}>
@@ -195,7 +186,6 @@ function DayPage() {
     const [tab, setTab] = useState<'read' | 'comment' | 'question'>('read');
     const day = WEEK_DAYS.find((d) => d.day === dayNumber) || WEEK_DAYS[0];
     return <div className="darb-page">
-        <TopBar done={done.length} />
         <section className="darb-hero is-compact">
             <p className="darb-eyebrow">الأسبوع الأول · {day.wd}</p>
             <h1>اليوم {ar(day.day)}</h1>
@@ -345,7 +335,6 @@ function Question() {
 
     if (state === 'sent') {
         return <div className="darb-page">
-            <TopBar done={0} />
             <section className="darb-hero is-compact">
                 <p className="darb-eyebrow">سؤالين الأسبوع</p>
                 <h1>إجاباتك اتسجلت</h1>
@@ -359,7 +348,6 @@ function Question() {
     }
 
     return <div className="darb-page">
-        <TopBar done={0} />
         <section className="darb-hero is-compact">
             <p className="darb-eyebrow">الأسبوع الأول</p>
             <h1>سؤالين الأسبوع</h1>
@@ -453,7 +441,6 @@ function Admin() {
 
     if (!isAdmin) {
         return <div className="darb-page">
-            <TopBar done={0} />
             <section className="darb-hero is-compact">
                 <p className="darb-eyebrow">لوحة ريمون</p>
                 <h1>الإجابات</h1>
@@ -466,7 +453,6 @@ function Admin() {
     }
 
     return <div className="darb-page">
-        <TopBar done={0} />
         <section className="darb-hero is-compact">
             <p className="darb-eyebrow">لوحة ريمون</p>
             <h1>الطلبة والإجابات</h1>
@@ -514,6 +500,7 @@ export function App() {
 
 function Shell() {
     const { ready, user, configured, signOut, profile, isAdmin } = useSession();
+    const { done } = useProgress();
     if (!configured) {
         return <div className="darb-app">
             <p className="darb-error">مفاتيح Supabase مش متظبطة. (.env)</p>
@@ -523,6 +510,7 @@ function Shell() {
     if (!user) return <div className="darb-app"><div className="darb-grain" aria-hidden="true" /><Auth /></div>;
     return <div className="darb-app">
         <div className="darb-grain" aria-hidden="true" />
+        <TopBar done={done.length} />
         <nav className="darb-tabs" aria-label="صفحات المسابقة">
             <NavLink to="/" end>الأسبوع</NavLink>
             <NavLink to="/question">الأسئلة</NavLink>

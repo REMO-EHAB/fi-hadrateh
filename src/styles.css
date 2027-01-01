@@ -743,3 +743,22 @@ body {
 .darb-cta-go, .darb-user strong { color: var(--darb-navy); }
 .darb-submit, .darb-btn.is-primary { border-color: var(--darb-primary); color: var(--darb-primary); }
 .darb-submit:hover:not(:disabled), .darb-btn.is-primary:hover { background: rgba(155, 63, 72, 0.06); }
+
+/* عدّاد الجزء: سطر تحريري، مش دايرة */
+.darb-ring { display: block; padding: 0; margin-inline-start: auto; }
+.darb-ring svg { display: none; }
+.darb-ring span { position: static; font-family: var(--ds-font-display); font-size: 15px; font-weight: 700; color: var(--darb-gold); letter-spacing: .02em; }
+.darb-ring span em { font-style: normal; font-size: 10.5px; font-family: var(--ds-font-text); font-weight: 600; color: var(--darb-ink2); letter-spacing: .02em; }
+/* عدّاد اليوم: كابشن تحريري */
+.darb-daycard-count { background: none; border: 0; border-radius: 0; padding: 0; font-weight: 600; font-size: 10.5px; letter-spacing: .04em; color: var(--darb-ink2); }
+.darb-daycard-count em { font-style: normal; color: #9A927F; }
+/* فواصل صلبة رفيعة، ونقاط مفرّغة */
+.darb-daycard-parts { border-top: 1px solid rgba(36, 48, 68, 0.08); padding-top: 10px; margin-top: 10px; gap: 6px; }
+.darb-line-dot { width: 6px; height: 6px; background: transparent; border: 1px solid currentColor; opacity: .75; }
+.darb-line.is-s1 .darb-line-dot { background: transparent; border-color: var(--darb-primary); }
+.darb-line.is-s2 .darb-line-dot { background: transparent; border-color: var(--darb-gold); }
+.darb-line.is-s3 .darb-line-dot { background: transparent; border-color: var(--darb-navy); }
+.darb-line-station { font-weight: 600; color: var(--darb-ink); }
+.darb-line-sep { color: #BDB2A0; }
+/* سطر الكنز */
+.darb-treasure-label { color: var(--darb-primary); letter-spacing: .14em; font-size: 10px; }

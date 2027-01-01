@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>باليتة في حضرته</title>
+<link rel="preload" href="fonts/Amiri-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/IBMPlexSansArabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Amiri';src:url('fonts/Amiri-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Plex Arabic';src:url('fonts/IBMPlexSansArabic-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Plex Arabic';src:url('fonts/IBMPlexSansArabic-600.woff2') format('woff2');font-weight:600;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#FBF3E8;color:#243044;font-family:'Plex Arabic',system-ui,sans-serif;
+     padding:56px 44px 64px;min-height:100vh}
+.wrap{max-width:1000px;margin:0 auto}
+.eyebrow{font-size:11px;letter-spacing:.22em;color:#C9A227;font-weight:600;margin:0 0 14px}
+h1{font-family:'Amiri',serif;font-size:44px;line-height:1.3;margin:0 0 6px;color:#243044;font-weight:700}
+.lede{font-size:13.5px;color:#5C6678;margin:0 0 34px;max-width:62ch;line-height:1.9}
+.strip{display:flex;gap:0;border:1px solid #E4D6BE;border-radius:2px;overflow:hidden}
+.sw{flex:1;min-width:0;display:flex;flex-direction:column}
+.chip{height:150px;position:relative}
+.chip .in{position:absolute;inset:14px;border:1px solid rgba(255,255,255,.35);border-radius:1px;
+          display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;
+          font-family:'Amiri',serif;font-size:26px;font-weight:700}
+.chip.on-light .in{border-color:rgba(36,48,68,.16);color:#243044}
+.chip.on-dark .in{border-color:rgba(255,255,255,.42);color:#FFFDF7}
+.meta{padding:14px 14px 18px;background:#FFFDF7;border-top:1px solid #E4D6BE}
+.meta b{display:block;font-size:12.5px;font-weight:600;color:#243044;margin-bottom:8px}
+.meta code{display:block;font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.06em;color:#9B3F48}
+.meta i{display:block;font-style:normal;font-size:11px;color:#5C6678;margin-top:8px;line-height:1.7}
+.foot{margin-top:26px;padding-top:16px;border-top:1px solid #E4D6BE;display:flex;gap:26px;flex-wrap:wrap;
+      font-size:11.5px;color:#5C6678}
+.foot span{display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">في حضرته · الهوية اللونية</p>
+  <h1>باليتة واحدة وسط</h1>
+  <p class="lede">كريمي دافي للخلفية، كحلي غامق للنص، طوبي نبيتي للعناصر الأساسية، ذهبي للمسات، وكحلي للعناصر التانية. ست درجات، بدون أي أسود.</p>
+  <div class="strip">
+    <div class="sw">
+      <div class="chip on-light" style="background:#FBF3E8"><div class="in">أ</div></div>
+      <div class="meta"><b>خلفية · كريمي دافي</b><code dir="ltr">#FBF3E8</code><i>الصفحة كلها</i></div>
+    </div>
+    <div class="sw">
+      <div class="chip on-light" style="background:#FFFDF7"><div class="in">ب</div></div>
+      <div class="meta"><b>ورقة · أبيض دافي</b><code dir="ltr">#FFFDF7</code><i>الأسطح والبطاقات</i></div>
+    </div>
+    <div class="sw">
+      <div class="chip on-dark" style="background:#243044"><div class="in">ج</div></div>
+      <div class="meta"><b>نص · كحلي غامق</b><code dir="ltr">#243044</code><i>كل الكلام والعناوين</i></div>
+    </div>
+    <div class="sw">
+      <div class="chip on-dark" style="background:#9B3F48"><div class="in">د</div></div>
+      <div class="meta"><b>أساسي · طوبي نبيتي</b><code dir="ltr">#9B3F48</code><i>الأزرار والتبويب النشط</i></div>
+    </div>
+    <div class="sw">
+      <div class="chip on-dark" style="background:#C9A227"><div class="in">ه</div></div>
+      <div class="meta"><b>لمسة · ذهبي</b><code dir="ltr">#C9A227</code><i>الخطوط الفاصلة والأرقام</i></div>
+    </div>
+    <div class="sw">
+      <div class="chip on-dark" style="background:#2C3A52"><div class="in">و</div></div>
+      <div class="meta"><b>ثانوي · كحلي</b><code dir="ltr">#2C3A52</code><i>تفاصيل وأشرطة ثانية</i></div>
+    </div>
+  </div>
+  <div class="foot">
+    <span><i class="dot" style="background:#243044"></i>نص على الخلفية: تباين عالي</span>
+    <span><i class="dot" style="background:#9B3F48"></i>طوبي على كريمي: مقروء</span>
+    <span><i class="dot" style="background:#C9A227"></i>ذهبي للخطوط مش للنص الطويل</span>
+    <span>مفيش أسود صريح · مفيش Cairo</span>
+  </div>
+</div>
+</body>
+</html>

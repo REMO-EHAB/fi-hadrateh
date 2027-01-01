@@ -1,22 +1,24 @@
 :root {
-    --darb-sand: #F7EFDF;
-    --darb-sand-2: #EFE2CB;
-    --darb-paper: #FFFDF6;
-    --darb-ink: #2A211A;
-    --darb-ink2: #6B5A48;
-    --darb-green: #24513F;
-    --darb-green-2: #2F6B52;
-    --darb-mint: #9FD3B4;
-    --darb-clay: #B9603C;
-    --darb-clay-soft: #F7E2D4;
-    --darb-olive: #7C8A4B;
+    --darb-sand: #FBF3E8;
+    --darb-sand-2: #F3E7D4;
+    --darb-paper: #FFFDF7;
+    --darb-ink: #243044;
+    --darb-ink2: #5C6678;
+    --darb-navy: #2C3A52;
+    --darb-primary: #9B3F48;
+    --darb-green: #9B3F48;
+    --darb-green-2: #B0525C;
+    --darb-mint: #C9A227;
+    --darb-clay: #9B3F48;
+    --darb-clay-soft: #F6E1DE;
+    --darb-olive: #2C3A52;
     --darb-gold: #C9A227;
-    --darb-gold-2: #E7C766;
+    --darb-gold-2: #E0BE55;
     --darb-gold-soft: #F6E7B8;
-    --darb-line: #E7D9C0;
-    --darb-shadow: 0 14px 34px rgba(74, 54, 32, 0.10), 0 2px 6px rgba(74, 54, 32, 0.06);
-    --darb-shadow-sm: 0 6px 16px rgba(74, 54, 32, 0.08);
-    --darb-glow: 0 0 0 1px rgba(201, 162, 39, 0.18), 0 10px 30px rgba(201, 162, 39, 0.16);
+    --darb-line: #E4D6BE;
+    --darb-shadow: 0 14px 34px rgba(36, 48, 68, 0.08), 0 2px 6px rgba(36, 48, 68, 0.05);
+    --darb-shadow-sm: 0 6px 16px rgba(36, 48, 68, 0.07);
+    --darb-glow: 0 0 0 1px rgba(201, 162, 39, 0.18), 0 10px 30px rgba(201, 162, 39, 0.14);
     --ds-font-display: 'Amiri', 'Times New Roman', serif;
     --ds-font-text: 'Plex Arabic', system-ui, sans-serif;
 }
@@ -733,3 +735,11 @@ body {
 .darb-gate .darb-gate-rule { color: var(--darb-gold); width: 46%; }
 .darb-gate-title { font-size: 22px; color: var(--darb-ink); }
 .darb-card .darb-eyebrow { text-align: center; }
+
+/* العناوين بالكحلي الغامق، والطوبي للحركة والعناصر الأساسية */
+.darb-hero h1, .darb-h2, .darb-part-top h2, .darb-refcard-ref, .darb-gate h1 { color: var(--darb-navy); }
+.darb-tabs a[aria-current="page"], .darb-seg button.is-on { color: var(--darb-primary); }
+.darb-station-name, .darb-daycard-title strong { color: var(--darb-ink); }
+.darb-cta-go, .darb-user strong { color: var(--darb-navy); }
+.darb-submit, .darb-btn.is-primary { border-color: var(--darb-primary); color: var(--darb-primary); }
+.darb-submit:hover:not(:disabled), .darb-btn.is-primary:hover { background: rgba(155, 63, 72, 0.06); }

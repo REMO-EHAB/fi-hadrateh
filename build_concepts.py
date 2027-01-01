@@ -104,7 +104,7 @@ h1{font-family:var(--display);font-size:38px;line-height:1.18;margin:6px 0 0;fon
 h2{font-family:var(--display);font-size:31px;line-height:1.2;margin:0;font-weight:700}
 .shead .k{font-size:11.5px;color:var(--light);font-weight:600;margin:0}
 .sw{display:flex;gap:20px;margin:20px 0 0;border-bottom:1px solid rgba(255,255,255,.14)}
-.sw a{padding:0 0 11px;font-size:13px;font-weight:600;color:var(--text-3);position:relative}
+.sw a{padding:0 0 11px;font-size:11.5px;font-weight:600;color:var(--text-3);position:relative;line-height:1.35}
 .sw a.on{color:var(--text)}
 .sw a.on:after{content:"";position:absolute;right:0;left:0;bottom:-1px;height:2px;background:var(--light)}
 .lab{margin:24px 0 0;font-size:11px;font-weight:700;color:var(--light)}
@@ -139,7 +139,7 @@ def c1_day():
                     f'<span class="name">{name}<span class="ref num">{ref}</span></span>'
                     f'<span class="{cls}">{st}</span></div></a>')
         if not done:
-            rows.append('<p class="hint">افتح المحطة: قراية، تفسير، وبعدها اختبر نفسك.</p>')
+            rows.append('<p class="hint">افتح المحطة: قراية، تفسير، وبعدها الأسئلة.</p>')
     return f"""<div class="wrap">
   <div class="mast"><b>في حضرته</b><span class="sp"></span><span class="num">الأسبوع 1 من 52</span></div>
   <p class="date">السبت · 2 يناير 2027</p>
@@ -161,7 +161,7 @@ def c1_station():
   <div class="crumb"><a href="comp1-day.html">→</a><span>اليوم الأول</span><span>·</span><b class="num">المحطة 1 من 3</b></div>
   <div class="shead"><span class="mk">{medal('tablets', 38)}</span><div><p class="k">الإنجيل</p><h2 class="num">لوقا 1:1 إلى 25</h2></div></div>
 
-  <div class="sw"><a class="on" href="#">القراية</a><a href="#">التفسير</a><a href="#">اختبر نفسك</a></div>
+  <div class="sw"><a class="on" href="#">القراية</a><a href="#">التفسير</a><a href="#">أسئلة اتأكد من قرايتك</a></div>
 
   <div class="pnl">
     <p class="lab">القراية</p>
@@ -190,7 +190,7 @@ def c1_station():
       <div class="q"><span class="qn num">3</span><span class="qt">مين الملاك اللي ظهر لزكريا؟</span><span class="qs">اختيار</span></div>
     </div>
     <div class="sec">
-      <h3>النقط</h3>
+      <h3>نقاط قرايتك</h3>
       <div class="pts"><b class="num">0</b><span>لسه ما جاوبتش على أسئلة المحطة دي</span></div>
     </div>
   </div>
@@ -253,7 +253,7 @@ h2{font-family:var(--display);font-size:33px;line-height:1.16;margin:0;font-weig
   text-shadow:0 0 44px rgba(245,201,123,.22)}
 .sw{display:flex;gap:6px;padding:5px;border-radius:14px;background:rgba(12,16,24,.6);
   border:1px solid rgba(255,255,255,.1);margin:8px 0 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
-.sw a{flex:1;text-align:center;padding:10px 4px;border-radius:10px;font-size:12.5px;font-weight:600;color:var(--text-3)}
+.sw a{flex:1;text-align:center;padding:9px 3px;border-radius:10px;font-size:10.5px;font-weight:600;color:var(--text-3);line-height:1.35}
 .sw a.on{color:var(--text);background:linear-gradient(180deg,rgba(245,201,123,.24),rgba(245,201,123,.1));
   box-shadow:inset 0 1px 0 rgba(255,217,160,.45), 0 0 20px rgba(245,201,123,.14)}
 .pnl{margin:14px 0 0;padding:20px 18px;border-radius:20px;position:relative;overflow:hidden;
@@ -296,7 +296,7 @@ def c2_day():
     for num, name, ref, st, done, kind in STATIONS:
         cls = "node done" if done else "node"
         scls = "stt on" if done else "stt"
-        extra = "" if done else '<p class="hint">افتح المحطة: قراية، تفسير، وبعدها اختبر نفسك.</p>'
+        extra = "" if done else '<p class="hint">افتح المحطة: قراية، تفسير، وبعدها الأسئلة.</p>'
         nodes.append(f"""  <div class="{cls}"><a class="frame" href="comp2-station.html">
     <span class="ghost num">{num}</span>
     <div class="top2"><span class="mk">{medal(kind, 32)}</span><span class="nm">{name}<span class="rf num">{ref}</span></span><span class="{scls}">{st}</span></div>
@@ -328,7 +328,7 @@ def c2_station():
     <p class="k">الإنجيل</p>
     <div class="row2"><span class="mk">{medal('tablets', 38)}</span><h2 class="num">لوقا 1:1<br>إلى 25</h2></div>
   </div>
-  <div class="sw"><a class="on" href="#">القراية</a><a href="#">التفسير</a><a href="#">اختبر نفسك</a></div>
+  <div class="sw"><a class="on" href="#">القراية</a><a href="#">التفسير</a><a href="#">أسئلة اتأكد من قرايتك</a></div>
 
   <div class="pnl">
     <p class="lab">القراية</p>
@@ -357,7 +357,7 @@ def c2_station():
       <div class="q"><div class="top2"><span class="qn num">3</span><span class="qt">مين الملاك اللي ظهر لزكريا؟</span><span class="qs">اختيار</span></div></div>
     </div>
     <div class="sec">
-      <h3>النقط</h3>
+      <h3>نقاط قرايتك</h3>
       <div class="pts"><b class="num">0</b><span>لسه ما جاوبتش على أسئلة المحطة دي</span></div>
     </div>
   </div>
@@ -402,7 +402,7 @@ h1{font-family:var(--display);font-size:30px;line-height:1.2;margin:8px 0 0;font
 .ttl .k{font-size:11px;color:var(--light);font-weight:600;margin:0}
 h2{font-family:var(--display);font-size:25px;line-height:1.22;margin:6px 0 0;font-weight:700}
 .sw{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(255,255,255,.14);border-top:0}
-.sw a{padding:12px 4px;text-align:center;font-size:12.5px;font-weight:600;color:var(--text-3);border-left:1px solid rgba(255,255,255,.12)}
+.sw a{padding:11px 3px;text-align:center;font-size:10.5px;font-weight:600;color:var(--text-3);border-left:1px solid rgba(255,255,255,.12);line-height:1.35}
 .sw a:last-child{border-left:0}
 .sw a.on{color:var(--light);background:rgba(245,201,123,.1);box-shadow:inset 0 -2px 0 var(--light)}
 .pnl{margin:12px 0 0;border:1px solid rgba(255,255,255,.14);padding:18px 14px}
@@ -439,7 +439,7 @@ def c3_day():
                     f'<div class="mid"><b>{name}</b><span class="num">{ref}</span></div>'
                     f'<div class="{scls}">{st}</div></a>')
         if not done:
-            rows.append('<p class="hint">افتح المحطة: قراية، تفسير، وبعدها اختبر نفسك.</p>')
+            rows.append('<p class="hint">افتح المحطة: قراية، تفسير، وبعدها الأسئلة.</p>')
     return f"""<div class="wrap">
   <div class="hd"><div class="b">في حضرته</div><div class="num">الأسبوع 1 من 52</div></div>
   <div class="tblock">
@@ -464,7 +464,7 @@ def c3_station():
     <span class="mk">{medal('tablets', 34)}</span>
     <div><p class="k">الإنجيل</p><h2 class="num">لوقا 1:1 إلى 25</h2></div>
   </div>
-  <div class="sw"><a class="on" href="#">القراية</a><a href="#">التفسير</a><a href="#">اختبر نفسك</a></div>
+  <div class="sw"><a class="on" href="#">القراية</a><a href="#">التفسير</a><a href="#">أسئلة اتأكد من قرايتك</a></div>
 
   <div class="pnl">
     <p class="lab">القراية</p>
@@ -493,7 +493,7 @@ def c3_station():
       <div class="q"><span class="qn num">3</span><span>مين الملاك اللي ظهر لزكريا؟</span><span class="qs">اختيار</span></div>
     </div>
     <div class="sec">
-      <div class="sh">النقط</div>
+      <div class="sh">نقاط قرايتك</div>
       <div class="pts"><b class="num">0</b><span>لسه ما جاوبتش على أسئلة المحطة دي</span></div>
     </div>
   </div>

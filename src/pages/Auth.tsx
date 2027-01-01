@@ -48,12 +48,19 @@ export function Auth() {
             </div>
         </header>
 
-        <section className="darb-hero is-compact">
-            <p className="darb-eyebrow">مسابقة القراءة</p>
-            <h1>{mode === 'login' ? 'ادخل على حسابك' : 'اعمل حساب جديد'}</h1>
-            <p className="darb-sub">الموبايل والباسورد بس. من غير إيميل.</p>
+        <section className="darb-gate">
+            <div className="darb-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 5.5c2.6-1.2 5.4-1.2 8 .5 2.6-1.7 5.4-1.7 8-.5v12c-2.6-1.2-5.4-1.2-8 .5-2.6-1.7-5.4-1.7-8-.5v-12Z" /><path d="M12 6v12" /></svg>
+            </div>
+            <h1>في حضرته</h1>
+            <p className="darb-gate-sub">رحلة سنة في كلمة الله</p>
+            <div className="darb-gate-rule" aria-hidden="true">✦</div>
         </section>
 
+        <div className="darb-card">
+        <p className="darb-eyebrow" style={{ textAlign: 'center' }}>مسابقة القراءة</p>
+        <h2 className="darb-gate-title">{mode === 'login' ? 'ادخل على حسابك' : 'اعمل حساب جديد'}</h2>
+        <p className="darb-sub" style={{ textAlign: 'center', marginBottom: 14 }}>الموبايل والباسورد بس. من غير إيميل.</p>
         <form className="darb-form" onSubmit={submit}>
             {mode === 'signup' ? <label className="darb-field">
                 <span>اسمك</span>
@@ -71,6 +78,7 @@ export function Auth() {
             {sent ? <p className="darb-note">{sent}</p> : null}
             <button type="submit" className="darb-submit" disabled={busy}>{busy ? 'لحظة…' : mode === 'login' ? 'دخول' : 'تسجيل'}</button>
         </form>
+        </div>
 
         <p className="darb-note">
             {mode === 'login' ? 'أول مرة معانا؟' : 'عندك حساب؟'}{' '}

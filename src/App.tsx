@@ -520,8 +520,9 @@ function Shell() {
         </div>;
     }
     if (!ready) return <div className="darb-app"><p className="darb-note">لحظة…</p></div>;
-    if (!user) return <div className="darb-app"><Auth /></div>;
+    if (!user) return <div className="darb-app"><div className="darb-grain" aria-hidden="true" /><Auth /></div>;
     return <div className="darb-app">
+        <div className="darb-grain" aria-hidden="true" />
         <nav className="darb-tabs" aria-label="صفحات المسابقة">
             <NavLink to="/" end>الأسبوع</NavLink>
             <NavLink to="/question">الأسئلة</NavLink>

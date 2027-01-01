@@ -128,13 +128,60 @@ h2{font-family:var(--display);font-size:31px;line-height:1.2;margin:0;font-weigh
 .pts{display:flex;align-items:baseline;gap:10px;padding:14px 0 0}
 .pts b{font-family:var(--display);font-size:26px;color:var(--light-2);line-height:1}
 .pts span{font-size:12.5px;color:var(--text-2)}
+/* v3 — bigger type, a quiet hue per station, companions */
+body{font-size:16.5px;line-height:1.85}
+.date{font-size:13px}
+.sub{font-size:14px}
+.row .name{font-size:21px}
+.row .ref{font-size:14px;margin-top:3px}
+.row .n{font-size:12.5px}
+.row .st{font-size:12.5px}
+.hint{font-size:13.5px;padding-right:84px;margin-top:14px}
+.pull h3{font-size:15.5px}
+.pull p{font-size:14.5px}
+.pull em{font-size:13px}
+.cta{font-size:15px;padding:15px}
+.foot{font-size:12px}
+.crumb{font-size:12.5px}
+h2{font-size:33px}
+.sw a{font-size:12.5px;padding-bottom:12px}
+.lab{font-size:12px}
+.big{font-size:25px}
+.note{font-size:14.5px}
+.chip{font-size:12px;padding:4px 11px}
+.book{font-size:15px;padding:14px}
+.olist li{font-size:14.5px;margin-bottom:14px;padding-right:28px}
+.cmt{font-size:14.5px}
+.sec h3{font-size:16.5px}
+.q{padding:14px 0}
+.q .qt{font-size:15px}
+.q .qs{font-size:11.5px}
+.pts b{font-size:30px}
+.pts span{font-size:14px}
+.row.scroll .mk,.row.scroll .st.on{color:#F5C97B}
+.row.tablets .mk,.row.tablets .st.on{color:#D79A6E}
+.row.harp .mk,.row.harp .st.on{color:#AEB183}
+.row.scroll{box-shadow:inset -2px 0 0 rgba(245,201,123,.4)}
+.row.tablets{box-shadow:inset -2px 0 0 rgba(215,154,110,.4)}
+.row.harp{box-shadow:inset -2px 0 0 rgba(174,177,131,.4)}
+.shead .mk{color:#D79A6E}
+.pals{margin:22px 0 0;padding:16px 14px;border:1px solid rgba(255,255,255,.13);border-radius:14px;background:rgba(255,255,255,.03)}
+.pals .ph{margin:0 0 10px;font-size:12px;font-weight:700;color:#AEB183}
+.pr{display:flex;align-items:center;gap:10px;margin:0 0 9px;font-size:14px;color:var(--text-2)}
+.av{width:27px;height:27px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--display);font-size:12px;font-weight:700;color:#1A2030;background:linear-gradient(180deg,#F5C97B,#D79A6E);flex:0 0 auto}
+.av+.av{margin-right:-9px}
+.pbtn{display:inline-block;margin-top:4px;font-size:13.5px;font-weight:700;color:var(--light);
+  border-bottom:1px solid rgba(245,201,123,.45);padding-bottom:2px}
+.pals.s{margin:18px 0 0;padding-top:16px;border:0;border-top:1px solid rgba(255,255,255,.12);border-radius:0;background:none}
+
 """
 
 def c1_day():
     rows = []
     for num, name, ref, st, done, kind in STATIONS:
         cls = "st on" if done else "st"
-        rows.append(f'<a class="row" href="comp1-station.html"><div class="in">'
+        rows.append(f'<a class="row {kind}" href="comp1-station.html"><div class="in">'
                     f'<span class="mk">{medal(kind, 30)}</span><span class="n num">{num}</span>'
                     f'<span class="name">{name}<span class="ref num">{ref}</span></span>'
                     f'<span class="{cls}">{st}</span></div></a>')
@@ -150,6 +197,13 @@ def c1_day():
   <div class="pull">
     <h3>الرابط بين المحطات</h3>
     <p>التلات محطات بيجمعهم خيط واحد: البداية. لوقا بيفتح ببداية إعلان، وتكوين ببداية الخليقة، ومزمور ١ ببداية الطريق. البداية عند ربنا مش صدفة — وده اللي بيشد اليوم كله.</p>
+  </div>
+
+  <div class="pals">
+    <p class="ph">اللي بيقروا معاك</p>
+    <div class="pr"><span class="av">م</span><span>مريم قرأت المحطة 1 · النهارده</span></div>
+    <div class="pr"><span class="av">ي</span><span>يوسف خلّص المحطة 2 · إمبارح</span></div>
+    <a class="pbtn" href="#">اقرا مع صاحبك ↗</a>
   </div>
   <a class="cta" href="comp1-station.html">كمّل اليوم · مزامير 1</a>
   <p class="foot">مفيش درجات · القراية من الكتاب اللي معاك</p>
@@ -169,6 +223,12 @@ def c1_station():
     <p class="note">من أول الآية لآخرها. المرجع بس على الشاشة، والقراية من الكتاب اللي معاك.</p>
     <div class="chips"><span class="chip num">25 آية</span><span class="chip">إنجيل</span><span class="chip">الأسبوع الأول</span></div>
     <a class="book" href="#">اقرا من كتابك ↗</a>
+    <div class="pals s">
+      <p class="ph">مريم ويوسف قرأوا المحطة دي</p>
+      <div class="pr"><span class="av">م</span><span class="av">ي</span><span>اقرا نفس القراية معاهم</span></div>
+      <a class="pbtn" href="#">ابعت المحطة لصاحبك ↗</a>
+    </div>
+
   </div>
 
   <div class="pnl" hidden>
@@ -289,6 +349,37 @@ h2{font-family:var(--display);font-size:33px;line-height:1.16;margin:0;font-weig
   background:rgba(245,201,123,.05);display:flex;align-items:center;gap:12px}
 .pts b{font-family:var(--display);font-size:24px;color:var(--light-2);line-height:1}
 .pts span{font-size:12.5px;color:var(--text-2)}
+/* v3 — bigger type, companions */
+body{font-size:16px}
+.date{font-size:13px}
+.sub{font-size:13.5px}
+.frame .nm{font-size:21px}
+.frame .rf{font-size:13.5px}
+.stt{font-size:12px}
+.hint{font-size:12.5px}
+.closing h3{font-size:16px}
+.closing p{font-size:14.5px}
+.cta{font-size:15px;padding:16px}
+.crumb{font-size:12px}
+h2{font-size:35px}
+.lab{font-size:11.5px}
+.big{font-size:26px}
+.note{font-size:14.5px}
+.olist li{font-size:14.5px;margin-bottom:13px}
+.cmt{font-size:14.5px}
+.q .qt{font-size:15px}
+.q .qs{font-size:11px}
+.pts span{font-size:14px}
+.pals{margin:18px 0 0;padding:18px;border-radius:16px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);
+  box-shadow:inset 0 1px 0 rgba(245,201,123,.2)}
+.pals .ph{margin:0 0 10px;font-size:11.5px;font-weight:700;color:#AEB183}
+.pr{display:flex;align-items:center;gap:10px;margin:0 0 9px;font-size:14px;color:var(--text-2)}
+.av{width:27px;height:27px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--display);font-size:12px;font-weight:700;color:#1A2030;background:linear-gradient(180deg,#F5C97B,#D79A6E);flex:0 0 auto}
+.av+.av{margin-right:-9px}
+.pbtn{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;color:var(--light)}
+.pals.s{margin:18px 0 0;padding:16px 0 0;border:0;border-top:1px solid rgba(255,255,255,.1);border-radius:0;background:none;box-shadow:none}
+
 """
 
 def c2_day():
@@ -316,6 +407,13 @@ def c2_day():
     <h3>الرابط بين المحطات</h3>
     <p>التلات محطات بيجمعهم خيط واحد: البداية. لوقا بيفتح ببداية إعلان، وتكوين ببداية الخليقة، ومزمور ١ ببداية الطريق. البداية عند ربنا مش صدفة — وده اللي بيشد اليوم كله.</p>
   </div>
+
+  <div class="pals">
+    <p class="ph">اللي بيقروا معاك</p>
+    <div class="pr"><span class="av">م</span><span>مريم قرأت المحطة 1 · النهارده</span></div>
+    <div class="pr"><span class="av">ي</span><span>يوسف خلّص المحطة 2 · إمبارح</span></div>
+    <a class="pbtn" href="#">اقرا مع صاحبك ↗</a>
+  </div>
   <a class="cta" href="comp2-station.html">كمّل اليوم · مزامير 1</a>
   <p class="foot">مفيش درجات · القراية من الكتاب اللي معاك</p>
 </div>"""
@@ -336,6 +434,12 @@ def c2_station():
     <p class="note">من أول الآية لآخرها. المرجع بس على الشاشة، والقراية من الكتاب اللي معاك.</p>
     <div class="chips"><span class="chip num">25 آية</span><span class="chip">إنجيل</span><span class="chip">الأسبوع الأول</span></div>
     <a class="book" href="#">اقرا من كتابك ↗</a>
+    <div class="pals s">
+      <p class="ph">مريم ويوسف قرأوا المحطة دي</p>
+      <div class="pr"><span class="av">م</span><span class="av">ي</span><span>اقرا نفس القراية معاهم</span></div>
+      <a class="pbtn" href="#">ابعت المحطة لصاحبك ↗</a>
+    </div>
+
   </div>
 
   <div class="pnl" hidden>
@@ -428,6 +532,35 @@ h2{font-family:var(--display);font-size:25px;line-height:1.22;margin:6px 0 0;fon
 .pts{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;padding:16px 14px}
 .pts b{font-family:var(--display);font-size:22px;color:var(--light-2);line-height:1}
 .pts span{font-size:12px;color:var(--text-2)}
+/* v3 — bigger type, companions */
+body{font-size:16px}
+.tblock .d{font-size:12.5px}
+.tblock .s{font-size:13px}
+.grow .mid b{font-size:17.5px}
+.grow .mid span{font-size:13px}
+.grow .st{font-size:12px}
+.hint{font-size:12.5px}
+.lk h3{font-size:15px}
+.lk p{font-size:14px}
+.cta{font-size:15px}
+.crumb{font-size:12px}
+h2{font-size:27px}
+.lab{font-size:11.5px}
+.big{font-size:23px}
+.note{font-size:14px}
+.olist li{font-size:14px}
+.cmt{font-size:14px}
+.q span{font-size:14px}
+.pts span{font-size:13.5px}
+.pals{margin:14px 0 0;border:1px solid rgba(255,255,255,.14);padding:16px 14px}
+.pals .ph{margin:0 0 10px;font-size:11.5px;font-weight:700;color:#AEB183}
+.pr{display:flex;align-items:center;gap:10px;margin:0 0 9px;font-size:13.5px;color:var(--text-2)}
+.av{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--display);font-size:12px;font-weight:700;color:#1A2030;background:linear-gradient(180deg,#F5C97B,#D79A6E);flex:0 0 auto}
+.av+.av{margin-right:-9px}
+.pbtn{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;color:var(--light)}
+.pals.s{margin:12px 0 0;border:0;border-top:1px solid rgba(255,255,255,.14);padding:14px 0 0}
+
 """
 
 def c3_day():
@@ -452,6 +585,13 @@ def c3_day():
     <div class="h"><span class="sq"></span><h3>الرابط بين المحطات</h3></div>
     <p>التلات محطات بيجمعهم خيط واحد: البداية. لوقا بيفتح ببداية إعلان، وتكوين ببداية الخليقة، ومزمور ١ ببداية الطريق. البداية عند ربنا مش صدفة — وده اللي بيشد اليوم كله.</p>
   </div>
+
+  <div class="pals">
+    <p class="ph">اللي بيقروا معاك</p>
+    <div class="pr"><span class="av">م</span><span>مريم قرأت المحطة 1 · النهارده</span></div>
+    <div class="pr"><span class="av">ي</span><span>يوسف خلّص المحطة 2 · إمبارح</span></div>
+    <a class="pbtn" href="#">اقرا مع صاحبك ↗</a>
+  </div>
   <a class="cta" href="comp3-station.html">كمّل اليوم · مزامير 1</a>
   <p class="foot">مفيش درجات · القراية من الكتاب اللي معاك</p>
 </div>"""
@@ -472,6 +612,12 @@ def c3_station():
     <p class="note">من أول الآية لآخرها. المرجع بس على الشاشة، والقراية من الكتاب اللي معاك.</p>
     <div class="chips"><span class="chip num">25 آية</span><span class="chip">إنجيل</span><span class="chip">الأسبوع الأول</span></div>
     <a class="book" href="#">اقرا من كتابك ↗</a>
+    <div class="pals s">
+      <p class="ph">مريم ويوسف قرأوا المحطة دي</p>
+      <div class="pr"><span class="av">م</span><span class="av">ي</span><span>اقرا نفس القراية معاهم</span></div>
+      <a class="pbtn" href="#">ابعت المحطة لصاحبك ↗</a>
+    </div>
+
   </div>
 
   <div class="pnl" hidden>

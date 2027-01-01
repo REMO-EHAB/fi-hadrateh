@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>في حضرته · الشاشات</title>
+<link rel="stylesheet" href="fonts/gf/gf.css">
+<style>
+/* ============ tokens ============ */
+:root{
+  --r-8:8px; --r-14:14px; --r-20:20px;
+  --fs-h1:34px; --fs-h2:23px; --fs-h3:17px; --fs-body:15px; --fs-sm:13px; --fs-label:11.5px; --fs-num:42px;
+  --lh-tight:1.35; --lh-body:1.8;
+  --ease:cubic-bezier(.2,.7,.3,1); --dur:.28s;
+  --font-display:'Alexandria',sans-serif; --font-text:'IBM Plex Sans Arabic',sans-serif;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+}
+.theme-noor{ /* الاتجاه ١: مشبع، نور وحضور */
+  --bg:#0E1630;
+  --grad:radial-gradient(80% 60% at 82% 4%, rgba(64,231,205,.42), transparent 60%),
+         radial-gradient(70% 55% at 8% 96%, rgba(255,86,142,.32), transparent 60%),
+         radial-gradient(90% 70% at 60% 40%, rgba(120,86,255,.5), transparent 68%),
+         linear-gradient(150deg,#143C5A 0%,#243E7E 46%,#4A2A80 100%);
+  --card:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.05));
+  --stroke:rgba(255,255,255,.28); --stroke-2:rgba(255,255,255,.42);
+  --text:#F5F7FF; --text-2:#C2CBEA; --text-3:#8E9AC2;
+  --accent:#9B3F48; --accent-2:#B24C57; --on-accent:#FFF7F7;
+  --light:#EFC15E; --light-2:#40E7CD;
+  --shadow:0 22px 46px rgba(4,8,22,.38);
+}
+.theme-dawn{ /* الاتجاه ٢: فاتح ملوّن */
+  --bg:#EDEFFB;
+  --grad:radial-gradient(90% 70% at 88% 0%, rgba(124,92,255,.42), transparent 58%),
+         radial-gradient(90% 70% at 0% 100%, rgba(47,155,255,.45), transparent 60%),
+         linear-gradient(150deg,#E6E0FF 0%,#DDE9FF 54%,#EAF2FF 100%);
+  --card:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.5));
+  --stroke:rgba(36,26,51,.12); --stroke-2:rgba(36,26,51,.22);
+  --text:#241A33; --text-2:#4E4763; --text-3:#7B7590;
+  --accent:#9B3F48; --accent-2:#B24C57; --on-accent:#FFF7F7;
+  --light:#6C4CF1; --light-2:#2F9BFF;
+  --shadow:0 18px 38px rgba(60,60,120,.14);
+}
+*{box-sizing:border-box}
+body{margin:0;background:#060911;color:#E7EBFA;font-family:var(--font-text);padding:26px 18px 60px}
+.wrap{max-width:1240px;margin:0 auto}
+.eyebrow{font-size:11px;letter-spacing:0;color:#7B87AD;margin:0 0 8px}
+h1.page{font-family:var(--font-display);font-size:34px;margin:0 0 10px;color:#F2F5FF;font-weight:700;letter-spacing:0}
+.lede{color:#9AA5C6;font-size:14px;line-height:1.85;max-width:34em;margin:0 0 26px}
+.tlabel{font-family:var(--font-display);font-size:14px;margin:34px 0 14px;color:#CBD4F0;letter-spacing:0}
+.frames{display:flex;gap:18px;overflow-x:auto;padding-bottom:10px}
+@media(min-width:1080px){.frames{overflow:visible}}
+
+/* ============ phone frame ============ */
+.phone{width:390px;flex:0 0 390px;border-radius:34px;overflow:hidden;position:relative;background:var(--bg);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.phone .sc{position:relative;padding:22px 20px 26px;min-height:760px;display:flex;flex-direction:column;gap:16px}
+.phone .bgfx{position:absolute;inset:0;background:var(--grad);opacity:1}
+.phone .grain{position:absolute;inset:0;background-image:var(--grain);background-size:120px;opacity:.035;mix-blend-mode:overlay;pointer-events:none}
+.phone > .sc > *{position:relative;z-index:1}
+.theme-dawn .phone,.theme-dawn.phone{color:var(--text)}
+.phone .sc{color:var(--text)}
+
+/* ============ components ============ */
+.brand{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand b{font-family:var(--font-display);font-size:15px;font-weight:700;letter-spacing:0}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-label);font-weight:600;padding:6px 11px;border-radius:999px;
+  background:rgba(255,255,255,.12);border:1px solid var(--stroke);color:var(--text-2);backdrop-filter:blur(8px)}
+.theme-dawn .chip{background:rgba(255,255,255,.6)}
+.chip .dot{width:6px;height:6px;border-radius:50%;background:var(--light);box-shadow:0 0 8px var(--light)}
+.eyebrow2{font-size:var(--fs-label);color:var(--text-3);margin:0;letter-spacing:0}
+.h1{font-family:var(--font-display);font-size:var(--fs-h1);line-height:var(--lh-tight);margin:2px 0 0;font-weight:700;letter-spacing:0}
+.h2{font-family:var(--font-display);font-size:var(--fs-h2);line-height:1.4;margin:0;font-weight:700;letter-spacing:0}
+.h3{font-family:var(--font-display);font-size:var(--fs-h3);line-height:1.5;margin:0;font-weight:700;letter-spacing:0}
+.sub{font-size:var(--fs-sm);color:var(--text-2);margin:4px 0 0;line-height:1.7}
+.p{font-size:var(--fs-body);line-height:var(--lh-body);color:var(--text-2);margin:0;max-width:34em}
+.rule{height:1px;background:var(--stroke);border:0;margin:0}
+.rule-brick{height:1px;background:var(--accent);opacity:.85;border:0;margin:0}
+
+.glass{position:relative;border-radius:var(--r-14);padding:16px;background:var(--card);border:1px solid var(--stroke);
+  backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.45);
+  transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.glass::after{content:'';position:absolute;inset:0;border-radius:inherit;background-image:var(--grain);background-size:120px;opacity:.04;pointer-events:none}
+.theme-dawn .glass{box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 10px 26px rgba(60,60,120,.10)}
+.glass.tap:hover{transform:translateY(-2px);border-color:var(--stroke-2)}
+.glass.tap:active{transform:translateY(0) scale(.994)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--font-text);font-size:var(--fs-body);font-weight:600;
+  padding:14px 22px;border-radius:var(--r-8);border:1px solid transparent;cursor:pointer;letter-spacing:0;
+  transition:transform var(--dur) var(--ease),background var(--dur) var(--ease),box-shadow var(--dur) var(--ease),border-color var(--dur) var(--ease),color var(--dur) var(--ease)}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-primary{background:var(--accent);color:var(--on-accent);border-color:rgba(255,255,255,.22);
+  box-shadow:0 12px 26px rgba(155,63,72,.4), inset 0 1px 0 rgba(255,255,255,.3)}
+.btn-primary:hover{background:var(--accent-2);box-shadow:0 16px 32px rgba(155,63,72,.5), inset 0 1px 0 rgba(255,255,255,.34)}
+.btn-glass{background:var(--card);color:var(--text);border-color:var(--stroke);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.btn-glass:hover{border-color:var(--stroke-2)}
+.btn-block{width:100%}
+
+.seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid var(--stroke)}
+.theme-dawn .seg{background:rgba(255,255,255,.55)}
+.seg button{flex:1;font-family:var(--font-text);font-size:var(--fs-sm);font-weight:600;color:var(--text-2);background:transparent;border:0;
+  padding:9px 10px;border-radius:999px;cursor:pointer;letter-spacing:0;transition:background var(--dur) var(--ease),color var(--dur) var(--ease)}
+.seg button.is-on{background:rgba(255,255,255,.22);color:var(--text);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.theme-dawn .seg button.is-on{background:#fff;box-shadow:0 4px 12px rgba(60,60,120,.12)}
+
+.part{display:flex;align-items:center;gap:12px}
+.part .idx{font-family:var(--font-display);font-size:15px;color:var(--light);min-width:18px}
+.part .name{font-size:var(--fs-sm);font-weight:600;color:var(--text)}
+.part .ref{font-size:var(--fs-sm);color:var(--text-2);margin-inline-start:auto;font-variant-numeric:tabular-nums}
+.mark{width:22px;height:22px;border-radius:999px;border:1px solid var(--stroke-2);display:grid;place-items:center;flex:0 0 auto;transition:all var(--dur) var(--ease)}
+.mark.is-on{background:var(--light);border-color:var(--light);color:#1A1206;box-shadow:0 0 14px rgba(239,193,94,.45)}
+.num{font-family:var(--font-display);font-size:var(--fs-num);line-height:1;letter-spacing:0;color:var(--text);font-variant-numeric:tabular-nums;margin:0}
+.num small{font-family:var(--font-text);font-size:var(--fs-sm);color:var(--text-3);font-weight:600}
+.meter{height:4px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden}
+.theme-dawn .meter{background:rgba(36,26,51,.12)}
+.meter i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--light),var(--light-2))}
+.opt{display:flex;align-items:center;gap:11px;padding:13px 14px;border-radius:var(--r-8);border:1px solid var(--stroke);
+  background:rgba(255,255,255,.06);font-size:var(--fs-sm);color:var(--text);cursor:pointer;transition:all var(--dur) var(--ease)}
+.theme-dawn .opt{background:rgba(255,255,255,.55)}
+.opt:hover{border-color:var(--stroke-2);background:rgba(255,255,255,.12)}
+.opt.is-on{border-color:var(--accent);background:rgba(155,63,72,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.opt .radio{width:18px;height:18px;border-radius:50%;border:1px solid var(--stroke-2);flex:0 0 auto;display:grid;place-items:center}
+.opt.is-on .radio{background:var(--accent);border-color:var(--accent)}
+.opt.is-on .radio::after{content:'';width:6px;height:6px;border-radius:50%;background:#fff}
+.drag{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;color:var(--text-3);font-size:12px;border:1px solid var(--stroke)}
+.spacer{flex:1}
+.foot{display:flex;align-items:center;justify-content:space-between;font-size:var(--fs-label);color:var(--text-3)}
+
+/* motion */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(239,193,94,.0)}50%{box-shadow:0 0 22px 2px rgba(239,193,94,.28)}}
+@keyframes sheen{0%{transform:translateX(-120%)}100%{transform:translateX(220%)}}
+.anim{animation:rise .5s var(--ease) both}
+.d1{animation-delay:.05s}.d2{animation-delay:.12s}.d3{animation-delay:.19s}.d4{animation-delay:.26s}.d5{animation-delay:.33s}.d6{animation-delay:.4s}
+.glow{animation:glow 2.4s ease-in-out infinite}
+.sheen{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.sheen::before{content:'';position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);animation:sheen 3.4s ease-in-out infinite}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">في حضرته · هوية جديدة</p>
+  <h1 class="page">الشاشات: اليوم · السؤال · النتيجة</h1>
+  <p class="lede">الاتجاهين على نفس الكومبوننتس. أرقام لاتينية في العدادات والمراجع، حروف عربية بدون letter-spacing، وقزاز فيه حبيبات وإضاءة حد.</p>
+
+  <!-- ================= الاتجاه ١ ================= -->
+  <p class="tlabel">الاتجاه ١ · نور وحضور (مشبع)</p>
+  <div class="frames theme-noor">
+
+    <!-- اليوم -->
+    <div class="phone"><div class="bgfx"></div><div class="grain"></div>
+      <div class="sc">
+        <div class="brand anim d1"><b>في حضرته</b><span class="chip"><i class="dot"></i>4 أيام متتالية</span></div>
+        <div class="anim d2">
+          <p class="eyebrow2">الأسبوع الأول · السبت</p>
+          <h2 class="h1">اليوم 1</h2>
+          <p class="sub">2 يناير 2027 · 3 أجزاء</p>
+        </div>
+        <div class="seg anim d3"><button class="is-on">القراية</button><button>التفسير</button><button>السؤال</button></div>
+
+        <div class="glass tap anim d4">
+          <div class="part"><span class="idx">1</span><span class="name">الإنجيل</span><span class="ref">لوقا 1:1 إلى 25</span><span class="mark is-on">✓</span></div>
+        </div>
+        <div class="glass tap anim d4">
+          <div class="part"><span class="idx">2</span><span class="name">التوراة</span><span class="ref">تكوين 1 إلى 2</span><span class="mark"></span></div>
+        </div>
+        <div class="glass tap anim d5">
+          <div class="part"><span class="idx">3</span><span class="name">المزامير</span><span class="ref">مزمور 1</span><span class="mark"></span></div>
+        </div>
+
+        <div class="glass anim d6" style="position:relative;overflow:hidden">
+          <div class="sheen"></div>
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:10px">
+            <div><p class="num">12<small> / 365</small></p><p class="sub" style="margin-top:6px">جزء خلصوا من السنة</p></div>
+            <span class="chip glow">3 من 21 هذا الأسبوع</span>
+          </div>
+          <div class="meter" style="margin-top:12px"><i style="width:33%"></i></div>
+        </div>
+
+        <div class="spacer"></div>
+        <button class="btn btn-primary btn-block anim d6">علّم إنك خلصت الجزء</button>
+        <p class="foot"><span>الأسبوع 1 من 52</span><span>مفيش درجات</span></p>
+      </div>
+    </div>
+
+    <!-- السؤال -->
+    <div class="phone"><div class="bgfx"></div><div class="grain"></div>
+      <div class="sc">
+        <div class="brand anim d1"><b>في حضرته</b><span class="chip"><i class="dot"></i>سؤالين الأسبوع</span></div>
+        <div class="anim d2"><p class="eyebrow2">الأسبوع الأول</p><h2 class="h1">سؤالين الأسبوع</h2><p class="sub">بتتقفل الجمعة 8 يناير</p></div>
+
+        <div class="glass anim d3">
+          <p class="eyebrow2" style="margin-bottom:6px">سؤال 1 · اختيار</p>
+          <p class="p" style="color:var(--text);font-size:15px;margin-bottom:12px">زكريا ومریم سمعوا وعدًا مستحيلًا. إيه اللي غيّر فهمهم في اليوم اللي قرأته؟</p>
+          <div style="display:grid;gap:8px">
+            <div class="opt is-on"><span class="radio"></span>زكريا آمن أفضل من مريم</div>
+            <div class="opt"><span class="radio"></span>الاثنين آمنوا من غير ما يطلبوا آية</div>
+            <div class="opt"><span class="radio"></span>مريم كانت فاهمة كل التفاصيل</div>
+          </div>
+        </div>
+
+        <div class="glass anim d4">
+          <p class="eyebrow2" style="margin-bottom:10px">سؤال 2 · ترتيب</p>
+          <div style="display:grid;gap:8px">
+            <div class="opt"><span class="drag">≡</span><b style="font-weight:600">1</b> البشارة لزكريا</div>
+            <div class="opt"><span class="drag">≡</span><b style="font-weight:600">2</b> البشارة لمريم</div>
+            <div class="opt"><span class="drag">≡</span><b style="font-weight:600">3</b> الميلاد</div>
+          </div>
+        </div>
+        <div class="spacer"></div>
+        <button class="btn btn-primary btn-block anim d5">سلّم الإجابات</button>
+        <p class="foot"><span>1 من 2 اتجاوب</span><span>تقدر تعدّل لحد الجمعة</span></p>
+      </div>
+    </div>
+
+    <!-- النتيجة -->
+    <div class="phone"><div class="bgfx"></div><div class="grain"></div>
+      <div class="sc">
+        <div class="brand anim d1"><b>في حضرته</b><span class="chip"><i class="dot"></i>الأسبوع الأول</span></div>
+        <div class="glass anim d2" style="position:relative;overflow:hidden">
+          <div class="sheen"></div>
+          <p class="eyebrow2">نتيجة الأسبوع</p>
+          <p class="num" style="margin:8px 0 4px">2<small> / 2</small></p>
+          <p class="p" style="font-size:14px">إجاباتك صح. الأهم إنك قرأت كل الأجزاء السبعة.</p>
+          <div class="meter" style="margin-top:14px"><i style="width:100%"></i></div>
+        </div>
+
+        <div class="glass anim d3">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><p class="h3">4 أيام متتالية</p><p class="sub">أطول سلسلة ليك لحد دلوقتي</p></div>
+            <p class="num" style="font-size:32px;color:var(--light)">4</p>
+          </div>
+        </div>
+
+        <div class="glass anim d4">
+          <p class="eyebrow2" style="margin-bottom:8px">بكرة</p>
+          <p class="h3">اليوم 2 · الأحد</p>
+          <p class="sub">لوقا 1:26 إلى 56 · تكوين 3 · مزمور 2</p>
+          <div class="rule" style="margin:12px 0"></div>
+          <div style="display:flex;gap:10px">
+            <button class="btn btn-primary" style="flex:1">افتح اليوم 2</button>
+            <button class="btn btn-glass">شارك</button>
+          </div>
+        </div>
+        <div class="spacer"></div>
+        <p class="foot"><span>الأسبوع 1 من 52</span><span>كمّلت 12 جزء</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= الاتجاه ٢ ================= -->
+  <p class="tlabel">الاتجاه ٢ · فاتح ملوّن</p>
+  <div class="frames theme-dawn">
+
+    <div class="phone"><div class="bgfx"></div><div class="grain"></div>
+      <div class="sc">
+        <div class="brand anim d1"><b>في حضرته</b><span class="chip"><i class="dot"></i>4 أيام متتالية</span></div>
+        <div class="anim d2"><p class="eyebrow2">الأسبوع الأول · السبت</p><h2 class="h1">اليوم 1</h2><p class="sub">2 يناير 2027 · 3 أجزاء</p></div>
+        <div class="seg anim d3"><button class="is-on">القراية</button><button>التفسير</button><button>السؤال</button></div>
+        <div class="glass tap anim d4"><div class="part"><span class="idx">1</span><span class="name">الإنجيل</span><span class="ref">لوقا 1:1 إلى 25</span><span class="mark is-on">✓</span></div></div>
+        <div class="glass tap anim d4"><div class="part"><span class="idx">2</span><span class="name">التوراة</span><span class="ref">تكوين 1 إلى 2</span><span class="mark"></span></div></div>
+        <div class="glass tap anim d5"><div class="part"><span class="idx">3</span><span class="name">المزامير</span><span class="ref">مزمور 1</span><span class="mark"></span></div></div>
+        <div class="glass anim d6" style="position:relative;overflow:hidden">
+          <div class="sheen"></div>
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:10px">
+            <div><p class="num">12<small> / 365</small></p><p class="sub" style="margin-top:6px">جزء خلصوا من السنة</p></div>
+            <span class="chip glow">3 من 21 هذا الأسبوع</span>
+          </div>
+          <div class="meter" style="margin-top:12px"><i style="width:33%"></i></div>
+        </div>
+        <div class="spacer"></div>
+        <button class="btn btn-primary btn-block anim d6">علّم إنك خلصت الجزء</button>
+        <p class="foot"><span>الأسبوع 1 من 52</span><span>مفيش درجات</span></p>
+      </div>
+    </div>
+
+    <div class="phone"><div class="bgfx"></div><div class="grain"></div>
+      <div class="sc">
+        <div class="brand anim d1"><b>في حضرته</b><span class="chip"><i class="dot"></i>سؤالين الأسبوع</span></div>
+        <div class="anim d2"><p class="eyebrow2">الأسبوع الأول</p><h2 class="h1">سؤالين الأسبوع</h2><p class="sub">بتتقفل الجمعة 8 يناير</p></div>
+        <div class="glass anim d3">
+          <p class="eyebrow2" style="margin-bottom:6px">سؤال 1 · اختيار</p>
+          <p class="p" style="color:var(--text);margin-bottom:12px">زكريا ومريم سمعوا وعدًا مستحيلًا. إيه اللي غيّر فهمهم؟</p>
+          <div style="display:grid;gap:8px">
+            <div class="opt is-on"><span class="radio"></span>زكريا آمن أفضل من مريم</div>
+            <div class="opt"><span class="radio"></span>الاثنين آمنوا من غير ما يطلبوا آية</div>
+            <div class="opt"><span class="radio"></span>مريم كانت فاهمة كل التفاصيل</div>
+          </div>
+        </div>
+        <div class="glass anim d4">
+          <p class="eyebrow2" style="margin-bottom:10px">سؤال 2 · ترتيب</p>
+          <div style="display:grid;gap:8px">
+            <div class="opt"><span class="drag">≡</span><b style="font-weight:600">1</b> البشارة لزكريا</div>
+            <div class="opt"><span class="drag">≡</span><b style="font-weight:600">2</b> البشارة لمريم</div>
+            <div class="opt"><span class="drag">≡</span><b style="font-weight:600">3</b> الميلاد</div>
+          </div>
+        </div>
+        <div class="spacer"></div>
+        <button class="btn btn-primary btn-block anim d5">سلّم الإجابات</button>
+        <p class="foot"><span>1 من 2 اتجاوب</span><span>تقدر تعدّل لحد الجمعة</span></p>
+      </div>
+    </div>
+
+    <div class="phone"><div class="bgfx"></div><div class="grain"></div>
+      <div class="sc">
+        <div class="brand anim d1"><b>في حضرته</b><span class="chip"><i class="dot"></i>الأسبوع الأول</span></div>
+        <div class="glass anim d2" style="position:relative;overflow:hidden">
+          <div class="sheen"></div>
+          <p class="eyebrow2">نتيجة الأسبوع</p>
+          <p class="num" style="margin:8px 0 4px">2<small> / 2</small></p>
+          <p class="p" style="font-size:14px">إجاباتك صح. الأهم إنك قرأت كل الأجزاء السبعة.</p>
+          <div class="meter" style="margin-top:14px"><i style="width:100%"></i></div>
+        </div>
+        <div class="glass anim d3">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><p class="h3">4 أيام متتالية</p><p class="sub">أطول سلسلة ليك لحد دلوقتي</p></div>
+            <p class="num" style="font-size:32px;color:var(--light)">4</p>
+          </div>
+        </div>
+        <div class="glass anim d4">
+          <p class="eyebrow2" style="margin-bottom:8px">بكرة</p>
+          <p class="h3">اليوم 2 · الأحد</p>
+          <p class="sub">لوقا 1:26 إلى 56 · تكوين 3 · مزمور 2</p>
+          <div class="rule" style="margin:12px 0"></div>
+          <div style="display:flex;gap:10px">
+            <button class="btn btn-primary" style="flex:1">افتح اليوم 2</button>
+            <button class="btn btn-glass">شارك</button>
+          </div>
+        </div>
+        <div class="spacer"></div>
+        <p class="foot"><span>الأسبوع 1 من 52</span><span>كمّلت 12 جزء</span></p>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  const t = new URLSearchParams(location.search).get('t');
+  if (t !== null) {
+    requestAnimationFrame(() => {
+      document.getAnimations().forEach(a => { try { a.pause(); a.currentTime = Number(t); } catch (e) {} });
+    });
+  }
+</script>
+</body>
+</html>

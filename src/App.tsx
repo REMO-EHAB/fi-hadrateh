@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type React from 'react';
+import type { PointerEvent as ReactPointerEvent } from 'react';
 import { Link, NavLink, Route, Routes, useParams } from 'react-router-dom';
 import { WEEK_DAYS } from './data/days';
 import { COMMENTS, Comment } from './data/commentary';
@@ -16,14 +16,6 @@ const TREASURE = 'طوبيا ١-٣';
 const TOTAL_PARTS = WEEK_DAYS.length * 3;
 const STATION_NAMES = ['الإنجيل', 'التوراة', 'المزامير'];
 const DAY_DATES = ['٢ يناير', '٣ يناير', '٤ يناير', '٥ يناير', '٦ يناير', '٧ يناير', '٨ يناير'];
-
-type Station = { id: string; n: number; name: string; range: string; note: string; tone: string };
-
-const STATIONS: Station[] = [
-    { id: 's1', n: 1, name: 'الإنجيل', range: 'لوقا ١:١ إلى ٣:٣٨', note: 'من البشارة بميلاد يوحنا لميلاد المسيح وأول ظهور له.', tone: 'green' },
-    { id: 's2', n: 2, name: 'التوراة', range: 'تكوين ١ إلى ١٤', note: 'الخلقة، والطوفان، وبداية طريق إبراهيم.', tone: 'clay' },
-    { id: 's3', n: 3, name: 'المزامير', range: 'مزامير ١ إلى ٧', note: 'سبع مزامير، واحد كل يوم.', tone: 'olive' },
-];
 
 type Mcq = { id: string; type: 'mcq'; prompt: string; options: string[] };
 type Order = { id: string; type: 'order'; prompt: string; items: string[]; start: number[] };
@@ -281,12 +273,12 @@ function OrderCard({ q, order, setOrder }: { q: Order; order: number[]; setOrder
         setOrder(next);
     };
 
-    const onPointerDown = (index: number) => (event: React.PointerEvent<HTMLLIElement>) => {
+    const onPointerDown = (index: number) => (event: ReactPointerEvent<HTMLLIElement>) => {
         if ((event.target as HTMLElement).closest('.darb-arrows')) return;
         setDrag(index);
         event.currentTarget.setPointerCapture(event.pointerId);
     };
-    const onPointerMove = (event: React.PointerEvent<HTMLLIElement>) => {
+    const onPointerMove = (event: ReactPointerEvent<HTMLLIElement>) => {
         if (drag === null) return;
         const y = event.clientY;
         rowRefs.current.forEach((row, index) => {

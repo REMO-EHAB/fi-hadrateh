@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent, ReactElement } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom';
-import { WEEK_DAYS, DAY_DATES } from './data/days';
+import { WEEK_DAYS, DAY_DATES, type Day } from './data/days';
 import { VERSES } from './data/verses';
 import { COMMENTS, Comment } from './data/commentary';
 import { SessionProvider, useSession } from './lib/session';
@@ -97,69 +97,54 @@ function TopBar() {
 
 function Week() {
     const { done } = useProgress();
-    const doneDays = WEEK_DAYS.filter((day) => day.parts.every((part) => done.includes(part.id))).length;
-    return <div className="darb-page">
-        <section className="darb-hero">
-            <p className="darb-eyebrow">الأسبوع الأول</p>
-            <h1>{WEEK_TITLE}</h1>
-            <p className="darb-sub">{WEEK_DATES}</p>
-            <div className="darb-stats">
-                <div className="darb-stat">
-                    <span className="darb-stat-num">{done.length}<small>من {TOTAL_PARTS}</small></span>
-                    <span className="darb-stat-label">أجزاء الأسبوع</span>
-                </div>
-                <div className="darb-stat">
-                    <span className="darb-stat-num">{doneDays}<small>من {TOTAL_DAYS}</small></span>
-                    <span className="darb-stat-label">أيام خلصت</span>
-                </div>
-            </div>
-            <div className="darb-meter" aria-hidden="true"><i style={{ width: `${Math.round((done.length / TOTAL_PARTS) * 100)}%` }} /></div>
-            <div className="darb-road" aria-hidden="true">
-                {WEEK_DAYS.map((day, i) => {
-                    const count = day.parts.filter((part) => done.includes(part.id)).length;
-                    return <span key={day.day} className={`darb-node${count === 3 ? ' is-done' : count > 0 ? ' is-part' : ''}`} style={{ ['--i' as string]: i }} />;
-                })}
-            </div>
-        </section>
-
-        <Link to="/question" className="darb-cta">
-            <span className="darb-cta-pill">سؤالين الأسبوع</span>
-            <span className="darb-cta-text">إجابة واحدة من الاختيارات، وواحدة بالترتيب. بتتقفل الجمعة.</span>
-            <span className="darb-cta-go">ابدأ <Chev /></span>
-        </Link>
-
-        <h2 className="darb-h2">أيام الأسبوع السبعة</h2>
-        <div className="darb-daylist">
-            {WEEK_DAYS.map((day, i) => {
-                const count = day.parts.filter((part) => done.includes(part.id)).length;
-                const allDone = count === 3;
-                return <Link key={day.day} to={`/d/${day.day}`} className={`darb-daycard${allDone ? ' is-done' : ''}${!allDone && i === 0 ? ' is-today' : ''}`} style={{ ['--i' as string]: i }}>
-                    <span className="darb-daycard-head">
-                        <span className="darb-daycard-num">{allDone ? <Mark /> : ar(day.day)}</span>
-                        <span className="darb-daycard-title">
-                            <strong>اليوم {ar(day.day)} · {day.wd}</strong>
-                            <em>{DAY_DATES[day.day - 1]} ٢٠٢٧</em>
+    const weeks: Day[][] = [];
+    WEEK_DAYS.forEach((day) => {
+        const w = Math.min(Math.max(day.week, 1), 52);
+        (weeks[w - 1] || (weeks[w - 1] = [])).push(day);
+    });
+    const weekDone = (days: Day[]) => days.filter((d) => d.parts.every((p) => done.includes(p.id))).length;
+    const current = (weeks.findIndex((days) => weekDone(days) < days.length) + 1) || 52;
+    return <div className="cin-page">
+        <div className="cin-wrap">
+            <header className="wk-top">
+                <span className="wk-logo"><Medal kind="scroll" size={30} /></span>
+                <span className="wk-brand"><b>في حضرته</b><em>سنة تعيشها معاه · عيلة البطاركة</em></span>
+            </header>
+            {weeks.map((days, i) => {
+                const n = i + 1;
+                const dn = weekDone(days);
+                const first = days[0];
+                const last = days[days.length - 1];
+                const isCurrent = n === current;
+                return <details key={n} className={`wk${isCurrent ? ' is-current' : ''}`} open={isCurrent}>
+                    <summary className="wk-head">
+                        <span className="wk-num">{ar(n)}</span>
+                        <span className="wk-meta">
+                            <b>الأسبوع {ar(n)}</b>
+                            <em>{DAY_DATES[first.day - 1]} إلى {DAY_DATES[last.day - 1]}</em>
                         </span>
-                        <span className="darb-daycard-count">{ar(count)} من {ar(3)}</span>
-                    </span>
-                    <span className="darb-daycard-parts">
-                        {day.parts.map((part) => <span key={part.id} className={`darb-line is-s${part.station}${done.includes(part.id) ? ' is-done' : ''}`}>
-                            <i className="darb-line-dot" aria-hidden="true" />
-                            <span className="darb-line-station">{STATION_NAMES[part.station - 1]}</span>
-                            <span className="darb-line-sep" aria-hidden="true">·</span>
-                            <span className="darb-line-ref">{fmtRef(part.ref)}</span>
-                        </span>)}
-                    </span>
-                </Link>;
+                        <span className={`wk-state${dn === days.length ? ' is-done' : ''}`}>
+                            {dn === days.length ? 'خلص ✓' : dn ? `${ar(dn)} من ${ar(days.length)}` : 'لسه'}
+                        </span>
+                    </summary>
+                    <div className="wk-days">
+                        {days.map((day) => {
+                            const cnt = day.parts.filter((p) => done.includes(p.id)).length;
+                            const all = cnt === day.parts.length;
+                            const isNext = !all && day.day === days.find((d) => d.parts.some((p) => !done.includes(p.id)))?.day;
+                            return <Link key={day.day} to={`/d/${day.day}`} className="wk-day">
+                                <span className="wk-dn">{ar(day.day)}</span>
+                                <span className="wk-dt"><b>{day.wd}</b><em>{DAY_DATES[day.day - 1]}</em></span>
+                                <span className={`wk-st ${all ? 'is-done' : isNext ? 'is-now' : 'is-soon'}`}>
+                                    {all ? 'خلصته ✓' : isNext ? 'دورك' : 'لسه'}
+                                </span>
+                            </Link>;
+                        })}
+                    </div>
+                </details>;
             })}
+            <p className="cin-org">مسابقة الكتاب المقدس في سنة · عيلة البطاركة</p>
         </div>
-
-        <div className="darb-treasure">
-            <span className="darb-treasure-label">كنز الجمعة</span>
-            <p>{TREASURE} — القراية الزيادة اللي الكتاب بيحطها آخر الأسبوع.</p>
-        </div>
-
-        <p className="darb-note">القراية من كتاب «في حضرته» اللي معاك. مفيش درجات ومفيش رسوب.</p>
     </div>;
 }
 
@@ -594,7 +579,7 @@ export function App() {
 
 function Shell() {
     const { ready, user, configured, signOut, profile, isAdmin } = useSession();
-    const cinematic = useLocation().pathname.startsWith('/d/');
+    const cinematic = useLocation().pathname === '/' || useLocation().pathname.startsWith('/d/');
     if (!configured) {
         return <div className="darb-app">
             <p className="darb-error">مفاتيح Supabase مش متظبطة. (.env)</p>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>في حضرته · تحريري — المحطة</title>
+<link rel="stylesheet" href="fonts/gf/gf.css">
+<style>
+:root{
+  --bg1:#1C2333; --bg2:#161C29; --bg3:#10141F;
+  --light:#F5C97B; --light-2:#FFD9A0;
+  --text:#F7F3EA; --text-2:#C8C3B8; --text-3:#A0A3AA;
+  --accent:#9B3F48;
+  --display:'Alexandria',sans-serif; --body:'IBM Plex Sans Arabic',sans-serif;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;letter-spacing:0}
+html,body{margin:0}
+body{font-family:var(--body);font-size:15px;line-height:1.8;color:var(--text);-webkit-font-smoothing:antialiased;min-height:100vh}
+.num{font-variant-numeric:tabular-nums}
+.grain{position:fixed;inset:0;background-image:var(--grain);background-size:120px;opacity:.02;mix-blend-mode:overlay;pointer-events:none;z-index:9}
+a{text-decoration:none;color:inherit}
+
+body{background:linear-gradient(180deg,#1D2434 0%,#171D2A 55%,#111621 100%)}
+.wrap{max-width:390px;margin:0 auto;padding:0 20px 44px}
+.mast{display:flex;align-items:baseline;gap:10px;padding:18px 0 12px;border-bottom:1px solid rgba(255,255,255,.13)}
+.mast b{font-family:var(--display);font-size:16px;font-weight:700}
+.mast .sp{flex:1}
+.mast span{font-size:11px;color:var(--text-3)}
+.date{margin:22px 0 0;font-size:11.5px;color:var(--light);font-weight:600}
+h1{font-family:var(--display);font-size:38px;line-height:1.18;margin:6px 0 0;font-weight:700}
+.sub{margin:10px 0 0;font-size:12.5px;color:var(--text-2)}
+.rule{height:1px;background:rgba(255,255,255,.13);margin:18px 0 0}
+.list{margin:0;padding:0;list-style:none}
+.row{display:block;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.11)}
+.row:last-child{border-bottom:0}
+.row .in{display:flex;align-items:baseline;gap:12px}
+.n{font-family:var(--display);font-size:15px;font-weight:700;color:var(--light);flex:0 0 auto;width:24px}
+.name{font-family:var(--display);font-size:19px;font-weight:700;flex:1;min-width:0}
+.ref{display:block;font-size:12.5px;color:var(--text-2);margin-top:2px;font-family:var(--body);font-weight:400}
+.st{font-size:11.5px;font-weight:700;color:var(--text-3);flex:0 0 auto}
+.st.on{color:var(--light)}
+.hint{margin:12px 0 0;font-size:12px;color:var(--text-3);padding-right:36px}
+.pull{margin:26px 0 0;padding:4px 14px 4px 0;border-right:2px solid rgba(245,201,123,.6)}
+.pull h3{margin:0;font-family:var(--display);font-size:14px;font-weight:700;color:var(--light-2)}
+.pull p{margin:8px 0 0;font-size:13px;color:var(--text-2);line-height:1.9}
+.pull em{font-style:normal;color:var(--text-3);font-size:12px}
+.cta{display:block;width:100%;margin-top:26px;background:var(--accent);color:#FFF7F7;border:1px solid rgba(255,255,255,.16);
+  border-radius:8px;padding:14px;font-family:var(--body);font-size:14px;font-weight:700;text-align:center}
+.foot{margin:16px 0 0;text-align:center;font-size:11px;color:var(--text-3)}
+/* station */
+.crumb{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--text-3);padding:14px 0 0}
+.crumb b{color:var(--text-2);font-weight:600}
+.skick{margin:24px 0 0;font-size:11.5px;color:var(--light);font-weight:600}
+h2{font-family:var(--display);font-size:34px;line-height:1.2;margin:6px 0 0;font-weight:700}
+.tabs{display:flex;gap:22px;margin:22px 0 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.tabs a{padding:0 0 11px;font-size:13px;font-weight:600;color:var(--text-3);position:relative}
+.tabs a.on{color:var(--text)}
+.tabs a.on:after{content:"";position:absolute;right:0;left:0;bottom:-1px;height:2px;background:var(--light)}
+.lab{margin:24px 0 0;font-size:11px;font-weight:700;color:var(--light)}
+.big{font-family:var(--display);font-size:23px;font-weight:700;line-height:1.4;margin:8px 0 0}
+.note{margin:10px 0 0;font-size:13px;color:var(--text-2);line-height:1.9}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.chip{font-size:11px;color:var(--text-2);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:3px 10px}
+.done{display:block;width:100%;margin-top:20px;background:transparent;color:var(--light);border:1px solid rgba(245,201,123,.5);
+  border-radius:8px;padding:13px;font-family:var(--body);font-size:13.5px;font-weight:700;text-align:center}
+.sec{margin:28px 0 0}
+.sec h3{margin:0 0 4px;font-family:var(--display);font-size:15px;font-weight:700;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.13)}
+.q{display:flex;align-items:baseline;gap:10px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.q .qn{font-family:var(--display);font-size:12px;color:var(--light);flex:0 0 auto}
+.q .qt{flex:1;font-size:13.5px}
+.q .qs{font-size:10.5px;color:var(--text-3);flex:0 0 auto}
+.pts{display:flex;align-items:baseline;gap:10px;padding:14px 0 0}
+.pts b{font-family:var(--display);font-size:26px;color:var(--light-2);line-height:1}
+.pts span{font-size:12.5px;color:var(--text-2)}
+
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="wrap">
+  <div class="mast"><b>في حضرته</b><span class="sp"></span><span class="num">الأسبوع 1 من 52</span></div>
+  <div class="crumb"><a href="comp1-day.html">→</a><span>اليوم الأول</span><span>·</span><b class="num">المحطة 1 من 3</b></div>
+  <p class="skick">الإنجيل</p>
+  <h2 class="num">لوقا 1:1 إلى 25</h2>
+  <div class="tabs"><a class="on" href="#">القراية</a><a href="#">تفسير سريع</a><a href="#">ملخص سريع</a></div>
+  <p class="lab">القراية من الكتاب</p>
+  <p class="big">اقرا الأصحاح من كتابك</p>
+  <p class="note">الموقع بيقولك المرجع بس، عشان القراية تبقى من الكتاب اللي معاك — مش من الشاشة.</p>
+  <div class="chips"><span class="chip num">25 آية</span><span class="chip">إنجيل</span><span class="chip">الأسبوع الأول</span></div>
+  <a class="done" href="#">علّم إنك خلصت القراية ✓</a>
+  <div class="sec">
+    <h3>أسئلة المحطة</h3>
+    <div class="q"><span class="qn num">1</span><span class="qt">إيه اللي طلبه زكريا من الرب؟</span><span class="qs">اختيار</span></div>
+    <div class="q"><span class="qn num">2</span><span class="qt">رتّب الأحداث زي ما جت في الأصحاح</span><span class="qs">ترتيب</span></div>
+  </div>
+  <div class="sec">
+    <h3>النقط</h3>
+    <div class="pts"><b class="num">0</b><span>لسه ما جاوبتش على أسئلة المحطة دي</span></div>
+  </div>
+</div>
+</body>
+</html>

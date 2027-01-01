@@ -1236,7 +1236,7 @@ body {
 .wk-meta em{display:block;font-size:11.5px;font-weight:400;color:#B7C0CF;font-style:normal}
 .wk-state{flex:0 0 auto;font-size:9.5px;font-weight:700;padding:4px 9px;border-radius:999px;
   border:1px solid rgba(255,255,255,.12);color:#8E9AAD}
-.wk-state.is-done{background:rgba(166,72,83,.16);border-color:rgba(166,72,83,.45);color:#E9A0A7}
+.wk-state.is-done{background:rgba(178,78,90,.30);border-color:rgba(206,104,116,.62);color:#F6C6CA}
 .wk-days{padding:0 10px 10px}
 .wk-day{display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit;height:56px;padding:0 12px;
   border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);margin:6px 0 0}
@@ -1247,7 +1247,7 @@ body {
 .wk-dt em{display:inline;font-size:10.5px;font-weight:400;color:#AAB4C4;font-style:normal}
 .wk-dt em:before{content:'·';margin-inline-end:6px;color:#78849A}
 .wk-st{flex:0 0 auto;font-size:9px;font-weight:700;padding:4px 8px;border-radius:999px}
-.wk-st.is-done{background:rgba(166,72,83,.16);color:#E9A0A7;border:1px solid rgba(166,72,83,.45)}
+.wk-st.is-done{background:rgba(178,78,90,.30);color:#F6C6CA;border:1px solid rgba(206,104,116,.62)}
 .wk-st.is-now{background:rgba(245,201,123,.16);color:var(--cin-light);border:1px solid rgba(245,201,123,.45)}
 .wk-st.is-soon{color:#93A0B3;border:1px dashed rgba(255,255,255,.22)}
 

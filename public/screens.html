@@ -54,9 +54,9 @@ h1.page{font-family:var(--font-display);font-size:34px;margin:0 0 10px;color:#F2
 .phone{width:390px;flex:0 0 390px;border-radius:34px;overflow:hidden;position:relative;background:var(--bg);box-shadow:0 30px 70px rgba(0,0,0,.45)}
 .phone .sc{position:relative;padding:22px 20px 26px;min-height:760px;display:flex;flex-direction:column;gap:16px}
 .phone .bgfx{position:absolute;inset:0;background:var(--grad);opacity:1}
-.phone .halo{position:absolute;top:-90px;right:-60px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,226,160,.55),rgba(255,200,110,.18) 45%,transparent 70%);filter:blur(6px);pointer-events:none;animation:breathe 7s ease-in-out infinite}
+.phone .halo{position:absolute;top:-150px;right:-110px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(255,226,160,.30),rgba(255,200,110,.10) 45%,transparent 70%);filter:blur(10px);pointer-events:none;animation:breathe 7s ease-in-out infinite}
 @keyframes breathe{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
-.theme-dawn .phone .halo{background:radial-gradient(circle,rgba(255,232,180,.75),rgba(255,214,140,.25) 45%,transparent 70%)}
+.theme-dawn .phone .halo{background:radial-gradient(circle,rgba(255,232,180,.42),rgba(255,214,140,.14) 45%,transparent 70%)}
 .phone .grain{position:absolute;inset:0;background-image:var(--grain);background-size:120px;opacity:.035;mix-blend-mode:overlay;pointer-events:none}
 .phone > .sc > *{position:relative;z-index:1}
 .theme-dawn .phone,.theme-dawn.phone{color:var(--text)}

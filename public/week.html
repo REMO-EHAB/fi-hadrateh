@@ -27,9 +27,13 @@
   .wknum .lb{padding-bottom:4px}
   .wknum .lb b{display:block;font-size:15px;font-weight:700}
   .wknum .lb span{display:block;font-size:10.5px;font-weight:300;color:var(--t3);margin-top:3px}
-  .bar{margin:14px 18px 0;height:3px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden}
-  .bar i{display:block;height:100%;width:28%;background:linear-gradient(90deg,#E5B76C,#FFEAC4)}
-  .cnt{margin:8px 18px 0;font-size:10.5px;font-weight:300;color:var(--t3)}
+  .bar{margin:16px 18px 0;height:9px;border-radius:99px;background:rgba(255,255,255,.09);
+    box-shadow:inset 0 1px 2px rgba(0,0,0,.35);overflow:hidden}
+  .bar i{display:block;height:100%;width:29%;border-radius:99px;
+    background:linear-gradient(90deg,#D9A45F,#FFEAC4);box-shadow:0 0 14px rgba(245,201,123,.35)}
+  .cnt{display:flex;justify-content:space-between;align-items:baseline;margin:8px 18px 0;
+    font-size:10.5px;font-weight:300;color:var(--t3)}
+  .cnt b{color:var(--gold);font-weight:700;font-size:11.5px}
   /* أيام */
   .days{padding:14px 16px 0}
   .day{display:block;text-decoration:none;color:inherit;margin:0 0 9px;padding:13px 14px;border-radius:14px;
@@ -45,6 +49,7 @@
   .st.now{background:rgba(245,201,123,.16);color:var(--gold);border:1px solid rgba(245,201,123,.45)}
   .st.done{background:rgba(166,72,83,.16);color:#E9A0A7;border:1px solid rgba(166,72,83,.45)}
   .st.open{background:rgba(255,255,255,.05);color:var(--t3);border:1px solid var(--line)}
+  .st.soon{background:transparent;color:#6F7A8C;border:1px dashed rgba(255,255,255,.14)}
   .day .refs{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
   .day .refs span{font-size:9.5px;font-weight:300;color:var(--t2);border:1px solid var(--line);
     border-radius:999px;padding:3px 9px;background:rgba(255,255,255,.04)}
@@ -55,7 +60,6 @@
   <header>
     <span class="lg"><svg width="30" height="33" viewBox="0 0 44 48" fill="none" stroke="#F5C97B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3c7 5 11 12 11 20v21H11V23C11 15 15 8 22 3Z"/><path d="M22 16c3 3.2 4.6 6.4 4.6 9.6 0 3.4-2 6-4.6 7.6-2.6-1.6-4.6-4.2-4.6-7.6C17.4 22.4 19 19.2 22 16Z" fill="rgba(245,201,123,.18)"/></svg></span>
     <span class="tt"><span class="nm">في حضرته</span><span class="sb">سنة تعيشها معاه · عيلة البطاركة</span></span>
-    <span class="wk">الأسبوع <b>1</b> من 52</span>
   </header>
 
   <div class="wknum">
@@ -63,7 +67,7 @@
     <span class="lb"><b>الأسبوع الأول</b><span>السبت 2 يناير إلى الجمعة 8 يناير</span></span>
   </div>
   <div class="bar"><i></i></div>
-  <div class="cnt">2 من 7 أيام خلصت · مفيش أي يوم بيقفل</div>
+  <div class="cnt"><span><b>2</b> من 7 أيام خلصت</span><span>29%</span></div>
 
   <div class="days">
     <a class="day" href="#"><div class="top"><span class="dn">1</span><span class="dt"><b>السبت</b><span>2 يناير</span></span><span class="st done">خلصته ✓</span></div>
@@ -72,13 +76,13 @@
       <div class="refs"><span>لوقا 1:26 إلى 56</span><span>تكوين 3 إلى 5</span><span>مزامير 2</span></div></a>
     <a class="day" href="#"><div class="top"><span class="dn">3</span><span class="dt"><b>الاثنين</b><span>4 يناير</span></span><span class="st now">دورك</span></div>
       <div class="refs"><span>لوقا 1:57 إلى 80</span><span>تكوين 6 إلى 7</span><span>مزامير 3</span></div></a>
-    <a class="day" href="#"><div class="top"><span class="dn">4</span><span class="dt"><b>الثلاثاء</b><span>5 يناير</span></span><span class="st open">مفتوح</span></div>
+    <a class="day" href="#"><div class="top"><span class="dn">4</span><span class="dt"><b>الثلاثاء</b><span>5 يناير</span></span><span class="st soon">لسه</span></div>
       <div class="refs"><span>لوقا 2:1 إلى 20</span><span>تكوين 8 إلى 10</span><span>مزامير 4</span></div></a>
-    <a class="day" href="#"><div class="top"><span class="dn">5</span><span class="dt"><b>الأربعاء</b><span>6 يناير</span></span><span class="st open">مفتوح</span></div>
+    <a class="day" href="#"><div class="top"><span class="dn">5</span><span class="dt"><b>الأربعاء</b><span>6 يناير</span></span><span class="st soon">لسه</span></div>
       <div class="refs"><span>لوقا 2:21 إلى 52</span><span>تكوين 11</span><span>مزامير 5</span></div></a>
-    <a class="day" href="#"><div class="top"><span class="dn">6</span><span class="dt"><b>الخميس</b><span>7 يناير</span></span><span class="st open">مفتوح</span></div>
+    <a class="day" href="#"><div class="top"><span class="dn">6</span><span class="dt"><b>الخميس</b><span>7 يناير</span></span><span class="st soon">لسه</span></div>
       <div class="refs"><span>لوقا 3:1 إلى 20</span><span>تكوين 12</span><span>مزامير 6</span></div></a>
-    <a class="day" href="#"><div class="top"><span class="dn">7</span><span class="dt"><b>الجمعة</b><span>8 يناير</span></span><span class="st open">مفتوح</span></div>
+    <a class="day" href="#"><div class="top"><span class="dn">7</span><span class="dt"><b>الجمعة</b><span>8 يناير</span></span><span class="st soon">لسه</span></div>
       <div class="refs"><span>لوقا 3:21 إلى 38</span><span>تكوين 13 إلى 14</span><span>مزامير 7</span></div></a>
   </div>
 

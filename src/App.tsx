@@ -398,7 +398,8 @@ function DayPage() {
                             <div className="cin-card-top">
                                 <span className="cin-medal"><Medal kind={MEDAL_BY_STATION[part.station - 1]} size={32} /></span>
                                 <span className="cin-name">{STATION_NAMES[part.station - 1]}
-                                    <span className="cin-ref">{fmtRef(part.ref)}</span></span>
+                                    <span className="cin-ref">{fmtRef(part.ref)}</span>
+                                    <span className="cin-caps">المحطة {ar(part.station)}</span></span>
                                 <span className={`cin-state${isDone ? ' is-done' : ''}`}>{isDone ? 'خلصته ✓' : 'مفتوح'}</span>
                             </div>
                             {isDone ? null : <p className="cin-hint">افتح المحطة: قراية، تفسير، وبعدها الأسئلة.</p>}

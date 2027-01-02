@@ -1890,3 +1890,30 @@ body {
 .cin-node.s1 .cin-medal{color:var(--gold-300)}
 .cin-node.s2 .cin-medal{color:#A9BAD8}
 .cin-node.s3 .cin-medal{color:var(--text-low)}
+
+/* ============================================================
+   هيدر وفوتر حقيقيين: باندة ليها خلفيتها وحدها، منفصلين عن المحتوى
+   ============================================================ */
+.wk-top{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;
+  height:60px;min-height:60px;margin:-14px -16px 0;padding:0 16px;
+  background:linear-gradient(180deg,rgba(17,23,38,.97),rgba(17,23,38,.86));
+  border-bottom:1px solid rgba(233,196,106,.24);
+  backdrop-filter:blur(14px) saturate(110%);
+  box-shadow:0 10px 24px rgba(4,7,12,.38)}
+.wk-brand b{background:none;-webkit-text-fill-color:currentColor;color:var(--text-hi);font-size:20px}
+.wk-brand em{color:var(--text-low)}
+.wk-avatar{margin-inline-start:auto;width:32px;height:32px}
+.wk-out{flex:0 0 auto;width:38px;height:38px;display:grid;place-items:center;cursor:pointer;
+  border-radius:var(--r-btn);color:var(--gold-300);background:rgba(233,196,106,.10);
+  border:1px solid rgba(233,196,106,.30)}
+.wk-out:hover{background:rgba(233,196,106,.18);color:var(--gold-200)}
+.wk-out:active{transform:translateY(1px)}
+.wk-out:focus-visible{outline:2px solid var(--gold-300);outline-offset:2px}
+
+.cin-foot-brand{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:nowrap;
+  margin:30px -16px -44px;padding:22px 16px 30px;
+  background:linear-gradient(0deg,rgba(8,11,18,.94),rgba(8,11,18,.55));
+  border-top:1px solid rgba(233,196,106,.22)}
+.cin-foot-brand img{width:30px;height:30px;border-radius:50%;opacity:.95}
+.cin-foot-brand span b{display:block;font-family:'Noto Kufi Arabic',sans-serif;font-size:12px;font-weight:700;color:var(--gold-200)}
+.cin-foot-brand span em{display:block;font-style:normal;font-size:12px;color:var(--text-low);margin-top:2px}

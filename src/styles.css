@@ -1602,3 +1602,5 @@ body {
 .cin-seal-panel span{display:block;margin-top:8px;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:12px;color:var(--text-low)}
 .cin-dayrow-state{white-space:nowrap}
 .cin-dayrow .btn--sm{padding:0 12px;font-size:12.5px}
+/* one brand per screen: the cinematic header owns it */
+.darb-app.is-cine .darb-top{display:none}

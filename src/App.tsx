@@ -192,7 +192,7 @@ function CinHeader() {
     const { profile } = useSession();
     return <header className="wk-top">
         <img className="wk-logo-img" src={LOGO_SM} alt="أسرة البطاركة" />
-        <span className="wk-brand"><b>في حضرته</b><em>سنة تعيشها معاه · عيلة البطاركة</em></span>
+        <span className="wk-brand"><b>في حضرته</b><em>الأسبوع {WEEK_NO} من {TOTAL_WEEKS} · عيلة البطاركة</em></span>
         {profile?.avatar_url
             ? <img className="wk-avatar" src={profile.avatar_url} alt={profile.name ?? ''} />
             : null}
@@ -887,7 +887,7 @@ function Shell() {
     }
     if (!ready) return <div className="darb-app"><p className="darb-note">لحظة…</p></div>;
     if (!user) return <div className="darb-app"><div className="darb-grain" aria-hidden="true" /><Auth /></div>;
-    return <div className="darb-app">
+    return <div className={cinematic ? 'darb-app is-cine' : 'darb-app'}>
         <div className="darb-grain" aria-hidden="true" />
         {cinematic ? <CinHeader /> : <TopBar />}
         {cinematic ? null : <nav className="darb-tabs" aria-label="صفحات المسابقة">

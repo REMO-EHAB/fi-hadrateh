@@ -108,14 +108,20 @@ export function Auth() {
     };
 
     return <div className="darb-page">
-        <section className="darb-gate">
-            <div className="darb-gate-logo">
-                <img src={`${import.meta.env.BASE_URL}logo-160.png`} alt="أسرة البطاركة — ثانوي بنين" />
+        <section className="darb-gate is-photo">
+            <img className="darb-gate-photo" src={`${import.meta.env.BASE_URL}brand/photo.jpg`} alt="" />
+            <div className="darb-gate-scrim" aria-hidden="true" />
+            <div className="darb-gate-top">
+                <h1 className="darb-gate-word"><span className="darb-gate-word-in">في</span><span>حضرته</span></h1>
+                <p className="darb-gate-sub">خلي يومك في حضرة وجود الله</p>
+                <span className="darb-gate-org">
+                    <img src={`${import.meta.env.BASE_URL}logo-48.png`} alt="أسرة البطاركة" />
+                    عيلة البطاركة · ثانوي بنين
+                </span>
             </div>
-            <h1 className="darb-gate-word"><span className="darb-gate-word-in">في</span><span>حضرته</span></h1>
-            <p className="darb-gate-sub">خلي يومك في حضرة وجود الله</p>
-            <p className="darb-gate-org">عيلة البطاركة · ثانوي بنين</p>
         </section>
+
+        <p className="darb-gate-verse">«سِرَاجٌ لِرِجْلِي كَلاَمُكَ وَنُورٌ لِسَبِيلِي»<span>مزمور 119: 105</span></p>
 
         <div className="darb-card">
             <p className="darb-eyebrow" style={{ textAlign: 'center' }}>مسابقة القراءة</p>

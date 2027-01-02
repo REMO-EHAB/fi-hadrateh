@@ -1501,3 +1501,102 @@ body {
 .darb-card .darb-sub{margin:8px 0 0;font-size:12px;line-height:1.6}
 .cin-steps{margin:16px 0 0}
 .cin-sec h3{margin:0 0 10px;line-height:1.4}
+
+/* ============================================================
+   نظام الهوية v1 — ألوان، أزرار، مقاسات نص، وحركة
+   ============================================================ */
+:root{
+  --navy-900:#080B12; --navy-800:#111726; --navy-700:#182034; --navy-600:#1F2942;
+  --navy-500:#26324F; --navy-400:#2F3A5C;
+  --gold-100:#FBF1DC; --gold-200:#F7E6C4; --gold-300:#F2D9A4; --gold-400:#EFCB84;
+  --gold-500:#E9C46A; --gold-600:#D2A857; --gold-700:#A87F3E;
+  --brown:#714E18;
+  --text-hi:#F2F0EA; --text-mid:#C3C8D4; --text-low:#8A96AC; --muted:#7C8AA0;
+  --ok:#4FA97A; --warn:#E0A03A; --danger:#9B3F48;
+  --dur-tap:120ms; --dur-state:200ms; --dur-enter:380ms; --dur-appear:240ms; --dur-ambient:2400ms;
+  --ease-enter:cubic-bezier(.2,.75,.2,1);
+}
+
+.cin-page{background:linear-gradient(180deg,var(--navy-900) 0%,var(--navy-800) 48%,var(--navy-900) 100%)}
+
+/* مستويات النص الخمسة */
+.cin-hero h1{font-family:'Noto Kufi Arabic',sans-serif;font-size:34px;line-height:1.25;font-weight:700;color:var(--text-hi)}
+.cin-sec h3,.cin-link h3{font-family:'Noto Kufi Arabic',sans-serif;font-size:20px;line-height:1.4;font-weight:600;color:var(--text-hi)}
+.cin-sub,.cin-link p{font-family:'Noto Kufi Arabic',sans-serif;font-size:15px;line-height:1.8;font-weight:400;color:var(--text-mid)}
+.cin-ref,.cin-hint,.cin-state,.cin-date,.cin-org{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:12px;line-height:1.7;color:var(--text-low)}
+.cin-verse p{font-family:'Amiri',serif;font-size:24px;line-height:1.9;color:var(--text-hi)}
+.cin-card .cin-name{font-family:'Noto Kufi Arabic',sans-serif;font-size:20px;line-height:1.4;font-weight:600;color:var(--text-hi)}
+
+/* الأزرار */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 20px;border-radius:14px;
+  font-family:'Noto Kufi Arabic',sans-serif;font-size:17px;font-weight:700;text-decoration:none;cursor:pointer;
+  transition:transform var(--dur-tap) ease,filter var(--dur-state) ease,background var(--dur-state) ease,color var(--dur-state) ease}
+.btn--md{height:44px;font-size:15px;border-radius:12px;padding:0 16px}
+.btn--sm{height:36px;font-size:13.5px;border-radius:10px;padding:0 13px}
+.btn--primary{background:linear-gradient(180deg,var(--gold-100),var(--gold-500));color:var(--brown);
+  border:1px solid rgba(168,127,62,.55);box-shadow:0 8px 20px rgba(0,0,0,.28)}
+.btn--primary:active{transform:translateY(1px);filter:brightness(.94)}
+.btn--secondary{background:transparent;color:var(--gold-300);border:1px solid rgba(233,196,106,.55)}
+.btn--secondary:active{transform:translateY(1px);filter:brightness(.94)}
+.btn--ghost{background:transparent;color:var(--text-mid);border:1px solid rgba(255,255,255,.14)}
+.btn:disabled{background:var(--navy-500);color:#5C6880;border-color:transparent;box-shadow:none;filter:none}
+
+/* الحركة: العنوان والآية من فوق، الكروت ظهور ناعم بدون إزاحة */
+@keyframes enterTop{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+@keyframes appearSoft{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:blur(0)}}
+.cin-hero .cin-date{animation:enterTop var(--dur-enter) var(--ease-enter) both}
+.cin-hero h1{animation:enterTop var(--dur-enter) var(--ease-enter) 60ms both}
+.cin-hero .cin-sub{animation:enterTop var(--dur-enter) var(--ease-enter) 120ms both}
+.cin-verse{animation:enterTop var(--dur-enter) var(--ease-enter) both}
+.cin-dayrow,.cin-ach,.cin-week-bar,.cin-steps,.cin-now{animation:appearSoft var(--dur-appear) ease both}
+.cin-dayrow:nth-child(2){animation-delay:40ms}
+.cin-dayrow:nth-child(3){animation-delay:80ms}
+.cin-dayrow:nth-child(4){animation-delay:120ms}
+.cin-dayrow:nth-child(5){animation-delay:160ms}
+.cin-dayrow:nth-child(6){animation-delay:200ms}
+.cin-dayrow:nth-child(7){animation-delay:240ms}
+.cin-dayrow:nth-child(8){animation-delay:280ms}
+@media (prefers-reduced-motion: reduce){
+  .cin-hero .cin-date,.cin-hero h1,.cin-hero .cin-sub,.cin-verse,
+  .cin-dayrow,.cin-ach,.cin-week-bar,.cin-steps,.cin-now{animation-duration:120ms !important;animation-delay:0ms !important}
+}
+
+/* بطاقة زجاجية بعدّاد للمحطة الحالية */
+.cin-now{display:flex;align-items:center;gap:12px;margin:16px 0 0;padding:16px;border-radius:20px;
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 62%),rgba(31,41,66,.66);
+  border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(16px) saturate(112%);
+  box-shadow:inset 0 1px 0 rgba(247,208,143,.22),0 14px 30px rgba(8,11,18,.42);text-decoration:none}
+.cin-now-count{flex:0 0 auto;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;
+  border:1px solid rgba(233,196,106,.55);background:rgba(233,196,106,.10);
+  font-family:'Noto Kufi Arabic',sans-serif;font-weight:700;font-size:15px;color:var(--gold-300);direction:ltr}
+.cin-now-body{flex:1;min-width:0}
+.cin-now-body b{display:block;font-family:'Noto Kufi Arabic',sans-serif;font-size:15px;font-weight:600;color:var(--text-hi)}
+.cin-now-body em{display:block;margin-top:4px;font-style:normal;font-family:'IBM Plex Sans Arabic',sans-serif;
+  font-size:12px;color:var(--text-low)}
+
+/* سكة المحطات الأفقية */
+.cin-steps{display:flex;gap:0;margin:16px 0 0;padding:0;position:relative;overflow-x:auto;scrollbar-width:none}
+.cin-steps::-webkit-scrollbar{display:none}
+.cin-step{flex:1 0 auto;position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;
+  padding:0 6px;background:none;border:0}
+.cin-step:before{content:"";position:absolute;top:13px;inset-inline:0;height:1px;background:rgba(255,255,255,.16)}
+.cin-step:first-child:before{inset-inline-start:50%}
+.cin-step:last-child:before{inset-inline-end:50%}
+.cin-step b{position:relative;z-index:1;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;
+  font-size:11.5px;font-weight:700;color:var(--text-low);background:var(--navy-700);border:1px solid rgba(255,255,255,.20)}
+.cin-step em{font-style:normal;font-size:11px;color:var(--text-low);white-space:nowrap}
+.cin-step.is-done b{color:var(--brown);background:linear-gradient(180deg,var(--gold-100),var(--gold-500));border-color:transparent}
+.cin-step.is-done em{color:var(--gold-200)}
+.cin-step.is-now b{color:var(--brown);background:linear-gradient(180deg,var(--gold-100),var(--gold-500));
+  border-color:transparent;box-shadow:0 0 0 4px rgba(233,196,106,.18)}
+.cin-step.is-now em{color:var(--gold-100);font-weight:600}
+
+/* لوحة الآية بختم شمع */
+.cin-seal-panel{position:relative;margin:22px 0 0;padding:26px 20px 22px;border-radius:20px;text-align:center;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0) 60%),rgba(24,32,52,.62);
+  border:1px solid rgba(255,255,255,.12)}
+.cin-seal{position:absolute;top:-15px;inset-inline-start:50%;transform:translateX(50%);
+  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#F6E3D6;
+  background:radial-gradient(circle at 34% 28%,#B4565F,#9B3F48 68%);box-shadow:0 4px 12px rgba(0,0,0,.45)}
+.cin-seal-panel p{margin:0;font-family:'Amiri',serif;font-size:24px;line-height:1.9;color:var(--text-hi)}
+.cin-seal-panel span{display:block;margin-top:8px;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:12px;color:var(--text-low)}

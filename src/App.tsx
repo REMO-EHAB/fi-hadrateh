@@ -262,6 +262,20 @@ function Week() {
                 <p className="cin-week-bar-note">{ar(doneDays)} من {ar(days.length)} أيام</p>
             </section>
 
+            {(() => {
+                const todayDay = days.find((d) => d.date === iso) ?? days[0];
+                const idx = todayDay.parts.findIndex((p) => !done.includes(p.id));
+                const pos = idx === -1 ? todayDay.parts.length : idx + 1;
+                const st = todayDay.parts[Math.max(0, idx)] ?? todayDay.parts[0];
+                return <Link to={`/d/${todayDay.day}/s/${st.station}`} className="cin-now">
+                    <span className="cin-now-count">{ar(pos)}/{ar(todayDay.parts.length)}</span>
+                    <span className="cin-now-body">
+                        <b>{STATION_NAMES[st.station - 1]} · {fmtRef(st.ref)}</b>
+                        <em>{idx === -1 ? 'المحطات التلاتة خلصت النهارده ✓' : `محطتك النهارده في يوم ${dayCode(todayDay)}`}</em>
+                    </span>
+                </Link>;
+            })()}
+
             <div className="cin-days">
                 {days.map((day) => {
                     const all = dayDone(day);
@@ -278,7 +292,7 @@ function Week() {
                         {state === 'late' || state === 'done'
                             ? <Link to={`/d/${day.day}`} className={`cin-dayrow-state is-${state} is-end is-link`}>{label}</Link>
                             : <span className={`cin-dayrow-state is-${state}${canStart ? '' : ' is-end'}`}>{label}</span>}
-                        {canStart ? <Link to={`/d/${day.day}`} className="cin-dayrow-btn">ابدأ خلوتك اليومية</Link> : null}
+                        {canStart ? <Link to={`/d/${day.day}`} className="btn btn--primary btn--sm">ابدأ خلوتك اليومية</Link> : null}
                     </div>;
                 })}
             </div>
@@ -386,6 +400,7 @@ function DayPage() {
                 })}
             </div>
             <section className="cin-link">
+                <span className="cin-seal" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M12 4v10M8 8h8M6 20h12" /></svg></span>
                 <h3>محطات النهارده</h3>
                 <p>{day.parts.map((p) => p.book).join(' · ')} — تلات قرايات من الكتاب المقدس، كل واحدة محطة لوحدها.</p>
                 {day.day === 1 ? <p>{LINK_TEXT}</p> : null}

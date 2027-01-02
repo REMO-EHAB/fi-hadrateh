@@ -197,8 +197,8 @@ function Week() {
                             <b>{day.wd}</b>
                             <em>{DAY_DATES[day.day - 1]}</em>
                         </span>
-                        {state === 'late'
-                            ? <Link to={`/d/${day.day}`} className={`cin-dayrow-state is-late is-end is-link`}>{label}</Link>
+                        {state === 'late' || state === 'done'
+                            ? <Link to={`/d/${day.day}`} className={`cin-dayrow-state is-${state} is-end is-link`}>{label}</Link>
                             : <span className={`cin-dayrow-state is-${state}${canStart ? '' : ' is-end'}`}>{label}</span>}
                         {canStart ? <Link to={`/d/${day.day}`} className="cin-dayrow-btn">ابدأ خلوتك اليومية</Link> : null}
                     </div>;

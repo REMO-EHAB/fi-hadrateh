@@ -1382,6 +1382,7 @@ body {
 .cin-dayrow-state.is-late{color:#F0A2AB}
 .cin-dayrow-state.is-link{font-size:12px;font-weight:700;color:#F6B4BC;text-decoration:none;
   border-bottom:1px solid rgba(240,162,171,.45);padding-bottom:1px}
+.cin-dayrow-state.is-link.is-done{color:#F3E7CE;font-weight:600;border-bottom-color:rgba(245,232,208,.30)}
 .cin-dayrow-state.is-soon{color:#AEB8C8}
 .cin-dayrow-btn{flex:0 0 auto;padding:10px 12px;border-radius:11px;text-decoration:none;
   font-size:10.5px;font-weight:700;color:#1B2233;

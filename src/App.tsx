@@ -292,9 +292,9 @@ function Week() {
                             <em>{dayCode(day)} · {DAY_DATES[day.day - 1]}</em>
                             <em className="cin-dayrow-refs">{day.parts.map((p) => p.book).join(' · ')}</em>
                         </span>
-                        {state === 'late' || state === 'done'
+                        {canStart ? null : (state === 'late' || state === 'done'
                             ? <Link to={`/d/${day.day}`} className={`cin-dayrow-state is-${state} is-end is-link`}>{label}</Link>
-                            : <span className={`cin-dayrow-state is-${state}${canStart ? '' : ' is-end'}`}>{label}</span>}
+                            : <span className={`cin-dayrow-state is-${state} is-end`}>{label}</span>)}
                         {canStart ? <Link to={`/d/${day.day}`} className="btn btn--primary btn--sm">ابدأ خلوتك اليومية</Link> : null}
                     </div>;
                 })}

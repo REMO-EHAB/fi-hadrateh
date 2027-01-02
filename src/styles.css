@@ -1986,3 +1986,45 @@ body {
 
 /* سطر الهيرو أفتح شوية عشان يفضل فوق 4.5 على الصورة */
 .darb-gate-top .darb-gate-sub{color:#E8EBF2}
+
+/* ============================================================
+   الاتجاه الجديد: نفس الهوية، بس إحساس فرح وضوء مش ظلمة
+   ============================================================ */
+:root{
+  --navy-900:#1A2338; --navy-800:#222E4A; --navy-700:#2A3757;
+  --navy-600:#33415F; --navy-500:#3D4C6E; --navy-400:#47577C;
+  --text:#F7F5F0; --text-2:#DFE3EC; --text-3:#CDD6E4;
+  --text-hi:#F7F5F0; --text-mid:#DFE3EC; --text-low:#CDD6E4; --muted:#A9B5CA;
+  /* دهبي شمبانيا أنضف */
+  --gold-100:#FDF7E7; --gold-200:#FBEED2; --gold-300:#F6DFB0;
+  --gold-400:#F3D491; --gold-500:#EFC877; --gold-600:#D9AF62;
+  --grad:
+    radial-gradient(120% 58% at 50% -10%, rgba(243,212,145,.22), rgba(243,212,145,.07) 46%, transparent 76%),
+    linear-gradient(180deg, var(--navy-800) 0%, var(--navy-700) 54%, var(--navy-900) 100%);
+  --card: linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,0) 62%), rgba(51,65,95,.62);
+  --stroke: rgba(255,255,255,.22);
+  --cin-card: linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.05) 58%),var(--navy-600);
+}
+
+/* نور دافي جوّه الصفحة: هالة فوق ورا العنوان، ونور أهدى ورا الفورم */
+.darb-app::before{
+  background:radial-gradient(closest-side, rgba(243,212,145,.30), rgba(243,212,145,.10) 54%, transparent 78%);
+  filter:blur(26px)}
+.darb-page{position:relative}
+.darb-page::after{
+  content:"";position:absolute;inset-inline:-20px;top:290px;height:460px;pointer-events:none;z-index:0;
+  background:radial-gradient(58% 46% at 50% 42%, rgba(243,212,145,.12), rgba(243,212,145,.04) 58%, transparent 74%);
+  filter:blur(8px)}
+.darb-page > *{position:relative;z-index:1}
+
+/* الصورة: طبقة أخف + دفء بسيط عشان تبان مضيئة */
+.darb-gate-photo{filter:saturate(1.16) brightness(1.10) contrast(1.02) sepia(.06)}
+.darb-gate-scrim{
+  background:
+    radial-gradient(72% 44% at 50% 2%,rgba(26,35,56,.34),transparent 72%),
+    linear-gradient(180deg,rgba(26,35,56,.40) 0%,rgba(26,35,56,.10) 34%,rgba(34,46,74,.34) 74%,rgba(34,46,74,.92) 100%)}
+.darb-gate-top .darb-gate-sub{color:#F3F5FA}
+/* الزرار دهبي ألمع */
+.darb-btn.is-primary,.darb-submit,.darb-submit.is-brick,.cin-cta{
+  background:linear-gradient(180deg,var(--gold-300),var(--gold-500));color:#5E4112;
+  box-shadow:0 10px 24px rgba(239,200,119,.24), inset 0 1px 0 rgba(255,255,255,.55)}

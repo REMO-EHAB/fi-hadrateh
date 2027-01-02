@@ -1226,6 +1226,8 @@ body {
 /* ===== شاشة الأسابيع ===== */
 .wk-top{display:flex;align-items:center;gap:10px;padding:14px 2px 12px;border-bottom:1px solid rgba(255,255,255,.08)}
 .wk-logo{flex:0 0 auto;color:var(--cin-light);display:grid;place-items:center}
+.wk-avatar{flex:0 0 auto;margin-inline-start:auto;width:34px;height:34px;border-radius:50%;object-fit:cover;
+  border:1px solid rgba(245,232,208,.34);box-shadow:0 2px 8px rgba(0,0,0,.28)}
 .wk-brand b{display:block;font-family:var(--font-verse);font-size:21px;line-height:1.25;
   background:linear-gradient(180deg,#FFEAC4,#E5B76C);-webkit-background-clip:text;background-clip:text;color:transparent}
 .wk-brand em{display:block;font-size:10px;font-weight:400;color:#ADB6C6;font-style:normal;margin-top:1px}

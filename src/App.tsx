@@ -131,9 +131,13 @@ function TopBar() {
 }
 
 function CinHeader() {
+    const { profile } = useSession();
     return <header className="wk-top">
         {/* الشعار بيتحط هنا لما يوصل الملف — مفيش أيقونة مؤقتة */}
         <span className="wk-brand"><b>في حضرته</b><em>سنة تعيشها معاه · عيلة البطاركة</em></span>
+        {profile?.avatar_url
+            ? <img className="wk-avatar" src={profile.avatar_url} alt={profile.name ?? ''} />
+            : null}
     </header>;
 }
 

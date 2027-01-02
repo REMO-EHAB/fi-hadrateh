@@ -202,6 +202,7 @@ function CinHeader() {
                     <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" />
                     <path d="M10 8l-4 4 4 4M6 12h9" />
                 </svg>
+                <span>خروج</span>
             </button>
         </div>
         <p className="wk-org">عيلة البطاركة · ثانوي بنين</p>
@@ -382,7 +383,6 @@ function DayPage() {
                         <i key={i} className={i + 1 < day.week ? 'is-past' : i + 1 === day.week ? 'is-now' : ''} />
                     ))}
                 </div>
-                <p className="cin-weekmark">أسبوع {ar(day.week)} من {ar(TOTAL_WEEKS)}</p>
                 <p className="cin-date">{day.wd} · {DAY_DATES[day.day - 1]} 2027</p>
                 <h1>اليوم {dayCode(day)}</h1>
                 <p className="cin-sub">

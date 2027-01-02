@@ -1929,3 +1929,7 @@ body {
   color:var(--gold-200);letter-spacing:0}
 .wk-avatar{margin-inline-start:0;width:30px;height:30px}
 .wk-out{width:36px;height:36px}
+
+/* زرار الخروج بأيقونة وكلمة، واضح مش أيقونة صامتة */
+.wk-out{width:auto;min-width:36px;gap:6px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center}
+.wk-out span{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:12px;font-weight:600;line-height:1}

@@ -53,6 +53,61 @@ const QUESTIONS: Question[] = [
     },
 ];
 
+/* أسئلة كل محطة على حدة — الإنجيل والتوراة والمزامير لكل واحدة أسئلتها */
+type StationQuestions = { mcq: Mcq; order: Order };
+const STATION_QUESTIONS: Record<number, StationQuestions> = {
+    1: {
+        mcq: {
+            id: 's1q1',
+            type: 'mcq',
+            prompt: 'في قراية الإنجيل النهارده، إيه أكتر حاجة بتوصّلك إن الكلام ده عن يسوع؟',
+            options: [
+                'المعجزات اللي بيعملها',
+                'كلامه عن ملكوت الله',
+                'إيمان الناس اللي بيقابلهم',
+                'المواقف اللي بتغيّر حياة اللي حواليه',
+            ],
+        },
+        order: {
+            id: 's1q2',
+            type: 'order',
+            prompt: 'رتّب خطواتك في قراية الإنجيل النهارده.',
+            items: ['أقرا النص بهدوء', 'أعلّم على الآية اللي وقفت عندها', 'أشوف التفسير', 'أكتب اللي وصلني'],
+            start: [2, 0, 3, 1],
+        },
+    },
+    2: {
+        mcq: {
+            id: 's2q1',
+            type: 'mcq',
+            prompt: 'قراية التوراة النهارده بتحكي عن إيه في الأغلب؟',
+            options: ['بدايات ووعود', 'شريعة ووصايا', 'تاريخ شعب', 'أسماء وأنساب'],
+        },
+        order: {
+            id: 's2q2',
+            type: 'order',
+            prompt: 'رتّب خطواتك في قراية التوراة النهارده.',
+            items: ['أحدد الشخصيات', 'أشوف وعد الله في النص', 'أربطها بحياتي النهارده', 'أكتب ملاحظة'],
+            start: [1, 3, 0, 2],
+        },
+    },
+    3: {
+        mcq: {
+            id: 's3q1',
+            type: 'mcq',
+            prompt: 'المزمور النهارده أقرب لإيه؟',
+            options: ['شكر وفرح', 'صرخة وطلب', 'توبة وندم', 'ثقة وسلام'],
+        },
+        order: {
+            id: 's3q2',
+            type: 'order',
+            prompt: 'رتّب خطواتك في قراية المزمور النهارده.',
+            items: ['أقراه بصوت واطي', 'أشوف اللي بيقوله عن الله', 'أقول اللي جوايا بنفس الأسلوب', 'أحفظ آية منه'],
+            start: [3, 1, 0, 2],
+        },
+    },
+};
+
 const DEMO_NUM: Num = {
     id: 'demo-num',
     type: 'num',
@@ -399,8 +454,9 @@ function StationPage() {
 function StationQuiz({ part, dayNumber }: { part: Part; dayNumber: number }) {
     const { user } = useSession();
     const { done, toggle } = useProgress();
-    const mcq = QUESTIONS[0] as Mcq;
-    const ord = QUESTIONS[1] as Order;
+    const set = STATION_QUESTIONS[part.station] ?? STATION_QUESTIONS[1];
+    const mcq = set.mcq;
+    const ord = set.order;
     const [pick, setPick] = useState<number | null>(null);
     const [order, setOrder] = useState<number[]>(ord.start);
     const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');

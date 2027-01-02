@@ -152,42 +152,58 @@ function Week() {
         const w = Math.min(Math.max(day.week, 1), 52);
         (weeks[w - 1] || (weeks[w - 1] = [])).push(day);
     });
-    const weekDone = (days: Day[]) => days.filter((d) => d.parts.every((p) => done.includes(p.id))).length;
-    const current = (weeks.findIndex((days) => weekDone(days) < days.length) + 1) || 52;
+    const dayDone = (d: Day) => d.parts.every((p) => done.includes(p.id));
+    const today = new Date();
+    const iso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+    const current = (weeks.findIndex((days) => days.some((d) => d.date >= iso && !dayDone(d))) + 1)
+        || (WEEK_DAYS.find((d) => !dayDone(d))?.week ?? 52);
+    const days = weeks[current - 1] ?? weeks[0];
+    const first = days[0];
+    const last = days[days.length - 1];
+    const doneDays = days.filter(dayDone).length;
+    const pct = Math.round((doneDays / days.length) * 100);
+
     return <div className="cin-page">
         <div className="cin-wrap">
             <p className="cin-slogan">خلي يومك في حضرة وجود الله</p>
-            {weeks.map((days, i) => {
-                const n = i + 1;
-                const dn = weekDone(days);
-                const first = days[0];
-                const last = days[days.length - 1];
-                const isCurrent = n === current;
-                return <details key={n} className={`wk${isCurrent ? ' is-current' : ''}`} open={isCurrent}>
-                    <summary className="wk-head">
-                        <span className="wk-num">{ar(n)}</span>
-                        <span className="wk-meta">
-                            <em>{rangeLabel(first.day, last.day)}</em>
+
+            <section className="cin-week-head">
+                <span className="cin-week-num">{ar(current)}</span>
+                <span className="cin-week-meta">
+                    <b>الأسبوع {ar(current)}</b>
+                    <em>{rangeLabel(first.day, last.day)}</em>
+                </span>
+            </section>
+
+            <section className="cin-week-bar">
+                <div className="cin-week-bar-top">
+                    <span>إنجازات الأسبوع</span>
+                    <b>{ar(pct)}٪</b>
+                </div>
+                <div className="cin-bar"><i style={{ width: `${pct}%` }} /></div>
+                <p className="cin-week-bar-note">{ar(doneDays)} من {ar(days.length)} أيام</p>
+            </section>
+
+            <div className="cin-days">
+                {days.map((day) => {
+                    const all = dayDone(day);
+                    const past = day.date < iso;
+                    const isToday = day.date === iso;
+                    const state = all ? 'done' : isToday ? 'today' : past ? 'late' : 'soon';
+                    const label = all ? 'تم انتهاء اليوم' : isToday ? 'دورك النهارده' : past ? 'الحق اللي فاتك' : 'لسه مفتحش';
+                    return <div key={day.day} className={`cin-dayrow is-${state}`}>
+                        <span className="cin-dayrow-date">
+                            <b>{day.wd}</b>
+                            <em>{DAY_DATES[day.day - 1]}</em>
                         </span>
-                        {dn === days.length ? <span className="wk-state is-done">خلص ✓</span>
-                            : dn ? <span className="wk-bars" aria-label={`${dn} من ${days.length}`}>
-                                {days.map((d) => <i key={d.day} className={d.parts.every((p) => done.includes(p.id)) ? 'on' : ''} />)}
-                            </span> : null}
-                    </summary>
-                    <div className="wk-days">
-                        {days.map((day) => {
-                            const cnt = day.parts.filter((p) => done.includes(p.id)).length;
-                            const all = cnt === day.parts.length;
-                            const isNext = !all && day.day === days.find((d) => d.parts.some((p) => !done.includes(p.id)))?.day;
-                            return <Link key={day.day} to={`/d/${day.day}`} className="wk-day">
-                                <span className="wk-dt"><b>{day.wd}</b><em>{DAY_DATES[day.day - 1]}</em></span>
-                                {all ? <span className="wk-st is-done">قريتها ✓</span>
-                                    : isNext ? <span className="wk-st is-now">دورك</span> : null}
-                            </Link>;
-                        })}
-                    </div>
-                </details>;
-            })}
+                        <span className={`cin-dayrow-state is-${state}`}>{label}</span>
+                        <Link to={`/d/${day.day}`} className="cin-dayrow-btn">ابدأ خلوتك اليومية</Link>
+                    </div>;
+                })}
+            </div>
+
+            <Link to="/progress" className="cin-cta">تقدّمي ومحطات السنة</Link>
+            <Link to="/question" className="cin-cta is-quiet">سؤالا الأسبوع</Link>
             <p className="cin-org">مسابقة الكتاب المقدس في سنة · عيلة البطاركة</p>
         </div>
     </div>;

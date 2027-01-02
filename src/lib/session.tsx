@@ -110,11 +110,12 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
             });
             if (up.error) return;
             const { data: pub } = supabase.storage.from('avatars').getPublicUrl(path);
-            await supabase.from('profiles').update({ avatar_url: pub.publicUrl }).eq('id', user.id);
+            const { error: upErr } = await supabase.from('profiles').update({ avatar_url: pub.publicUrl }).eq('id', user.id);
+            if (!upErr) await loadProfile(user);
         } catch {
             // لو الرفع فشل، الحساب بيفضل تمام والصورة تتضاف بعدين
         }
-    }, []);
+    }, [loadProfile]);
 
     const signIn = useCallback(async (phone: string, password: string) => {
         const { error } = await supabase.auth.signInWithPassword({ email: phoneToEmail(phone), password });

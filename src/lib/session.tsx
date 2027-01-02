@@ -3,6 +3,7 @@ import type { Session, User } from '@supabase/supabase-js';
 import { phoneToEmail, supabase, supabaseReady } from './supabase';
 
 export type Profile = { id: string; name: string; phone: string; role: 'student' | 'admin' };
+export type SignupExtra = { area?: string; grade?: string; photo?: string | null; avatar?: string | null };
 
 type SessionValue = {
     ready: boolean;
@@ -13,7 +14,7 @@ type SessionValue = {
     done: string[];
     progressReady: boolean;
     togglePart: (partId: string) => Promise<void>;
-    signUp: (name: string, phone: string, password: string) => Promise<void>;
+    signUp: (name: string, phone: string, password: string, extra?: SignupExtra) => Promise<void>;
     signIn: (phone: string, password: string) => Promise<void>;
     signOut: () => Promise<void>;
     reloadProfile: () => Promise<void>;
@@ -77,12 +78,21 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
         if (error) setDone((prev) => (isDone ? [...prev, partId] : prev.filter((id) => id !== partId)));
     }, [done, session?.user]);
 
-    const signUp = useCallback(async (name: string, phone: string, password: string) => {
+    const signUp = useCallback(async (name: string, phone: string, password: string, extra?: SignupExtra) => {
         const email = phoneToEmail(phone);
         const { error } = await supabase.auth.signUp({
             email,
             password,
-            options: { data: { name: name.trim(), phone: phone.trim() } },
+            options: {
+                data: {
+                    name: name.trim(),
+                    phone: phone.trim(),
+                    area: extra?.area?.trim() ?? '',
+                    grade: extra?.grade ?? '',
+                    photo: extra?.photo ?? null,
+                    avatar: extra?.avatar ?? null,
+                },
+            },
         });
         if (error) throw new Error(translate(error.message));
     }, []);

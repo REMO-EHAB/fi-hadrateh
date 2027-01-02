@@ -58,6 +58,8 @@ export function Auth() {
     const [name, setName] = useState('');
     const [phone, setPhone] = useState('');
     const [area, setArea] = useState('');
+    const [areaOther, setAreaOther] = useState('');
+    const finalArea = area === 'أخرى' ? areaOther.trim() : area;
     const [grade, setGrade] = useState('');
     const [password, setPassword] = useState('');
     const [password2, setPassword2] = useState('');
@@ -90,7 +92,7 @@ export function Auth() {
             if (!photo && !avatar) { setError('حط صورتك، أو اختار أفاتار.'); return; }
             if (name.trim().length < 3) { setError('اكتب اسمك بالكامل.'); return; }
             if (phone.replace(/\D/g, '').length < 9) { setError('رقم الموبايل مش كامل.'); return; }
-            if (!area.trim()) { setError('اكتب منطقتك.'); return; }
+            if (!finalArea) { setError(area === 'أخرى' ? 'اكتب اسم منطقتك.' : 'اختار منطقتك من القايمة.'); return; }
             if (!grade) { setError('اختار السنة الدراسية.'); return; }
             if (password.length < 6) { setError('الباسورد لازم ٦ حروف أو أرقام على الأقل.'); return; }
             if (password !== password2) { setError('الباسورد مش متطابق في الخانتين.'); return; }
@@ -101,7 +103,7 @@ export function Auth() {
         setBusy(true);
         try {
             if (mode === 'signup') {
-                await signUp(name, phone, password, { area, grade, photo, avatar });
+                await signUp(name, phone, password, { area: finalArea, grade, photo, avatar });
                 setSent('اتعمل حسابك. تقدر تدخل بنفس الرقم والباسورد.');
                 setMode('login');
                 setPassword('');
@@ -188,8 +190,17 @@ export function Auth() {
                 {mode === 'signup' ? <>
                     <label className="darb-field">
                         <span>منطقتك</span>
-                        <input value={area} onChange={(e) => setArea(e.target.value)} placeholder="المنطقة أو الحي" />
+                        <select value={area} onChange={(e) => setArea(e.target.value)}>
+                            <option value="">اختار منطقتك</option>
+                            <option value="زهراء السلام">زهراء السلام</option>
+                            <option value="شمال الدائري">شمال الدائري</option>
+                            <option value="أخرى">أخرى</option>
+                        </select>
                     </label>
+                    {area === 'أخرى' ? <label className="darb-field">
+                        <span>اسم منطقتك</span>
+                        <input value={areaOther} onChange={(e) => setAreaOther(e.target.value)} placeholder="اكتب اسم المنطقة" />
+                    </label> : null}
 
                     <label className="darb-field">
                         <span>السنة الدراسية</span>

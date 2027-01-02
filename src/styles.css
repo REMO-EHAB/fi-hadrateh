@@ -1743,3 +1743,90 @@ body {
 /* الخط الشارد في صفحة اليوم: الخط بقى بين الكروت بس، ومابيكملش بعد آخر كارت */
 .cin-beam:before{display:none}
 .cin-node:not(:last-child):before{background:linear-gradient(180deg,rgba(247,208,143,.55),rgba(247,208,143,.16));top:40px;bottom:-14px}
+
+/* ============================================================
+   كشف الإجابة: overlay + مودال scale-in + كونفيتي فوق كل حاجة
+   ============================================================ */
+.q-overlay{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;
+  background:rgba(6,9,16,.62);backdrop-filter:blur(10px) saturate(108%);
+  animation:qOverlayIn 200ms var(--ease-enter) both}
+@keyframes qOverlayIn{from{opacity:0}to{opacity:1}}
+
+.q-modal{position:relative;z-index:2;width:100%;max-width:340px;padding:22px 20px 18px;text-align:center;
+  border-radius:var(--r-20);border:1px solid rgba(233,196,106,.34);
+  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0)),var(--navy-700);
+  box-shadow:inset 0 1px 0 rgba(233,196,106,.30), 0 24px 60px rgba(4,7,12,.55);
+  animation:qModalIn 200ms var(--ease-enter) both}
+@keyframes qModalIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+
+.q-modal-mark{width:52px;height:52px;margin:0 auto 10px;display:grid;place-items:center;border-radius:50%;
+  font-family:'Noto Kufi Arabic',sans-serif;font-size:24px;font-weight:700;
+  color:var(--gold-300);border:1.5px solid rgba(233,196,106,.5);background:rgba(233,196,106,.10)}
+.q-modal-mark.is-right{color:var(--brown);background:var(--gold-500);border-color:var(--gold-500)}
+.q-modal-title{margin:0;font-family:'Noto Kufi Arabic',sans-serif;font-size:20px;font-weight:700;color:var(--text-hi)}
+.q-modal-answer{margin:8px 0 16px;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:15px;line-height:1.7;color:var(--text-mid)}
+.q-modal .cin-cta{margin-top:0}
+.q-modal-close{margin-top:10px;width:100%;background:none;border:0;padding:6px;
+  font-family:'IBM Plex Sans Arabic',sans-serif;font-size:12px;color:var(--text-low);cursor:pointer}
+
+/* الكونفيتي: طبقة فوق المودال، قطع صغيرة بتقع مرة واحدة في 400ms */
+.q-confetti{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none}
+.q-confetti i{position:absolute;top:34%;left:calc(50% + (var(--i) - 7.5) * 20px);width:6px;height:10px;
+  border-radius:2px;background:var(--gold-500);opacity:0;
+  animation:confettiFall 400ms var(--ease-enter) both;animation-delay:calc(var(--i) * 14ms)}
+.q-confetti i:nth-child(3n){background:var(--gold-300)}
+.q-confetti i:nth-child(3n+1){background:var(--gold-100);width:5px;height:5px}
+@keyframes confettiFall{
+  0%{opacity:0;transform:translateY(-18px) rotate(0)}
+  25%{opacity:1}
+  100%{opacity:0;transform:translateY(180px) rotate(210deg)}
+}
+
+/* شاشة نهاية المحطة */
+.q-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0}
+.q-stats div{padding:12px 8px;text-align:center;border-radius:var(--r-14);background:var(--navy-600);
+  border:1px solid rgba(255,255,255,.08)}
+.q-stats b{display:block;font-family:'Noto Kufi Arabic',sans-serif;font-size:20px;color:var(--gold-300);line-height:1.2}
+.q-stats span{display:block;margin-top:4px;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:12px;line-height:1.7;color:var(--text-low)}
+.q-review{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.q-review li{display:flex;gap:8px;align-items:baseline;padding:9px 12px;border-radius:var(--r-14);
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  font-family:'IBM Plex Sans Arabic',sans-serif;font-size:15px;line-height:1.7;color:var(--text-mid)}
+.q-review li span{font-family:'Noto Kufi Arabic',sans-serif;font-size:12px;color:var(--text-low)}
+.q-review li.is-right{border-color:rgba(233,196,106,.34);color:var(--text-hi)}
+.q-review li.is-right span{color:var(--gold-300)}
+
+@media (prefers-reduced-motion:reduce){
+  .q-overlay,.q-modal{animation:none!important}
+  .q-confetti{display:none}
+}
+
+/* الشريط الشارد: الختم بقى جوّه قسمه */
+.cin-link{position:relative}
+
+/* ============================================================
+   تخطيط ديسكتوب حقيقي
+   ============================================================ */
+@media (min-width:900px){
+  .darb-app{max-width:1180px;padding:24px 40px 80px;gap:20px}
+  .cin-page{min-height:100vh}
+  .cin-wrap{display:block}
+  .cin-hero{margin-top:34px}
+  .cin-hero h1{font-size:34px}
+  .cin-shero,.cin-crumb,.cin-sw,.cin-foot{max-width:920px;margin-inline:auto;width:100%}
+  .cin-panel{max-width:920px;margin-inline:auto;padding:34px 44px;border-radius:var(--r-20)}
+  .cin-verse{max-width:72ch;margin-inline:auto}
+  .cin-verse p{font-size:24px;line-height:2}
+  .cin-sec{max-width:920px;margin-inline:auto}
+  .cin-beam{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-right:0;margin-top:30px}
+  .cin-node{margin:0;height:100%}
+  .cin-node:before,.cin-beam:before{display:none}
+  .cin-card{height:100%}
+  .cin-week-head,.cin-week-bar,.cin-now,.cin-slogan{max-width:920px;margin-inline:auto;width:100%}
+  .cin-cta{max-width:420px;margin-inline:auto}
+  .cin-link,.cin-yearrail,.cin-weekmark,.cin-date,.cin-sub,.cin-steps{max-width:920px;margin-inline:auto;width:100%}
+  .darb-card{max-width:520px;margin-inline:auto;width:100%}
+  .darb-gate.is-photo{max-width:1180px;margin:-24px auto 0;height:340px}
+  .darb-gate-verse,.darb-page>.darb-sub,.darb-page>.darb-eyebrow{max-width:640px;margin-inline:auto}
+  .darb-page{max-width:640px;margin-inline:auto}
+}

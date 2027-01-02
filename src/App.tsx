@@ -513,6 +513,7 @@ function StationQuiz({ part, dayNumber }: { part: Part; dayNumber: number }) {
     const [state, setState] = useState<'idle' | 'sending' | 'error'>('idle');
     const [error, setError] = useState('');
     const [shown, setShown] = useState(0);
+    const [reveal, setReveal] = useState(false);
     const saved = done.includes(part.id);
     const orderRight = order.every((v, i) => v === i);
     const score = (pick === right ? 1 : 0) + (orderRight ? 1 : 0);
@@ -560,13 +561,33 @@ function StationQuiz({ part, dayNumber }: { part: Part; dayNumber: number }) {
         }
     };
 
+    const again = () => {
+        setPick(null);
+        setOrder(ord.start);
+        setStep(0);
+        setShown(0);
+        setState('idle');
+        setError('');
+    };
+
     if (step === 2) {
-        return <div className="cin-sec">
+        return <div className="cin-sec q-step">
             <div className="q-seal" aria-hidden="true"><span>✓</span></div>
             <h3>المحطة دي خلصت</h3>
             <p className="q-score"><b>{ar(shown)}</b> من {ar(2)} صح</p>
-            <p className="cin-note">إجاباتك اتسجلت، واليوم اتحسب لك.</p>
-            <div className="cin-pts is-ok"><b>✓</b><span>مفيش درجات ولا رسوب — المحطة اللي بعدها مستنياك.</span></div>
+            <div className="q-stats">
+                <div><b>{ar(score)}</b><span>إجابات صح</span></div>
+                <div><b>{ar(Math.round((score / 2) * 100))}٪</b><span>الدقة</span></div>
+                <div><b>{ar(score)}</b><span>متتالية</span></div>
+            </div>
+            <p className="cin-lab" style={{ marginTop: '18px' }}>ترتيبك</p>
+            <ol className="q-review">
+                {order.map((k, i) => <li key={ord.items[k]} className={k === i ? 'is-right' : ''}>
+                    <span>{ar(i + 1)}</span>{ord.items[k]}
+                </li>)}
+            </ol>
+            <p className="cin-note">إجاباتك اتسجلت، واليوم اتحسب لك. مفيش درجات ولا رسوب.</p>
+            <button type="button" className="cin-cta is-quiet" onClick={again}>العب تاني</button>
         </div>;
     }
 
@@ -585,7 +606,7 @@ function StationQuiz({ part, dayNumber }: { part: Part; dayNumber: number }) {
                         const isWrong = isPicked && oi !== right;
                         return <button key={oi} type="button"
                             className={`darb-option${isPicked ? ' is-picked' : ''}${isRight ? ' is-right' : ''}${isWrong ? ' is-wrong' : ''}`}
-                            onClick={() => { if (pick === null) setPick(oi); }}
+                            onClick={() => { if (pick === null) { setPick(oi); setReveal(true); } }}
                             aria-pressed={isPicked}>
                             <span className="darb-radio">{isRight ? <Mark /> : isPicked ? <Mark /> : null}</span>
                             <span>{mcq.options[oi]}</span>
@@ -593,6 +614,18 @@ function StationQuiz({ part, dayNumber }: { part: Part; dayNumber: number }) {
                     })}
                 </div>
             </div>
+            {reveal ? <div className="q-overlay" role="dialog" aria-modal="true" aria-label="الإجابة الصح">
+                <div className="q-confetti" aria-hidden="true">
+                    {Array.from({ length: 16 }, (_, i) => <i key={i} style={{ ['--i' as string]: i } as React.CSSProperties} />)}
+                </div>
+                <div className="q-modal">
+                    <div className={`q-modal-mark${pick === right ? ' is-right' : ''}`}>{pick === right ? '✓' : '!'}</div>
+                    <p className="q-modal-title">{pick === right ? 'صح' : 'الإجابة الصح'}</p>
+                    <p className="q-modal-answer">{mcq.options[right]}</p>
+                    <button type="button" className="cin-cta" onClick={() => { setReveal(false); setStep(1); }}>السؤال اللي بعده</button>
+                    <button type="button" className="q-modal-close" onClick={() => setReveal(false)}>أشوف الاختيارات</button>
+                </div>
+            </div> : null}
             {pick !== null ? <div className="q-next">
                 <p className={`q-verdict${pick === right ? ' is-right' : ''}`}>
                     {pick === right ? 'صح ✓' : 'الإجابة الصح معلّمة بالدهبي'}

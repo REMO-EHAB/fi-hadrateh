@@ -974,7 +974,7 @@ function Shell() {
     if (!user) return <div className="darb-app"><div className="darb-grain" aria-hidden="true" /><Auth /></div>;
     return <div className={cinematic ? 'darb-app is-cine' : 'darb-app'}>
         <div className="darb-grain" aria-hidden="true" />
-        {cinematic ? <CinHeader /> : <TopBar />}
+        <CinHeader />
         {cinematic ? null : <nav className="darb-tabs" aria-label="صفحات المسابقة">
             <NavLink to="/" end>الأسبوع</NavLink>
             <NavLink to="/question">الأسئلة</NavLink>

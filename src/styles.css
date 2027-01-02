@@ -1851,3 +1851,7 @@ body {
 /* الختم بقى دهبي، مش نبيتي */
 .cin-seal{color:var(--brown);background:linear-gradient(160deg,var(--gold-300),var(--gold-500) 62%,var(--gold-600));
   border:1px solid rgba(255,255,255,.35);box-shadow:0 4px 14px rgba(233,196,106,.28)}
+
+/* هيدر واحد في كل الصفحات: البار الداخلي مش بيظهر خلاص */
+.darb-app .darb-top{display:none}
+.darb-tabs{margin-top:2px}

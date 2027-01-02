@@ -81,3 +81,4 @@ grant usage on schema public to anon, authenticated;
 grant select, insert, update, delete on public.progress to authenticated;
 grant select, update on public.profiles to authenticated;
 grant select, insert, update on public.answers to authenticated;
+grant usage, select on sequence public.answers_id_seq to authenticated;

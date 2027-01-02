@@ -319,12 +319,17 @@ function StationPage() {
                 </div> : null}
             </div> : null}
             {tab === 'comment' ? (c ? <div className="cin-panel">
-                <p className="cin-lab">الجزء ده بيتكلم عن إيه</p>
-                <p className="cin-big" style={{ fontSize: '21px' }}>{c.sum}</p>
-                <ol className="cin-olist">{c.say.map((line) => <li key={line}>{line}</li>)}</ol>
-                <p className="cin-lab" style={{ marginTop: '22px' }}>وقفة تأمل</p>
-                <p className="cin-note">{c.key.q}</p>
-                <p className="cin-note">{c.life}</p>
+                <p className="cin-lab">التفسير</p>
+                {c.body ? <div className="cin-flow">
+                    {c.body.map((para) => <p key={para.slice(0, 24)}>{para}</p>)}
+                    <p className="cin-flow-key">{c.key.q}</p>
+                </div> : <>
+                    <p className="cin-big" style={{ fontSize: '21px' }}>{c.sum}</p>
+                    <ol className="cin-olist">{(c.say ?? []).map((line) => <li key={line}>{line}</li>)}</ol>
+                    <p className="cin-lab" style={{ marginTop: '22px' }}>وقفة تأمل</p>
+                    <p className="cin-note">{c.key.q}</p>
+                    <p className="cin-note">{c.life}</p>
+                </>}
             </div> : <div className="cin-panel">
                 <p className="cin-lab">التفسير</p>
                 <p className="cin-note">تفسير المحطة دي لسه مش مكتوب. النص موجود في تاب القراية.</p>
@@ -449,8 +454,16 @@ function Question() {
                 { user_id: user.id, week: WEEK_NUMBER, qid: 'q1', type: 'mcq', value: { pick } },
                 { user_id: user.id, week: WEEK_NUMBER, qid: 'q2', type: 'order', value: { order: order.map((k) => (QUESTIONS[1] as Order).items[k]) } },
             ];
-            const { error: dbError } = await supabase.from('answers').upsert(rows, { onConflict: 'user_id,week,qid' });
-            if (dbError) throw new Error(dbError.message);
+            for (const row of rows) {
+                const { error: upErr, count } = await supabase.from('answers')
+                    .update({ type: row.type, value: row.value }, { count: 'exact' })
+                    .eq('user_id', row.user_id).eq('week', row.week).eq('qid', row.qid);
+                if (upErr) throw new Error(upErr.message);
+                if (count && count > 0) continue;
+                const { error: inErr } = await supabase.from('answers')
+                    .insert({ ...row, id: Date.now() });
+                if (inErr) throw new Error(inErr.message);
+            }
             setState('sent');
         } catch (e) {
             setState('error');

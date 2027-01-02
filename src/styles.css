@@ -1324,3 +1324,8 @@ body {
 .cin-cert-btn{margin-top:14px;padding:12px 22px;border-radius:11px;border:1px solid rgba(245,201,123,.6);
   background:linear-gradient(180deg,#F7D79B,#E5B76C);color:#1B2233;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer}
 @media print{.wk-top,.cin-cta,.cin-org,.cin-cert-btn{display:none}}
+
+.cin-flow p{margin:0 0 16px;font-family:var(--font-text);font-size:14.5px;line-height:2.05;color:#EFE7D8}
+.cin-flow p:last-child{margin-bottom:0}
+.cin-flow .cin-flow-key{margin-top:18px;padding-top:14px;border-top:1px solid rgba(245,201,123,.28);
+  font-family:var(--font-verse);font-size:17px;color:var(--cin-light-2);text-align:center}

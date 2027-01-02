@@ -1933,3 +1933,9 @@ body {
 /* زرار الخروج بأيقونة وكلمة، واضح مش أيقونة صامتة */
 .wk-out{width:auto;min-width:36px;gap:6px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center}
 .wk-out span{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:12px;font-weight:600;line-height:1}
+
+/* البوابة: العيلة واللوجو في آخر الصورة، مش جنب الاسم */
+.darb-gate-bottom{position:absolute;inset-inline:0;bottom:12px;display:flex;justify-content:center;padding:0 16px;
+  animation:settleUp .55s var(--ease-enter) .44s both}
+.darb-gate-bottom .darb-gate-org{margin:0}
+@media (prefers-reduced-motion:reduce){.darb-gate-bottom{animation:none}}

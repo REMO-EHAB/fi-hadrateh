@@ -42,7 +42,7 @@ function useFreezeFrame() {
     useEffect(() => {
         const ms = Number(new URLSearchParams(window.location.search).get('freeze'));
         if (!Number.isFinite(ms) || ms <= 0 || !window.location.search.includes('freeze=')) return;
-        const nodes = Array.from(document.querySelectorAll('.darb-gate-photo, .darb-gate-top *, .darb-gate-verse, .darb-card')) as HTMLElement[];
+        const nodes = Array.from(document.querySelectorAll('.darb-gate-photo, .darb-gate-top *, .darb-gate-bottom *, .darb-gate-verse, .darb-card')) as HTMLElement[];
         nodes.forEach((el) => {
             const base = parseFloat(getComputedStyle(el).animationDelay || '0') * 1000;
             el.style.animationDelay = `${base - ms}ms`;
@@ -131,6 +131,8 @@ export function Auth() {
             <div className="darb-gate-top">
                 <h1 className="darb-gate-word"><span>في</span><span className="wm-gold">حضرته</span></h1>
                 <p className="darb-gate-sub">خلي يومك في حضرة وجود الله</p>
+            </div>
+            <div className="darb-gate-bottom">
                 <span className="darb-gate-org">
                     <img src={`${import.meta.env.BASE_URL}logo-48.png`} alt="أسرة البطاركة" />
                     عيلة البطاركة · ثانوي بنين

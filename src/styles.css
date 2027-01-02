@@ -1300,3 +1300,27 @@ body {
 
 .cin-slogan{margin:10px 2px 2px;font-family:var(--font-text);font-size:12.5px;font-weight:400;
   color:#B9C1CF;text-align:center;letter-spacing:0}
+
+.cin-stat{display:flex;gap:8px;margin:14px 0 0}
+.cin-stat > div{flex:1;padding:12px 10px;border-radius:12px;background:rgba(34,43,63,.62);
+  border:1px solid rgba(255,255,255,.12);text-align:center}
+.cin-stat b{display:block;font-family:var(--display);font-size:20px;color:var(--cin-light-2);line-height:1.1}
+.cin-stat span{display:block;font-size:10px;color:#AAB4C4;margin-top:3px;line-height:1.5}
+.cin-marks{display:flex;flex-direction:column;gap:8px}
+.cin-mark{display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;
+  background:rgba(34,43,63,.55);border:1px solid rgba(255,255,255,.10)}
+.cin-mark.is-done{border-color:rgba(245,201,123,.45);background:rgba(245,201,123,.08)}
+.cin-mark-i{flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  font-size:11px;font-weight:700;color:#B9C3D2;border:1px solid rgba(255,255,255,.18)}
+.cin-mark.is-done .cin-mark-i{color:#1B2233;background:linear-gradient(180deg,#F7D79B,#E5B76C);border-color:transparent}
+.cin-mark-t b{display:block;font-size:12.5px;font-weight:600;color:#F5F1E8}
+.cin-mark-t em{display:block;font-size:10px;font-style:normal;color:#AAB4C4;margin-top:2px}
+.cin-cert{margin:18px 0 0;padding:22px 18px;border-radius:16px;text-align:center;
+  background:rgba(34,43,63,.72);border:1px solid rgba(245,201,123,.45)}
+.cin-cert-top{font-size:10.5px;color:#CBB89A}
+.cin-cert-name{font-family:var(--font-verse);font-size:26px;color:var(--cin-light-2);margin:10px 0}
+.cin-cert-body{font-size:12.5px;color:#EFE7D8;line-height:1.9}
+.cin-cert-date{font-size:11px;color:#AAB4C4;margin-top:10px}
+.cin-cert-btn{margin-top:14px;padding:12px 22px;border-radius:11px;border:1px solid rgba(245,201,123,.6);
+  background:linear-gradient(180deg,#F7D79B,#E5B76C);color:#1B2233;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer}
+@media print{.wk-top,.cin-cta,.cin-org,.cin-cert-btn{display:none}}

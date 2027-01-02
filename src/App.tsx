@@ -216,6 +216,7 @@ function QuestionPanel() {
         </div>)}
         <div className="darb-actions">
             <Link to="/question" className="darb-btn is-primary">جاوب سؤالَي الأسبوع</Link>
+            <Link to="/progress" className="cin-cta">تقدّمي ومحطات السنة</Link>
         </div>
     </div>;
 }
@@ -531,6 +532,62 @@ async function callAdmin<T>(body: Record<string, unknown>): Promise<T> {
     return payload as T;
 }
 
+const MILESTONE_WEEKS = [13, 26, 39, 52];
+
+function Progress() {
+    const { done } = useProgress();
+    const { profile } = useSession();
+    const daysTotal = WEEK_DAYS.length;
+    const partsTotal = WEEK_DAYS.reduce((n, d) => n + d.parts.length, 0);
+    const dayDone = (d: Day) => d.parts.every((p) => done.includes(p.id));
+    const daysDone = WEEK_DAYS.filter(dayDone).length;
+    const partsDone = WEEK_DAYS.reduce((n, d) => n + d.parts.filter((p) => done.includes(p.id)).length, 0);
+    const pct = Math.round((daysDone / daysTotal) * 100);
+    const currentWeek = (WEEK_DAYS.find((d) => !dayDone(d))?.week) || 52;
+    const weekComplete = (w: number) => WEEK_DAYS.filter((d) => d.week === w).every(dayDone);
+    const finished = daysDone === daysTotal;
+
+    return <div className="cin-page"><div className="cin-wrap">
+        <section className="cin-shero is-compact">
+            <p className="k">تقدّمي</p>
+            <h2>{ar(pct)}٪ من السنة</h2>
+        </section>
+
+        <div className="cin-stat">
+            <div><b>{ar(daysDone)}</b><span>يوم خلصته من {ar(daysTotal)}</span></div>
+            <div><b>{ar(partsDone)}</b><span>محطة من {ar(partsTotal)}</span></div>
+            <div><b>{ar(currentWeek)}</b><span>الأسبوع اللي إنت فيه</span></div>
+        </div>
+
+        <section className="cin-sec">
+            <h3>محطات السنة</h3>
+            <div className="cin-marks">
+                {MILESTONE_WEEKS.map((w) => {
+                    const ok = weekComplete(w);
+                    const last = w === 52;
+                    return <div key={w} className={`cin-mark${ok ? ' is-done' : ''}${last ? ' is-final' : ''}`}>
+                        <span className="cin-mark-i">{ok ? '✓' : ar(w)}</span>
+                        <span className="cin-mark-t">
+                            <b>{last ? 'ختم السنة' : `محطة الأسبوع ${ar(w)}`}</b>
+                            <em>{ok ? (last ? 'السنة كاملة — تستاهل الشهادة' : 'وصلتها') : `فاضل ${ar(Math.max(0, w - currentWeek))} أسبوع`}</em>
+                        </span>
+                    </div>;
+                })}
+            </div>
+        </section>
+
+        {finished ? <section className="cin-cert" id="certificate">
+            <p className="cin-cert-top">عيلة البطاركة · مسابقة الكتاب المقدس في سنة</p>
+            <h3 className="cin-cert-name">{profile?.name ?? '—'}</h3>
+            <p className="cin-cert-body">خلّص قراية الكتاب المقدس كامل في سنة — ٣٦٥ يوم و١٠٩٠ محطة.</p>
+            <p className="cin-cert-date">في حضرته · خلي يومك في حضرة وجود الله</p>
+            <button type="button" className="cin-cert-btn" onClick={() => window.print()}>اطبع الشهادة</button>
+        </section> : <p className="cin-note">الشهادة بتفتح لما تخلّص السنة كلها. فاضل {ar(daysTotal - daysDone)} يوم.</p>}
+
+        <p className="cin-org">مسابقة الكتاب المقدس في سنة · عيلة البطاركة</p>
+    </div></div>;
+}
+
 function Admin() {
     const { isAdmin, profile } = useSession();
     const [students, setStudents] = useState<AdminStudent[] | null>(null);
@@ -648,6 +705,7 @@ function Shell() {
             <Route path="/d/:day" element={<DayPage />} />
             <Route path="/d/:day/s/:station" element={<StationPage />} />
             <Route path="/question" element={<Question />} />
+            <Route path="/progress" element={<Progress />} />
             <Route path="/admin" element={<Admin />} />
             <Route path="*" element={<Week />} />
         </Routes>

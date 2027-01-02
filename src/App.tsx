@@ -156,6 +156,7 @@ function Week() {
     const current = (weeks.findIndex((days) => weekDone(days) < days.length) + 1) || 52;
     return <div className="cin-page">
         <div className="cin-wrap">
+            <p className="cin-slogan">خلي يومك في حضرة وجود الله</p>
             {weeks.map((days, i) => {
                 const n = i + 1;
                 const dn = weekDone(days);
@@ -237,10 +238,6 @@ function Medal({ kind, size = 32 }: { kind: MedalKind; size?: number }) {
 }
 
 const LINK_TEXT = 'التلات محطات بيجمعهم خيط واحد: البداية. لوقا بيفتح ببداية إعلان، وتكوين ببداية الخليقة، ومزمور 1 ببداية الطريق. البداية عند ربنا مش صدفة — وده اللي بيشد اليوم كله.';
-const PALS = [
-    { initial: 'م', cls: '' }, { initial: 'ي', cls: 'b' }, { initial: 'ك', cls: 'c' }, { initial: 'ن', cls: 'd' },
-];
-
 function DayPage() {
     const params = useParams();
     const dayNumber = Number(params.day ?? '1');
@@ -274,16 +271,9 @@ function DayPage() {
                 })}
             </div>
             <section className="cin-link">
-                <h3>الرابط بين المحطات</h3>
-                <p>{LINK_TEXT}</p>
-            </section>
-            <section className="cin-pals">
-                <p className="ph">اللي بتتابعهم</p>
-                <div className="pr">
-                    <span className="cl">{PALS.map((p) => <span key={p.initial} className={`av ${p.cls}`}>{p.initial}</span>)}<span className="more">+2</span></span>
-                    <span className="ptxt"><b>4</b> خلّصوا النهارده من <b>6</b></span>
-                </div>
-                <a className="pbtn" href="#follow">تابع صاحبك ↗</a>
+                <h3>محطات النهارده</h3>
+                <p>{day.parts.map((p) => p.book).join(' · ')} — تلات قرايات من الكتاب المقدس، كل واحدة محطة لوحدها.</p>
+                {day.day === 1 ? <p>{LINK_TEXT}</p> : null}
             </section>
             <Link className="cin-cta" to={`/d/${day.day}/s/${nextOpen.station}`}>كمّل اليوم · {STATION_NAMES[nextOpen.station - 1]}</Link>
             <p className="cin-foot">مفيش درجات · القراية من الكتاب اللي معاك</p>

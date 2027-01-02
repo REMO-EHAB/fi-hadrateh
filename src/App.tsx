@@ -13,6 +13,8 @@ const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
 const toLatin = (value: string) => value.replace(/[٠-٩]/g, (d) => String(AR_DIGITS.indexOf(d)));
 const ar = (value: number | string) => toLatin(String(value));
 
+const LOGO = `${import.meta.env.BASE_URL}logo-160.png`;
+const LOGO_SM = `${import.meta.env.BASE_URL}logo-48.png`;
 const WEEK_NO = 1;
 const TOTAL_WEEKS = 52;
 const STATION_NAMES = ['الإنجيل', 'التوراة', 'المزامير'];
@@ -120,7 +122,7 @@ function useVerses(part: Part | undefined) {
 function TopBar() {
     return <header className="darb-top">
         <div className="darb-brand">
-            <span className="darb-logo"><BookIcon /></span>
+            <img className="darb-logo-img" src={LOGO_SM} alt="أسرة البطاركة" />
             <span className="darb-brand-text">
                 <strong>في حضرته</strong>
                 <em>رحلة سنة في كلمة الله</em>
@@ -133,12 +135,19 @@ function TopBar() {
 function CinHeader() {
     const { profile } = useSession();
     return <header className="wk-top">
-        {/* الشعار بيتحط هنا لما يوصل الملف — مفيش أيقونة مؤقتة */}
+        <img className="wk-logo-img" src={LOGO_SM} alt="أسرة البطاركة" />
         <span className="wk-brand"><b>في حضرته</b><em>سنة تعيشها معاه · عيلة البطاركة</em></span>
         {profile?.avatar_url
             ? <img className="wk-avatar" src={profile.avatar_url} alt={profile.name ?? ''} />
             : null}
     </header>;
+}
+
+function SiteFooter() {
+    return <footer className="cin-foot-brand">
+        <img src={LOGO_SM} alt="أسرة البطاركة — ثانوي بنين" />
+        <span>مسابقة الكتاب المقدس في سنة · عيلة البطاركة · ثانوي بنين</span>
+    </footer>;
 }
 
 /* رقم اليوم بيتكتب بشهر-يوم زي تاريخه في السنة الميلادية: 1 يناير = 1-1 */
@@ -172,6 +181,9 @@ function Week() {
     const last = days[days.length - 1];
     const doneDays = days.filter(dayDone).length;
     const pct = Math.round((doneDays / days.length) * 100);
+    const doneDaysTotal = WEEK_DAYS.filter(dayDone).length;
+    const doneWeeks = WEEK_DAYS.filter((d) => d.parts.length > 0 && d.parts.every((p) => done.includes(p.id)))
+        .reduce((acc: number[], d) => (acc.includes(d.week) ? acc : [...acc, d.week]), []).length;
 
     return <div className="cin-page">
         <div className="cin-wrap">
@@ -215,9 +227,12 @@ function Week() {
                 })}
             </div>
 
-            <Link to="/progress" className="cin-cta">تقدّمي ومحطات السنة</Link>
+            <Link to="/progress" className="cin-ach">
+                <span className="cin-ach-top"><b>سجل إنجازاتي</b><em>{ar(doneDaysTotal)} يوم · {ar(doneWeeks)} من {ar(TOTAL_WEEKS)} أسبوع</em></span>
+                <span className="cin-ach-bar"><i style={{ width: `${Math.round((doneDaysTotal / 365) * 100)}%` }} /></span>
+            </Link>
             <Link to="/question" className="cin-cta is-quiet">سؤالا الأسبوع</Link>
-            <p className="cin-org">مسابقة الكتاب المقدس في سنة · عيلة البطاركة</p>
+            <SiteFooter />
         </div>
     </div>;
 }
@@ -321,7 +336,7 @@ function DayPage() {
             </section>
             <Link className="cin-cta" to={`/d/${day.day}/s/${nextOpen.station}`}>كمّل اليوم · {STATION_NAMES[nextOpen.station - 1]}</Link>
             <p className="cin-foot">مفيش درجات · القراية من الكتاب اللي معاك</p>
-            <p className="cin-org">مسابقة الكتاب المقدس في سنة · عيلة البطاركة</p>
+            <SiteFooter />
         </div>
     </div>;
 }
@@ -376,7 +391,7 @@ function StationPage() {
                 <p className="cin-note">تفسير المحطة دي لسه مش مكتوب. النص موجود في تاب القراية.</p>
             </div>) : null}
             {tab === 'quiz' ? <StationQuiz part={part} dayNumber={day.day} /> : null}
-            <p className="cin-org">مسابقة الكتاب المقدس في سنة · عيلة البطاركة</p>
+            <SiteFooter />
         </div>
     </div>;
 }
@@ -572,7 +587,7 @@ function Question() {
                 <Link to="/" className="darb-btn is-ghost">رجوع للأسبوع</Link>
                 <Link to="/admin" className="darb-btn is-primary">الإجابات</Link>
             </div>
-            <p className="cin-org">مسابقة الكتاب المقدس في سنة · عيلة البطاركة</p>
+            <SiteFooter />
         </div></div>;
     }
 
@@ -608,7 +623,7 @@ function Question() {
         </button>
         {!complete ? <p className="darb-note">اختار إجابة السؤال الأول الأول.</p> : null}
         {state === 'error' ? <p className="darb-error">الإجابات مااتسجلتش. جرّب تاني. ({error})</p> : null}
-        <p className="cin-org">مسابقة الكتاب المقدس في سنة · عيلة البطاركة</p>
+        <SiteFooter />
     </div></div>;
 }
 
@@ -687,7 +702,7 @@ function Progress() {
             <button type="button" className="cin-cert-btn" onClick={() => window.print()}>اطبع الشهادة</button>
         </section> : <p className="cin-note">الشهادة بتفتح لما تخلّص السنة كلها. فاضل {ar(daysTotal - daysDone)} يوم.</p>}
 
-        <p className="cin-org">مسابقة الكتاب المقدس في سنة · عيلة البطاركة</p>
+        <SiteFooter />
     </div></div>;
 }
 

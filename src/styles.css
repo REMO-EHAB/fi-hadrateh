@@ -1408,3 +1408,17 @@ body {
 .cin-step.is-now{border-color:rgba(245,201,123,.62);background:rgba(245,201,123,.10)}
 .cin-step.is-now b{color:#1B2233;background:linear-gradient(180deg,#FBF0D8,#EBD3A2);border-color:transparent}
 .cin-step.is-now em{color:#F7EEDA;font-weight:600}
+
+/* اللوجو في الهيدر والفوتر */
+.wk-logo-img{width:38px;height:38px;flex:0 0 auto;border-radius:50%}
+.darb-logo-img{width:34px;height:34px;border-radius:50%}
+.cin-foot-brand{display:flex;align-items:center;justify-content:center;gap:8px;margin:22px 0 0;
+  padding-top:16px;border-top:1px solid rgba(255,255,255,.08);font-size:10.5px;color:#9AA4B4}
+.cin-foot-brand img{width:26px;height:26px;border-radius:50%;opacity:.92}
+.cin-ach{display:block;margin:14px 0 0;padding:13px 15px;border-radius:14px;text-decoration:none;
+  background:rgba(34,43,63,.55);border:1px solid rgba(255,255,255,.10)}
+.cin-ach-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.cin-ach-top b{font-size:12.5px;color:#F5F1E8;font-weight:600}
+.cin-ach-top em{font-style:normal;font-size:10.5px;color:#AEB8C8}
+.cin-ach-bar{display:block;height:5px;margin-top:9px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden}
+.cin-ach-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#F5C97B,#E5B76C)}

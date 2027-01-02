@@ -115,7 +115,6 @@ export function Auth() {
             <h1 className="darb-gate-word"><span className="darb-gate-word-in">في</span><span>حضرته</span></h1>
             <p className="darb-gate-sub">خلي يومك في حضرة وجود الله</p>
             <p className="darb-gate-org">عيلة البطاركة · ثانوي بنين</p>
-            <div className="darb-gate-rule" aria-hidden="true">✦</div>
         </section>
 
         <div className="darb-card">

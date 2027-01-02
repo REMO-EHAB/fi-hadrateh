@@ -209,7 +209,7 @@ function SiteFooter() {
 /* رقم اليوم بيتكتب بشهر-يوم زي تاريخه في السنة الميلادية: 1 يناير = 1-1 */
 function dayCode(d: { date: string }): string {
     const [, m, dd] = d.date.split('-');
-    return `\u2066${Number(m)}-${Number(dd)}\u2069`;
+    return `\u2066${Number(dd)}-${Number(m)}\u2069`;
 }
 
 function rangeLabel(fromDay: number, toDay: number) {
@@ -647,8 +647,12 @@ function OrderCard({ q, order, setOrder }: { q: Order; order: number[]; setOrder
                 <span className="darb-order-num">{ar(position + 1)}</span>
                 <span className="darb-order-text">{q.items[itemIndex]}</span>
                 <span className="darb-arrows">
-                    <button type="button" aria-label="فوق" onClick={() => move(position, position - 1)}>▲</button>
-                    <button type="button" aria-label="تحت" onClick={() => move(position, position + 1)}>▼</button>
+                    <button type="button" aria-label="فوق" onClick={() => move(position, position - 1)}>
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 14l6-6 6 6" /></svg>
+                    </button>
+                    <button type="button" aria-label="تحت" onClick={() => move(position, position + 1)}>
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 10l6 6 6-6" /></svg>
+                    </button>
                 </span>
             </li>)}
         </ol>

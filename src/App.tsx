@@ -320,8 +320,6 @@ function StationPage() {
     const part = day.parts.find((p) => p.station === station) || day.parts[0];
     const c = COMMENTS[part.id];
     const [tab, setTab] = useState<'read' | 'comment' | 'quiz'>('read');
-    const { done, toggle } = useProgress();
-    const isDone = done.includes(part.id);
     const verses = useVerses(part);
     return <div className="cin-page">
         <div className="cin-wrap">
@@ -363,23 +361,72 @@ function StationPage() {
                 <p className="cin-lab">التفسير</p>
                 <p className="cin-note">تفسير المحطة دي لسه مش مكتوب. النص موجود في تاب القراية.</p>
             </div>) : null}
-            {tab === 'quiz' ? <div>
-                <div className="cin-sec">
-                    <h3>أسئلة المحطة</h3>
-                    {QUESTIONS.map((q, i) => <div key={q.id} className="cin-q"><div className="top2">
-                        <span className="qn">{ar(i + 1)}</span><span className="qt">{q.prompt}</span>
-                        <span className="qs">{q.type === 'mcq' ? 'اختيار' : q.type === 'order' ? 'ترتيب' : 'رقم'}</span>
-                    </div></div>)}
-                </div>
-                <div className="cin-sec">
-                    <h3>نقاط قرايتك</h3>
-                    <div className="cin-pts"><b>0</b><span>لسه ما جاوبتش على أسئلة المحطة دي</span></div>
-                </div>
-            </div> : null}
-            <button type="button" className={`cin-done${isDone ? ' is-done' : ''}`} onClick={() => toggle(part.id)}>
-                {isDone ? 'خلصتها ✓ · اضغط للتراجع' : 'خلصت المحطة دي'}
-            </button>
+            {tab === 'quiz' ? <StationQuiz part={part} dayNumber={day.day} /> : null}
             <p className="cin-org">مسابقة الكتاب المقدس في سنة · عيلة البطاركة</p>
+        </div>
+    </div>;
+}
+
+function StationQuiz({ part, dayNumber }: { part: Part; dayNumber: number }) {
+    const { user } = useSession();
+    const { done, toggle } = useProgress();
+    const mcq = QUESTIONS[0] as Mcq;
+    const ord = QUESTIONS[1] as Order;
+    const [pick, setPick] = useState<number | null>(null);
+    const [order, setOrder] = useState<number[]>(ord.start);
+    const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+    const [error, setError] = useState('');
+    const saved = done.includes(part.id);
+
+    const send = async () => {
+        if (state === 'sending' || !user) return;
+        if (pick === null) { setError('اختار إجابة السؤال الأول الأول.'); setState('error'); return; }
+        setState('sending');
+        setError('');
+        try {
+            const key = `d${dayNumber}s${part.station}`;
+            const rows = [
+                { qid: `${key}q1`, type: 'mcq', value: { pick, option: mcq.options[pick] } },
+                { qid: `${key}q2`, type: 'order', value: { order: order.map((k) => ord.items[k]) } },
+            ];
+            for (const row of rows) {
+                const { error: upErr, count } = await supabase.from('answers')
+                    .update({ type: row.type, value: row.value }, { count: 'exact' })
+                    .eq('user_id', user.id).eq('week', WEEK_NUMBER).eq('qid', row.qid);
+                if (upErr) throw new Error(upErr.message);
+                if (count && count > 0) continue;
+                const { error: inErr } = await supabase.from('answers')
+                    .insert({ user_id: user.id, week: WEEK_NUMBER, qid: row.qid, type: row.type, value: row.value });
+                if (inErr) throw new Error(inErr.message);
+            }
+            if (!saved) toggle(part.id);
+            setState('sent');
+        } catch (e) {
+            setState('error');
+            setError(e instanceof Error ? e.message : 'حصلت مشكلة، جرّب تاني.');
+        }
+    };
+
+    if (state === 'sent') {
+        return <div className="cin-sec">
+            <h3>أسئلة المحطة</h3>
+            <div className="cin-pts is-ok"><b>✓</b><span>إجاباتك اتسجلت. المحطة دي خلصت.</span></div>
+            <p className="cin-note">لو حبيت تغيّر إجابتك، ارجع لنفس المحطة وابعت تاني.</p>
+        </div>;
+    }
+
+    return <div>
+        <div className="cin-sec">
+            <h3>أسئلة المحطة</h3>
+            <div className="cin-quiz">
+                <McqCard q={mcq} value={pick} onPick={setPick} />
+                <OrderCard q={ord} order={order} setOrder={setOrder} />
+            </div>
+            {error ? <p className="darb-error">{error}</p> : null}
+            <button type="button" className="cin-cta" disabled={state === 'sending'} onClick={() => void send()}>
+                {state === 'sending' ? 'بيتبعت…' : 'ابعت إجاباتي'}
+            </button>
+            <p className="cin-note">{saved ? 'المحطة دي متعلّمة خلاص — لو بعت تاني، الإجابة الجديدة بتحل مكان القديمة.' : 'لما تبعت إجاباتك، اليوم بيتحسب لك.'}</p>
         </div>
     </div>;
 }

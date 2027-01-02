@@ -1175,7 +1175,7 @@ body {
   font-family:var(--body);font-size:10.5px;font-weight:700;color:#B9B4AA;line-height:1.35}
 .cin-sw button.is-on{color:#FBF7EE;background:linear-gradient(180deg,rgba(247,208,143,.24),rgba(247,208,143,.10));
   box-shadow:inset 0 1px 0 rgba(255,220,168,.45), 0 0 20px rgba(247,208,143,.14)}
-.cin-panel{margin:14px 0 0;padding:20px 18px;border-radius:20px;position:relative;overflow:hidden;background:var(--cin-card);
+.cin-panel{margin:14px 0 0;padding:24px 20px;border-radius:20px;position:relative;overflow:hidden;background:var(--cin-card);
   border:1px solid var(--cin-stroke);box-shadow:inset 0 1px 0 rgba(247,208,143,.24), 0 16px 34px rgba(10,14,24,.30);
   backdrop-filter:blur(16px) saturate(112%)}
 .cin-panel:before{content:"";position:absolute;top:0;right:0;left:0;height:1px;
@@ -1186,7 +1186,7 @@ body {
 .cin-chips{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 0}
 .cin-chip{font-size:12px;color:#D3CDC2;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:4px 11px;background:rgba(255,255,255,.05)}
 .cin-verse{margin:12px 0 0}
-.cin-verse p{margin:0 0 10px; font-family:var(--font-verse); font-size:19.5px; line-height:2.05; color:#F3EBDC}
+.cin-verse p{margin:0 0 12px; font-family:var(--font-verse); font-size:22px; line-height:1.95; color:#F7F1E6}
 .cin-verse .vn{display:inline-block; font-family:var(--font-text); font-size:10.5px; font-weight:700;
   color:var(--cin-light); vertical-align:middle; margin-inline-end:6px; min-width:14px}
 .cin-book{display:block;width:100%;margin:16px 0 0;border-radius:10px;padding:14px;text-align:center;text-decoration:none;
@@ -1330,7 +1330,7 @@ body {
   background:linear-gradient(180deg,#F7D79B,#E5B76C);color:#1B2233;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer}
 @media print{.wk-top,.cin-cta,.cin-org,.cin-cert-btn{display:none}}
 
-.cin-flow p{margin:0 0 16px;font-family:var(--font-text);font-size:14.5px;line-height:2.05;color:#EFE7D8}
+.cin-flow p{margin:0 0 12px;font-family:var(--font-text);font-size:13px;line-height:1.85;color:#E8E0D2}
 .cin-flow p:last-child{margin-bottom:0}
 .cin-flow .cin-flow-key{margin-top:18px;padding-top:14px;border-top:1px solid rgba(245,201,123,.28);
   font-family:var(--font-verse);font-size:17px;color:var(--cin-light-2);text-align:center}
@@ -1390,3 +1390,7 @@ body {
   font-size:10.5px;font-weight:700;color:#1B2233;
   background:linear-gradient(180deg,#FBF0D8,#EBD3A2);border:1px solid rgba(245,201,123,.7)}
 .cin-cta.is-quiet{background:transparent;color:#D9DCE4;border:1px solid rgba(255,255,255,.18);margin-top:8px}
+.cin-quiz .darb-q-prompt{font-size:15px}
+.cin-quiz .darb-option{font-size:14px}
+.cin-quiz .darb-order-row{font-size:13.5px}
+.cin-pts.is-ok{border-style:solid;border-color:rgba(245,232,208,.42);background:rgba(245,232,208,.09)}

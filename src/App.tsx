@@ -281,7 +281,21 @@ function DayPage() {
             <section className="cin-hero">
                 <p className="cin-date">{day.wd} · {DAY_DATES[day.day - 1]} 2027</p>
                 <h1>اليوم {dayCode(day)}</h1>
-                <p className="cin-sub">{ar(day.parts.length)} محطات · خلصت {ar(doneCount)}</p>
+                <p className="cin-sub">
+                    {day.parts.every((p) => done.includes(p.id))
+                        ? 'خلصت التلات محطات ✓'
+                        : `انت في المحطة ${ar(day.parts.findIndex((p) => !done.includes(p.id)) + 1)} من ${ar(day.parts.length)} · خلصت ${ar(doneCount)}`}
+                </p>
+                <div className="cin-steps">
+                    {day.parts.map((part, i) => {
+                        const isDone = done.includes(part.id);
+                        const isNow = !isDone && day.parts.slice(0, i).every((q) => done.includes(q.id));
+                        return <span key={part.id} className={`cin-step${isDone ? ' is-done' : ''}${isNow ? ' is-now' : ''}`}>
+                            <b>{isDone ? '✓' : ar(i + 1)}</b>
+                            <em>{STATION_NAMES[part.station - 1]}</em>
+                        </span>;
+                    })}
+                </div>
             </section>
             <div className="cin-beam">
                 {day.parts.map((part) => {

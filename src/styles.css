@@ -1394,3 +1394,17 @@ body {
 .cin-quiz .darb-option{font-size:14px}
 .cin-quiz .darb-order-row{font-size:13.5px}
 .cin-pts.is-ok{border-style:solid;border-color:rgba(245,232,208,.42);background:rgba(245,232,208,.09)}
+
+/* واقف فين من التلات محطات */
+.cin-steps{display:flex;gap:8px;margin:14px 0 0}
+.cin-step{flex:1;display:flex;align-items:center;gap:7px;padding:9px 10px;border-radius:12px;
+  background:rgba(34,43,63,.55);border:1px solid rgba(255,255,255,.10)}
+.cin-step b{flex:0 0 auto;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;
+  font-size:11px;font-weight:700;color:#C9D0DC;border:1px solid rgba(255,255,255,.22)}
+.cin-step em{font-style:normal;font-size:11px;color:#AEB8C8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cin-step.is-done{border-color:rgba(245,232,208,.34);background:rgba(245,232,208,.07)}
+.cin-step.is-done b{color:#1B2233;background:#F3E7CE;border-color:#F3E7CE}
+.cin-step.is-done em{color:#EFE4CE}
+.cin-step.is-now{border-color:rgba(245,201,123,.62);background:rgba(245,201,123,.10)}
+.cin-step.is-now b{color:#1B2233;background:linear-gradient(180deg,#FBF0D8,#EBD3A2);border-color:transparent}
+.cin-step.is-now em{color:#F7EEDA;font-weight:600}

@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useSession } from '../lib/session';
 
 const GRADES = ['أولى ثانوي', 'تانية ثانوي', 'تالتة ثانوي', 'بره الخدمة بس حابب أشارك'];
@@ -37,7 +37,22 @@ function shrink(file: File): Promise<string> {
     });
 }
 
+/* أداة تصوير الحركة: ?freeze=مللي يوقف الحركة عند اللحظة دي عشان تتاخد فريمات */
+function useFreezeFrame() {
+    useEffect(() => {
+        const ms = Number(new URLSearchParams(window.location.search).get('freeze'));
+        if (!Number.isFinite(ms) || ms <= 0 || !window.location.search.includes('freeze=')) return;
+        const nodes = Array.from(document.querySelectorAll('.darb-gate-photo, .darb-gate-top *, .darb-gate-verse, .darb-card')) as HTMLElement[];
+        nodes.forEach((el) => {
+            const base = parseFloat(getComputedStyle(el).animationDelay || '0') * 1000;
+            el.style.animationDelay = `${base - ms}ms`;
+            el.style.animationPlayState = 'paused';
+        });
+    }, []);
+}
+
 export function Auth() {
+    useFreezeFrame();
     const { signIn, signUp } = useSession();
     const [mode, setMode] = useState<'login' | 'signup'>('login');
     const [name, setName] = useState('');

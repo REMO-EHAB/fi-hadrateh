@@ -1465,3 +1465,28 @@ body {
 .darb-gate-verse span{display:block;margin-top:5px;font-family:var(--font-text);font-size:10.5px;color:#9EA8B9}
 .darb-card{margin-top:12px}
 .darb-card:before{display:none}
+
+/* حركة الفتح: الصورة بتتفتح قدام عينه، وعناصرها بتنزل تستقر على الفورم */
+@keyframes eyeOpen{
+  0%{opacity:0;transform:scale(1.14) translateY(-10px);filter:blur(14px) brightness(.7)}
+  55%{opacity:1;filter:blur(2px) brightness(.95)}
+  100%{opacity:1;transform:scale(1) translateY(0);filter:blur(0) brightness(1)}
+}
+@keyframes fallDown{
+  0%{opacity:0;transform:translateY(-26px)}
+  100%{opacity:1;transform:translateY(0)}
+}
+@keyframes settleUp{
+  0%{opacity:0;transform:translateY(22px)}
+  100%{opacity:1;transform:translateY(0)}
+}
+.darb-gate-photo{animation:eyeOpen .95s cubic-bezier(.16,.84,.24,1) both}
+.darb-gate-top .darb-gate-word{animation:fallDown .62s cubic-bezier(.2,.9,.25,1) .18s both}
+.darb-gate-top .darb-gate-sub{animation:fallDown .62s cubic-bezier(.2,.9,.25,1) .28s both}
+.darb-gate-org{animation:fallDown .62s cubic-bezier(.2,.9,.25,1) .38s both}
+.darb-gate-verse{animation:settleUp .55s cubic-bezier(.2,.9,.25,1) .52s both}
+.darb-card{animation:settleUp .6s cubic-bezier(.2,.9,.25,1) .64s both}
+@media (prefers-reduced-motion: reduce){
+  .darb-gate-photo,.darb-gate-top .darb-gate-word,.darb-gate-top .darb-gate-sub,
+  .darb-gate-org,.darb-gate-verse,.darb-card{animation:none}
+}

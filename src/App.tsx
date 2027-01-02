@@ -286,9 +286,11 @@ function Week() {
                     const label = all ? 'تم انتهاء اليوم' : isToday ? 'دورك النهارده' : past ? 'الحق اللي فاتك' : 'لسه مفتحش';
                     const canStart = isToday && !all;
                     return <div key={day.day} className={`cin-dayrow is-${state}`}>
+                        <span className={`cin-dayrow-check${all ? ' is-done' : ''}`} aria-hidden="true">{all ? '✓' : ''}</span>
                         <span className="cin-dayrow-date">
                             <b>{day.wd}</b>
                             <em>{dayCode(day)} · {DAY_DATES[day.day - 1]}</em>
+                            <em className="cin-dayrow-refs">{day.parts.map((p) => p.book).join(' · ')}</em>
                         </span>
                         {state === 'late' || state === 'done'
                             ? <Link to={`/d/${day.day}`} className={`cin-dayrow-state is-${state} is-end is-link`}>{label}</Link>
@@ -408,8 +410,7 @@ function DayPage() {
                 })}
             </div>
             <section className="cin-link">
-                <span className="cin-seal" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M12 4v10M8 8h8M6 20h12" /></svg></span>
-                <h3>محطات النهارده</h3>
+                <h3><span className="cin-link-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v10M8 8h8M6 20h12" /></svg></span>محطات النهارده</h3>
                 <p>{day.parts.map((p) => p.book).join(' · ')} — تلات قرايات من الكتاب المقدس، كل واحدة محطة لوحدها.</p>
                 {day.day === 1 ? <p>{LINK_TEXT}</p> : null}
             </section>

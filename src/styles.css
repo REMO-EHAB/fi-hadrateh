@@ -1866,3 +1866,27 @@ body {
 
 /* صف اليوم الحالي: شيب واضح على الحرف */
 .cin-dayrow.is-today{box-shadow:inset 3px 0 0 var(--gold-500)}
+
+/* أيقونة صغيرة في عنوان القسم بدل الختم الشارد */
+.cin-link-ico{display:inline-grid;place-items:center;width:22px;height:22px;margin-inline-end:8px;
+  border-radius:50%;vertical-align:-4px;color:var(--brown);
+  background:linear-gradient(160deg,var(--gold-300),var(--gold-500))}
+
+/* صفوف الأيام على نمط Read Scripture: دايرة حالة + اليوم + القرايات */
+.cin-dayrow{align-items:center;gap:10px}
+.cin-dayrow-check{flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+  font-size:12px;font-weight:700;color:var(--brown);border:1px solid rgba(255,255,255,.20)}
+.cin-dayrow-check.is-done{background:var(--gold-500);border-color:var(--gold-500)}
+.cin-dayrow-refs{color:var(--text-low)!important;font-size:12px!important;margin-top:2px}
+.cin-dayrow.is-today .cin-dayrow-check{border-color:var(--gold-500);box-shadow:0 0 0 3px rgba(233,196,106,.16)}
+
+/* ألوان المحطات من نفس السلّم: الإنجيل دهبي، التوراة نيفي أفتح، المزامير حالة هادية */
+.cin-node.s1 .cin-card{background:linear-gradient(180deg,rgba(233,196,106,.16),rgba(233,196,106,.03) 62%),var(--navy-600);border-color:rgba(233,196,106,.42)}
+.cin-node.s2 .cin-card{background:linear-gradient(180deg,rgba(47,58,92,.55),rgba(47,58,92,.18) 62%),var(--navy-700);border-color:rgba(120,140,180,.34)}
+.cin-node.s3 .cin-card{background:linear-gradient(180deg,rgba(138,150,172,.18),rgba(138,150,172,.04) 62%),var(--navy-700);border-color:rgba(138,150,172,.34)}
+.cin-node.s1 .cin-caps{color:var(--gold-200);background:rgba(233,196,106,.16);border-color:rgba(233,196,106,.42)}
+.cin-node.s2 .cin-caps{color:#A9BAD8;background:rgba(120,140,180,.16);border-color:rgba(120,140,180,.36)}
+.cin-node.s3 .cin-caps{color:var(--text-low);background:rgba(138,150,172,.14);border-color:rgba(138,150,172,.34)}
+.cin-node.s1 .cin-medal{color:var(--gold-300)}
+.cin-node.s2 .cin-medal{color:#A9BAD8}
+.cin-node.s3 .cin-medal{color:var(--text-low)}

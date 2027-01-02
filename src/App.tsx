@@ -190,23 +190,33 @@ function TopBar() {
 }
 
 function CinHeader() {
-    const { profile } = useSession();
+    const { profile, signOut } = useSession();
     return <header className="wk-top">
-        <img className="wk-logo-img" src={LOGO_SM} alt="أسرة البطاركة" />
-        <span className="wk-brand"><b>في حضرته</b><em>الأسبوع {WEEK_NO} من {TOTAL_WEEKS} · عيلة البطاركة</em></span>
-        {profile?.avatar_url
-            ? <img className="wk-avatar" src={profile.avatar_url} alt={profile.name ?? ''} />
-            : null}
+        <div className="wk-row">
+            <img className="wk-logo-img" src={LOGO_SM} alt="أسرة البطاركة" />
+            <b className="wk-title">في <span className="wm-gold">حضرته</span></b>
+            <span className="wk-chip">الأسبوع {WEEK_NO} من {TOTAL_WEEKS}</span>
+            {profile?.avatar_url ? <img className="wk-avatar" src={profile.avatar_url} alt={profile.name ?? ''} /> : null}
+            <button type="button" className="wk-out" onClick={() => void signOut()} aria-label="تسجيل الخروج" title="تسجيل الخروج">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" />
+                    <path d="M10 8l-4 4 4 4M6 12h9" />
+                </svg>
+            </button>
+        </div>
+        <p className="wk-org">عيلة البطاركة · ثانوي بنين</p>
     </header>;
 }
 
 function SiteFooter() {
     return <footer className="cin-foot-brand">
         <img src={LOGO_SM} alt="أسرة البطاركة — ثانوي بنين" />
-        <span>مسابقة الكتاب المقدس في سنة · عيلة البطاركة · ثانوي بنين</span>
+        <span>
+            <b>مسابقة الكتاب المقدس في سنة · عيلة البطاركة</b>
+            <em>ثانوي بنين · سنة تعيشها معاه</em>
+        </span>
     </footer>;
 }
-
 /* رقم اليوم بيتكتب بشهر-يوم زي تاريخه في السنة الميلادية: 1 يناير = 1-1 */
 function dayCode(d: { date: string }): string {
     const [, m, dd] = d.date.split('-');

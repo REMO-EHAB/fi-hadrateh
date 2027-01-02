@@ -1,0 +1,191 @@
+/* =========================================================================
+   life.css — طبقة الحركة والتفاعل لصفحة الدخول
+   بتتحمّل بعد styles.css، وبتضيف حركة وتفاعل وأيقونات — من غير أي تغيير
+   في التخطيط أو النصوص أو التوكنز. كل الألوان من توكنز الموقع.
+   ========================================================================= */
+
+/* ---------- 0) خط الأرقام: Reem Kufi مضمّن مع الموقع (مفيش CDN) ---------- */
+@font-face {
+    font-family: 'Reem Kufi';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: block;
+    src: url('./fonts/ReemKufi-ar.woff2') format('woff2');
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+08E3-08FF, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+    font-family: 'Reem Kufi';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: block;
+    src: url('./fonts/ReemKufi-lat.woff2') format('woff2');
+    unicode-range: U+0000-00FF;
+}
+
+/* ---------- 1) الدخول المتدرّج ---------- */
+@keyframes life-photo {
+    from { opacity: 0; transform: scale(1.07); }
+    to   { opacity: 1; transform: scale(1); }
+}
+@keyframes life-up {
+    from { opacity: 0; transform: translateY(15px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.darb-gate-photo { animation: life-photo 1.25s cubic-bezier(.16, .84, .24, 1) both; }
+
+/* العنوان بيتنزّل كلمة ورا كلمة (بدل ما ينزل كتلة واحدة) */
+.darb-gate-top .darb-gate-word { animation: none; }
+.darb-gate-word span { display: inline-block; animation: life-up .62s cubic-bezier(.2, .9, .25, 1) both; }
+.darb-gate-word span:nth-child(1) { animation-delay: .16s; }
+.darb-gate-word span:nth-child(2) { animation-delay: .27s; }
+
+.darb-gate-top .darb-gate-sub { animation: life-up .6s cubic-bezier(.2, .9, .25, 1) .44s both; }
+.darb-gate-org               { animation: life-up .6s cubic-bezier(.2, .9, .25, 1) .58s both; }
+.darb-gate-verse             { animation: life-up .62s cubic-bezier(.2, .9, .25, 1) .78s both; }
+.darb-gate-verse span        { animation: life-up .5s cubic-bezier(.2, .9, .25, 1) .92s both; }
+.darb-card                   { animation: life-up .68s cubic-bezier(.2, .9, .25, 1) .98s both; }
+.darb-eyebrow                { animation: life-up .5s cubic-bezier(.2, .9, .25, 1) 1.10s both; }
+.darb-gate-title             { animation: life-up .5s cubic-bezier(.2, .9, .25, 1) 1.16s both; }
+.darb-sub                    { animation: life-up .5s cubic-bezier(.2, .9, .25, 1) 1.22s both; }
+.darb-form .darb-field:nth-of-type(1) { animation: life-up .55s cubic-bezier(.2, .9, .25, 1) 1.30s both; }
+.darb-form .darb-field:nth-of-type(2) { animation: life-up .55s cubic-bezier(.2, .9, .25, 1) 1.40s both; }
+.darb-submit                 { animation: life-up .55s cubic-bezier(.2, .9, .25, 1) 1.50s both; }
+.darb-note                   { animation: life-up .55s cubic-bezier(.2, .9, .25, 1) 1.60s both; }
+
+/* ---------- 2) البلوب الهادي في الخلفية ---------- */
+.darb-page { position: relative; z-index: 1; }
+.life-blob {
+    position: fixed; left: -130px; bottom: -70px; width: 380px; height: 380px;
+    border-radius: 50%; z-index: 0; pointer-events: none;
+    background: radial-gradient(circle at 50% 50%, rgba(192, 112, 94, .20), rgba(192, 112, 94, 0) 68%);
+    animation: life-drift 19s ease-in-out infinite;
+}
+@keyframes life-drift {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    38%      { transform: translate(30px, -34px) scale(1.09); }
+    70%      { transform: translate(-16px, 12px) scale(.95); }
+}
+
+/* ---------- 2b) فاصل الكتاب: عداد الأسبوع ----------
+   الفاصل جوّه الكادر، بين سطر «الموبايل والباسورد بس.» وحقل الموبايل.
+   مسافة متساوية فوق وتحت، وبياخد مساحته من المسافات اللي كانت فاضية
+   أصلاً فالكادر — يعني الكادر ما بيكبرش والصفّ اللي تحته ما بيتزحزش. */
+.darb-card:has(.life-week) .darb-sub { margin-bottom: 12px !important; }
+.life-week + .darb-form { margin-top: 12px; }
+/* سطر «أول مرة معانا؟» بيقرب شوية عشان يفضل ظاهر كامل تحت الفاصل */
+.darb-card:has(.life-week) + .darb-note { margin-top: -6px !important; }
+
+.life-week {
+    display: flex; align-items: flex-end; gap: 10px;
+    width: 100%; margin: 0; padding: 0 2px;
+    animation: life-up .45s cubic-bezier(.2, .9, .25, 1) 1.26s both;
+}
+
+/* الشريط الأفقي (الخط + الشرشبات + اللابل) */
+.life-wk-line {
+    position: relative; flex: 1; min-width: 0;
+    height: 22px; display: flex; align-items: flex-end; gap: 6px; padding-bottom: 0;
+}
+.life-wk-rule {
+    position: absolute; inset-inline: 0; bottom: 0; height: 1px;
+    transform-origin: right center; transform: scaleX(0);
+    background: linear-gradient(90deg, rgba(239, 203, 132, .05), rgba(239, 203, 132, .60));
+    animation: life-rule .5s cubic-bezier(.2, .75, .25, 1) 1.34s both;
+}
+@keyframes life-rule { to { transform: scaleX(1); } }
+
+.life-tick {
+    width: 6px; height: 8px; border-radius: 1.5px; flex: 0 0 6px;
+    background: rgba(255, 255, 255, .28);
+    transform-origin: bottom center;
+}
+.life-tick.on { background: var(--gold-400, #EFCB84); opacity: 1; animation: life-tick .26s cubic-bezier(.2, .9, .25, 1) both; }
+@keyframes life-tick {
+    0%   { transform: scaleY(.4); opacity: .4; }
+    100% { transform: scaleY(1); opacity: 1; }
+}
+.life-tick.on.is-last { animation: life-tick .26s cubic-bezier(.2, .9, .25, 1) both, life-tick-pulse .6s ease both; }
+@keyframes life-tick-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(239, 203, 132, 0); }
+    45%      { box-shadow: 0 0 0 3px rgba(239, 203, 132, .22); }
+}
+
+.life-wk-label {
+    position: absolute; top: -9px; inset-inline-start: 0;
+    font-family: var(--font-display); font-size: 8.5px; line-height: 1;
+    color: var(--text-3, #8A96AC); white-space: nowrap;
+}
+
+/* التبويب الدهبي (شكل فاصل الكتاب) */
+.life-tab {
+    width: 34px; height: 40px; flex: 0 0 34px;
+    display: flex; align-items: center; justify-content: center; padding: 0;
+    background: rgba(239, 203, 132, .10);
+    border: 1px solid rgba(239, 203, 132, .34);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);
+    opacity: 0; transform: translateY(-8px);
+    animation: life-tab-in .34s cubic-bezier(.2, .9, .25, 1) 1.42s both;
+}
+@keyframes life-tab-in {
+    0%   { opacity: 0; transform: translateY(-8px); }
+    100% { opacity: 1; transform: none; }
+}
+.life-num {
+    font-family: 'Reem Kufi', var(--font-display); font-weight: 700;
+    font-size: 24px; line-height: 1; letter-spacing: 0;
+    background: linear-gradient(135deg, #FBF1DC 0%, #EFCB84 46%, #A87F3E 100%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
+}
+
+/* «مسابقة القراءة» بنفس عيلة الفاصل — المقاس والوزن واللون زي ما هم */
+.darb-eyebrow { font-family: 'Reem Kufi', var(--font-display), sans-serif; }
+
+/* ---------- 3) أيقونات الحقول (Bootstrap Icons كـSVG) ---------- */
+.darb-field { position: relative; }
+.darb-field input { padding-right: 40px; }
+
+.life-ico {
+    position: absolute; right: 14px; bottom: 25px; transform: translateY(50%);
+    width: 16px; height: 16px; pointer-events: none;
+    color: var(--text-3);
+    transition: color var(--dur-state, .2s) var(--ease, ease);
+}
+.life-ico svg { width: 16px; height: 16px; display: block; fill: currentColor; }
+
+/* القفل بيتحوّل لمفتوح لما الباسورد يتملا */
+.life-ico.life-lock svg { position: absolute; inset: 0; opacity: 0; transform: translateY(2px) scale(.9);
+    transition: opacity var(--dur-state, .2s) var(--ease, ease), transform var(--dur-state, .2s) var(--ease, ease); }
+.life-ico.life-lock svg.on-lock { opacity: 1; transform: none; }
+.darb-field:has(input:not(:placeholder-shown)) .life-ico.life-lock svg.on-lock { opacity: 0; transform: translateY(-2px) scale(.9); }
+.darb-field:has(input:not(:placeholder-shown)) .life-ico.life-lock svg.on-open { opacity: 1; transform: none; }
+.darb-field:has(input:not(:placeholder-shown)) .life-ico.life-lock { color: #6FA08C; }
+
+/* التركيز: اللابل والأيقونة بيولّعوا دهبي مع الحقل */
+.darb-field:focus-within > span,
+.darb-field:focus-within > span > span:first-child { color: var(--light); }
+.darb-field:focus-within .life-ico { color: var(--light); }
+.darb-field:focus-within .life-ico.life-lock { color: var(--light); }
+.darb-field:focus-within:has(input:not(:placeholder-shown)) .life-ico.life-lock { color: #6FA08C; }
+
+/* ---------- 4) الزرار بيرد على اللمس ---------- */
+.darb-submit { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+.life-cta-ico { display: inline-flex; width: 18px; height: 18px; }
+.life-cta-ico svg { width: 18px; height: 18px; display: block; fill: currentColor; transform: scaleX(-1);
+    transition: transform var(--dur-tap, .12s) var(--ease, ease); }
+.darb-submit:active .life-cta-ico svg { transform: scaleX(-1) translateX(4px); }
+
+/* ---------- 5) رابط «اعمل حساب» ---------- */
+.darb-note .darb-linkbtn { display: inline-flex; align-items: center; gap: 5px; }
+.darb-note .darb-linkbtn svg { width: 13px; height: 13px; display: block; fill: currentColor; }
+
+/* ---------- 6) حركة أقل ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .darb-gate-photo, .darb-gate-word span, .darb-gate-top .darb-gate-sub, .darb-gate-org,
+    .darb-gate-verse, .darb-gate-verse span, .darb-card, .darb-eyebrow, .darb-gate-title,
+    .darb-sub, .darb-form .darb-field, .darb-submit, .darb-note, .life-blob,
+    .life-week, .life-wk-rule, .life-tick, .life-tab { animation: none; }
+    .life-wk-rule { transform: none; }
+    .life-tab { opacity: 1; transform: none; }
+}

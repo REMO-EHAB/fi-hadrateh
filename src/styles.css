@@ -1842,3 +1842,12 @@ body {
   .cin-verse p{max-width:72ch;margin-inline:auto}
   .darb-gate-top{top:34px}
 }
+
+/* الشيب الحالي مايتمدّدش على الديسكتوب */
+@media (min-width:900px){
+  .cin-steps{justify-content:center;gap:10px}
+  .cin-step{flex:0 0 auto}
+}
+/* الختم بقى دهبي، مش نبيتي */
+.cin-seal{color:var(--brown);background:linear-gradient(160deg,var(--gold-300),var(--gold-500) 62%,var(--gold-600));
+  border:1px solid rgba(255,255,255,.35);box-shadow:0 4px 14px rgba(233,196,106,.28)}

@@ -20,7 +20,7 @@ const WEEK_NO = 1;
 const TOTAL_WEEKS = 52;
 const STATION_NAMES = ['الإنجيل', 'التوراة', 'المزامير'];
 
-type Mcq = { id: string; type: 'mcq'; prompt: string; options: string[] };
+type Mcq = { id: string; type: 'mcq'; prompt: string; options: string[]; a?: number };
 type Order = { id: string; type: 'order'; prompt: string; items: string[]; start: number[] };
 type Num = { id: string; type: 'num'; prompt: string; hint: string };
 type NumberQ = { id: string; type: 'number'; prompt: string; unit: string };
@@ -467,33 +467,73 @@ function StationPage() {
     </div>;
 }
 
+function seedFrom(text: string) {
+    let seed = 7;
+    for (const ch of text) seed = (seed * 31 + ch.charCodeAt(0)) & 0x7fffffff;
+    return seed || 7;
+}
+
+/* ترتيب عرض الاختيارات ثابت لكل محطة، والصح بيتحوّل معاه */
+function permFor(n: number, seed: number) {
+    const arr = Array.from({ length: n }, (_, i) => i);
+    let s = seed;
+    for (let i = n - 1; i > 0; i--) {
+        s = (s * 1103515245 + 12345) & 0x7fffffff;
+        const j = s % (i + 1);
+        const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+}
+
+const reducedMotion = () =>
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 function StationQuiz({ part, dayNumber }: { part: Part; dayNumber: number }) {
     const { user } = useSession();
     const { done, toggle } = useProgress();
     const own = STATION_QUIZ[part.id];
     const fallback = STATION_QUESTIONS[part.station] ?? STATION_QUESTIONS[1];
     const mcq: Mcq = own
-        ? { id: `${part.id}q1`, type: 'mcq', prompt: own.mcq.prompt, options: own.mcq.options }
+        ? { id: `${part.id}q1`, type: 'mcq', prompt: own.mcq.prompt, options: own.mcq.options, a: own.mcq.a ?? 0 }
         : fallback.mcq;
     const ord: Order = own
         ? { id: `${part.id}q2`, type: 'order', prompt: own.order.prompt, items: own.order.items, start: own.order.start }
         : fallback.order;
+    const right = mcq.a ?? 0;
+    const perm = useMemo(() => permFor(mcq.options.length, seedFrom(part.id)), [part.id, mcq.options.length]);
     const [pick, setPick] = useState<number | null>(null);
     const [order, setOrder] = useState<number[]>(ord.start);
-    const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+    const [step, setStep] = useState(0);
+    const [state, setState] = useState<'idle' | 'sending' | 'error'>('idle');
     const [error, setError] = useState('');
+    const [shown, setShown] = useState(0);
     const saved = done.includes(part.id);
+    const orderRight = order.every((v, i) => v === i);
+    const score = (pick === right ? 1 : 0) + (orderRight ? 1 : 0);
+
+    useEffect(() => {
+        if (step !== 2) return;
+        if (reducedMotion()) { setShown(score); return; }
+        let raf = 0;
+        const t0 = performance.now();
+        const tick = (t: number) => {
+            const p = Math.min(1, (t - t0) / 400);
+            setShown(Math.round(score * p));
+            if (p < 1) raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+        return () => cancelAnimationFrame(raf);
+    }, [step, score]);
 
     const send = async () => {
-        if (state === 'sending' || !user) return;
-        if (pick === null) { setError('اختار إجابة السؤال الأول الأول.'); setState('error'); return; }
+        if (state === 'sending' || !user || pick === null) return;
         setState('sending');
         setError('');
         try {
             const key = `d${dayNumber}s${part.station}`;
             const rows = [
-                { qid: `${key}q1`, type: 'mcq', value: { pick, option: mcq.options[pick] } },
-                { qid: `${key}q2`, type: 'order', value: { order: order.map((k) => ord.items[k]) } },
+                { qid: `${key}q1`, type: 'mcq', value: { pick: mcq.options[pick], option: mcq.options[pick], right: pick === right } },
+                { qid: `${key}q2`, type: 'order', value: { order: order.map((k) => ord.items[k]), right: orderRight } },
             ];
             for (const row of rows) {
                 const { error: upErr, count } = await supabase.from('answers')
@@ -506,60 +546,61 @@ function StationQuiz({ part, dayNumber }: { part: Part; dayNumber: number }) {
                 if (inErr) throw new Error(inErr.message);
             }
             if (!saved) toggle(part.id);
-            setState('sent');
+            setState('idle');
+            setStep(2);
         } catch (e) {
             setState('error');
             setError(e instanceof Error ? e.message : 'حصلت مشكلة، جرّب تاني.');
         }
     };
 
-    if (state === 'sent') {
+    if (step === 2) {
         return <div className="cin-sec">
-            <h3>أسئلة المحطة</h3>
-            <div className="cin-pts is-ok"><b>✓</b><span>إجاباتك اتسجلت. المحطة دي خلصت.</span></div>
-            <p className="cin-note">لو حبيت تغيّر إجابتك، ارجع لنفس المحطة وابعت تاني.</p>
+            <div className="q-seal" aria-hidden="true"><span>✓</span></div>
+            <h3>المحطة دي خلصت</h3>
+            <p className="q-score"><b>{ar(shown)}</b> من {ar(2)} صح</p>
+            <p className="cin-note">إجاباتك اتسجلت، واليوم اتحسب لك.</p>
+            <div className="cin-pts is-ok"><b>✓</b><span>مفيش درجات ولا رسوب — المحطة اللي بعدها مستنياك.</span></div>
         </div>;
     }
 
-    return <div>
-        <div className="cin-sec">
-            <h3>أسئلة المحطة</h3>
-            <div className="cin-quiz">
-                <McqCard q={mcq} value={pick} onPick={setPick} />
-                <OrderCard q={ord} order={order} setOrder={setOrder} />
+    return <div className="cin-sec">
+        <h3>أسئلة المحطة</h3>
+        <div className="q-bar" aria-hidden="true"><i style={{ width: `${(step / 2) * 100}%` }} /></div>
+        <p className="q-step-label">{step === 0 ? 'السؤال 1 من 2' : 'السؤال 2 من 2'}</p>
+
+        {step === 0 ? <div className="q-step" key="q1">
+            <div className="darb-q">
+                <p className="darb-q-prompt">{mcq.prompt}</p>
+                <div className={`darb-options${pick !== null ? ' is-revealed' : ''}`}>
+                    {perm.map((oi) => {
+                        const isPicked = pick === oi;
+                        const isRight = pick !== null && oi === right;
+                        const isWrong = isPicked && oi !== right;
+                        return <button key={oi} type="button"
+                            className={`darb-option${isPicked ? ' is-picked' : ''}${isRight ? ' is-right' : ''}${isWrong ? ' is-wrong' : ''}`}
+                            onClick={() => { if (pick === null) setPick(oi); }}
+                            aria-pressed={isPicked}>
+                            <span className="darb-radio">{isRight ? <Mark /> : isPicked ? <Mark /> : null}</span>
+                            <span>{mcq.options[oi]}</span>
+                        </button>;
+                    })}
+                </div>
             </div>
+            {pick !== null ? <div className="q-next">
+                <p className={`q-verdict${pick === right ? ' is-right' : ''}`}>
+                    {pick === right ? 'صح ✓' : 'الإجابة الصح معلّمة بالدهبي'}
+                </p>
+                <button type="button" className="cin-cta" onClick={() => setStep(1)}>السؤال اللي بعده</button>
+            </div> : <p className="cin-note">اختار إجابة، وهنقولك الصح على طول.</p>}
+        </div> : <div className="q-step" key="q2">
+            <OrderCard q={ord} order={order} setOrder={setOrder} />
             {error ? <p className="darb-error">{error}</p> : null}
             <button type="button" className="cin-cta" disabled={state === 'sending'} onClick={() => void send()}>
                 {state === 'sending' ? 'بيتبعت…' : 'ابعت إجاباتي'}
             </button>
             <p className="cin-note">{saved ? 'المحطة دي متعلّمة خلاص — لو بعت تاني، الإجابة الجديدة بتحل مكان القديمة.' : 'لما تبعت إجاباتك، اليوم بيتحسب لك.'}</p>
-        </div>
-    </div>;
-}
-
-function NumberCard({ value, onChange }: { value: string; onChange: (next: string) => void }) {
-    const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '⌫'];
-    return <div className="darb-num">
-        <div className={`darb-num-display${value ? ' is-filled' : ''}`}>{value || <span>اكتب الرقم هنا</span>}</div>
-        <div className="darb-keypad">
-            {keys.map((key) => key === '⌫'
-                ? <button key={key} type="button" className="darb-numkey is-del" onClick={() => onChange(value.slice(0, -1))}>مسح</button>
-                : <button key={key} type="button" className="darb-numkey" onClick={() => onChange((value + key).slice(0, 3))}>{key}</button>)}
-        </div>
-        <p className="darb-num-hint">{DEMO_NUM.hint}</p>
-    </div>;
-}
-
-function McqCard({ q, value, onPick }: { q: Mcq; value: number | null; onPick: (i: number) => void }) {
-    return <div className="darb-q">
-        <p className="darb-q-prompt">{q.prompt}</p>
-        <div className="darb-options">
-            {q.options.map((option, i) => <button key={option} type="button"
-                className={`darb-option${value === i ? ' is-picked' : ''}`} onClick={() => onPick(i)} aria-pressed={value === i}>
-                <span className="darb-radio">{value === i ? <Mark /> : null}</span>
-                <span>{option}</span>
-            </button>)}
-        </div>
+        </div>}
     </div>;
 }
 

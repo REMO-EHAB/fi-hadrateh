@@ -3,7 +3,7 @@
    بترجع للأسئلة العامة حسب نوع المحطة (إنجيل / توراة / مزامير). */
 
 export type QuizSet = {
-    mcq: { prompt: string; options: string[] };
+    mcq: { prompt: string; options: string[]; a?: number };
     order: { prompt: string; items: string[]; start: number[] };
 };
 
@@ -11,6 +11,7 @@ export const STATION_QUIZ: Record<string, QuizSet> = {
     /* ===== يوم 2 ===== */
     d2s1: {
         mcq: {
+            a: 0,
             prompt: 'الملاك جبرائيل إدّى مريم علامة إن الكلام ده من عند الله. إيه هي العلامة؟',
             options: [
                 'أليصابات قريبتها حبلى في شيخوختها',
@@ -32,6 +33,7 @@ export const STATION_QUIZ: Record<string, QuizSet> = {
     },
     d2s2: {
         mcq: {
+            a: 0,
             prompt: 'إيه أول حاجة حصلت بعد ما آدم وحواء أكلوا من الشجرة؟',
             options: [
                 'انفتحت أعينهما وعرفا إنهما عريانان',
@@ -53,6 +55,7 @@ export const STATION_QUIZ: Record<string, QuizSet> = {
     },
     d2s3: {
         mcq: {
+            a: 0,
             prompt: 'المزمور بيقول الساكن في السماوات بيعمل إيه لما ملوك الأرض يتآمروا؟',
             options: [
                 'يضحك ويستهزئ بهم',
@@ -76,6 +79,7 @@ export const STATION_QUIZ: Record<string, QuizSet> = {
     /* ===== يوم 3 ===== */
     d3s1: {
         mcq: {
+            a: 0,
             prompt: 'زكريا كتب على اللوح «اسمه يوحنا». ليه كتب بدل ما يتكلم؟',
             options: [
                 'لأنه كان أخرس من يوم ما شكّ في كلام الملاك',
@@ -97,6 +101,7 @@ export const STATION_QUIZ: Record<string, QuizSet> = {
     },
     d3s2: {
         mcq: {
+            a: 0,
             prompt: 'نوح دخل الفلك هو ومين معاه؟',
             options: [
                 'امرأته وبنوه التلاتة ونساء بنيه',
@@ -118,6 +123,7 @@ export const STATION_QUIZ: Record<string, QuizSet> = {
     },
     d3s3: {
         mcq: {
+            a: 0,
             prompt: 'وسط كل المضایقين، داود بيقول عن الرب إيه؟',
             options: [
                 'أنت ترس لي ومجدي ورافع رأسي',
@@ -141,6 +147,7 @@ export const STATION_QUIZ: Record<string, QuizSet> = {
     /* ===== يوم 4 ===== */
     d4s1: {
         mcq: {
+            a: 0,
             prompt: 'إيه أول حاجة قالها الملاك للرعاية لما ظهر لهم؟',
             options: [
                 'لا تخافوا، أنا أبشّركم بفرح عظيم',
@@ -162,6 +169,7 @@ export const STATION_QUIZ: Record<string, QuizSet> = {
     },
     d4s2: {
         mcq: {
+            a: 0,
             prompt: 'الحمامة رجعت لنوح بإيه في المرة التانية؟',
             options: [
                 'ورقة زيتون خضراء في فمها',
@@ -183,6 +191,7 @@ export const STATION_QUIZ: Record<string, QuizSet> = {
     },
     d4s3: {
         mcq: {
+            a: 0,
             prompt: 'المزمور بيقول داود بيعمل إيه عشان ينام مرتاح؟',
             options: [
                 'يسلّم نفسه للرب فينام بسلامة',
@@ -206,6 +215,7 @@ export const STATION_QUIZ: Record<string, QuizSet> = {
     /* ===== يوم 5 ===== */
     d5s1: {
         mcq: {
+            a: 0,
             prompt: 'يسوع كان عنده كام سنة لما لاقوه في الهيكل وسط المعلمين؟',
             options: ['اتناشر سنة', 'تمانين سنة', 'عشرين سنة', 'ست سنين'],
         },
@@ -222,6 +232,7 @@ export const STATION_QUIZ: Record<string, QuizSet> = {
     },
     d5s2: {
         mcq: {
+            a: 0,
             prompt: 'ليه الرب بلبل لسان الناس في بابل؟',
             options: [
                 'لأنهم كانوا بيبنوا برجًا عشان يصنعوا اسمًا لنفسهم',
@@ -243,6 +254,7 @@ export const STATION_QUIZ: Record<string, QuizSet> = {
     },
     d5s3: {
         mcq: {
+            a: 0,
             prompt: 'داود في المزمور بيقول إنه بيصلّي إمتى؟',
             options: ['بالغداة — أول النهار', 'نص الليل', 'وقت الغروب بس', 'كل ساعة'],
         },
@@ -261,6 +273,7 @@ export const STATION_QUIZ: Record<string, QuizSet> = {
     /* ===== يوم 6 ===== */
     d6s1: {
         mcq: {
+            a: 0,
             prompt: 'يوحنا بن زكريا كان بيكرز ويعمّد فين؟',
             options: [
                 'في الكورة المحيطة بالأردن',
@@ -282,6 +295,7 @@ export const STATION_QUIZ: Record<string, QuizSet> = {
     },
     d6s2: {
         mcq: {
+            a: 0,
             prompt: 'أبرام كان عنده كام سنة لما خرج من حاران؟',
             options: ['خمسة وسبعين سنة', 'تمانين سنة', 'مية سنة', 'خمسين سنة'],
         },
@@ -298,6 +312,7 @@ export const STATION_QUIZ: Record<string, QuizSet> = {
     },
     d6s3: {
         mcq: {
+            a: 0,
             prompt: 'المزمور بيقول داود بيعمل إيه كل ليلة؟',
             options: [
                 'يبلّل سريره بدموعه',
@@ -321,6 +336,7 @@ export const STATION_QUIZ: Record<string, QuizSet> = {
     /* ===== يوم 7 ===== */
     d7s1: {
         mcq: {
+            a: 0,
             prompt: 'لما يسوع اتعمد وكان بيصلّي، إيه اللي حصل؟',
             options: [
                 'انفتحت السماء ونزل الروح القدس مثل حمامة وجاء صوت من السماء',
@@ -342,6 +358,7 @@ export const STATION_QUIZ: Record<string, QuizSet> = {
     },
     d7s2: {
         mcq: {
+            a: 0,
             prompt: 'ليه أبرام ولوط ماقدروش يسكنوا مع بعض؟',
             options: [
                 'لأن أملاكهم كانت كتير والأرض ماحتملتهمش',
@@ -363,6 +380,7 @@ export const STATION_QUIZ: Record<string, QuizSet> = {
     },
     d7s3: {
         mcq: {
+            a: 0,
             prompt: 'المزمور بيقول مين اللي بيفحص القلوب والكلى؟',
             options: ['الله البار', 'الملائكة', 'القضاة', 'الأنبياء'],
         },
@@ -381,6 +399,7 @@ export const STATION_QUIZ: Record<string, QuizSet> = {
     /* ===== يوم 8 ===== */
     d8s1: {
         mcq: {
+            a: 0,
             prompt: 'يسوع رد على إبليس في التجربة الأولى بإيه؟',
             options: [
                 '«ليس بالخبز وحده يحيا الإنسان»',
@@ -402,6 +421,7 @@ export const STATION_QUIZ: Record<string, QuizSet> = {
     },
     d8s2: {
         mcq: {
+            a: 0,
             prompt: 'الرب طمّن أبرام في الرؤيا بإيه؟',
             options: [
                 '«لا تخف يا أبرام، أنا ترس لك وأجرك كثير جدًا»',
@@ -423,6 +443,7 @@ export const STATION_QUIZ: Record<string, QuizSet> = {
     },
     d8s3: {
         mcq: {
+            a: 0,
             prompt: 'المزمور بيقول «من هو الإنسان حتى…» إيه؟',
             options: [
                 'حتى تذكره وتبحث عنه',

@@ -1683,3 +1683,45 @@ body {
 @media (prefers-reduced-motion:reduce){
   .darb-app::before{animation:none}
 }
+
+/* ============================================================
+   حركة وقت التنفيذ — كل حركة ليها معنى، وكل واحدة ≤ 400ms
+   ============================================================ */
+.q-bar{height:4px;margin:14px 0 0;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+.q-bar i{display:block;height:100%;border-radius:999px;background:var(--gold-500);
+  transition:width 380ms var(--ease-enter)}
+.q-step-label{margin:8px 0 0;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:12px;line-height:1.7;color:var(--text-low)}
+
+.q-step{animation:qStepIn 240ms var(--ease-enter) both}
+@keyframes qStepIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* كشف الإجابة: اللي اخترته بيفضل ناصع، الباقي بيهدى، والصح بيتعلّم دهبي */
+.darb-option{transition:background 200ms var(--ease-enter),border-color 200ms var(--ease-enter),
+  opacity 200ms var(--ease-enter),transform 200ms var(--ease-enter)}
+.darb-options.is-revealed .darb-option{opacity:.5}
+.darb-options.is-revealed .darb-option.is-picked,
+.darb-options.is-revealed .darb-option.is-right{opacity:1}
+.darb-option.is-right{border-color:var(--gold-500);background:rgba(233,196,106,.16)}
+.darb-option.is-right .darb-radio{background:var(--gold-500);border-color:var(--gold-500)}
+.darb-option.is-wrong{border-color:rgba(155,63,72,.7);background:rgba(155,63,72,.16)}
+.darb-option.is-wrong .darb-radio{background:rgba(155,63,72,.55);border-color:rgba(155,63,72,.7)}
+.darb-option.is-picked{transform:translateY(-1px)}
+
+.q-next{animation:qStepIn 240ms var(--ease-enter) both}
+.q-verdict{margin:12px 0 8px;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:13px;line-height:1.7;color:var(--text-mid)}
+.q-verdict.is-right{color:var(--gold-300)}
+
+/* الختم في آخر المحطة: بينزل ويستقر، مش بيرتد */
+.q-seal{width:64px;height:64px;margin:6px auto 12px;display:grid;place-items:center;
+  border-radius:50%;border:1.5px solid rgba(233,196,106,.55);
+  background:radial-gradient(circle at 50% 30%,rgba(233,196,106,.22),rgba(233,196,106,.05));
+  animation:stampIn 380ms var(--ease-enter) both}
+.q-seal span{font-family:'Noto Kufi Arabic',sans-serif;font-size:26px;font-weight:700;color:var(--gold-300);line-height:1}
+@keyframes stampIn{0%{opacity:0;transform:scale(1.22)}60%{opacity:1}100%{opacity:1;transform:scale(1)}}
+.q-score{margin:0 0 6px;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:14px;line-height:1.8;color:var(--text-mid)}
+.q-score b{font-family:'Noto Kufi Arabic',sans-serif;font-size:24px;color:var(--gold-300);margin-inline-end:2px}
+
+@media (prefers-reduced-motion:reduce){
+  .q-step,.q-next,.q-seal{animation:none!important}
+  .q-bar i,.darb-option{transition:none!important}
+}

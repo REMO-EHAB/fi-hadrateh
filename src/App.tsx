@@ -364,6 +364,12 @@ function DayPage() {
         <div className="cin-wrap">
             <TopBar />
             <section className="cin-hero">
+                <div className="cin-yearrail" aria-hidden="true">
+                    {Array.from({ length: TOTAL_WEEKS }, (_, i) => (
+                        <i key={i} className={i + 1 < day.week ? 'is-past' : i + 1 === day.week ? 'is-now' : ''} />
+                    ))}
+                </div>
+                <p className="cin-weekmark">أسبوع {ar(day.week)} من {ar(TOTAL_WEEKS)}</p>
                 <p className="cin-date">{day.wd} · {DAY_DATES[day.day - 1]} 2027</p>
                 <h1>اليوم {dayCode(day)}</h1>
                 <p className="cin-sub">

@@ -21,8 +21,8 @@ const ICONS: Record<string, string> = {
 
 export type WeekData = { week: number; dayOfWeek: number; days?: number };
 
-const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
-const ar = (n: number): string => String(n).split('').map((d) => AR_DIGITS[+d] ?? d).join('');
+/* أرقام لاتينية زي باقي الموقع */
+const ar = (n: number): string => String(n);
 
 const isoDay = (d: Date): string => {
     const p = (n: number) => String(n).padStart(2, '0');

@@ -1958,3 +1958,31 @@ body {
 
 /* ختم العيلة جوّه الصورة شوية فوق حرف التلاشي */
 .darb-gate-bottom{bottom:20px}
+
+/* ============================================================
+   تفتيح الخلفية درجتين — نفس الثيم الغامق، بس أفتح وأريح
+   ============================================================ */
+:root{
+  --navy-900:#121A2B; --navy-800:#1B2540; --navy-700:#24304E;
+  --navy-600:#2B3757; --navy-500:#32406A; --navy-400:#3B4A78;
+  /* النصوص اتفتحت معاها عشان التباين يفضل فوق 4.5:1 على الخلفية الأفتح */
+  --text-2:#D2D7E0; --text-3:#B4BFD2;
+  --text-mid:#D2D7E0; --text-low:#B4BFD2; --muted:#9AA6BC;
+  --grad:
+    radial-gradient(130% 62% at 50% -16%, rgba(240, 217, 168, .18), rgba(240, 217, 168, .06) 44%, transparent 74%),
+    linear-gradient(180deg, var(--navy-800) 0%, var(--navy-700) 52%, var(--navy-900) 100%);
+  --card: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,0) 62%), rgba(43,55,87,.62);
+  --stroke: rgba(255,255,255,.20);
+  --cin-card: linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.045) 58%),var(--navy-600);
+}
+/* الحقول تفضل باينة على الخلفية الأفتح */
+.darb-field input,.darb-field select{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.22)}
+.darb-field input:focus,.darb-field select:focus{background:rgba(255,255,255,.14);border-color:var(--gold-400)}
+/* الهيرو: طبقة أخف على الصورة عشان تبان أفتح، والعنوان لسه فوقها بتباين عالي */
+.darb-gate-scrim{
+  background:
+    radial-gradient(72% 44% at 50% 2%,rgba(18,26,43,.50),transparent 70%),
+    linear-gradient(180deg,rgba(18,26,43,.56) 0%,rgba(18,26,43,.20) 34%,rgba(24,32,52,.50) 74%,rgba(27,37,64,.96) 100%)}
+
+/* سطر الهيرو أفتح شوية عشان يفضل فوق 4.5 على الصورة */
+.darb-gate-top .darb-gate-sub{color:#E8EBF2}

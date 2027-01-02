@@ -180,7 +180,7 @@ function TopBar() {
         <div className="darb-brand">
             <img className="darb-logo-img" src={LOGO_SM} alt="أسرة البطاركة" />
             <span className="darb-brand-text">
-                <strong>في حضرته</strong>
+                <strong>في <span className="wm-gold">حضرته</span></strong>
                 <em>رحلة سنة في كلمة الله</em>
             </span>
         </div>

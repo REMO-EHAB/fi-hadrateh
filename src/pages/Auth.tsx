@@ -127,7 +127,7 @@ export function Auth() {
             <img className="darb-gate-photo" src={`${import.meta.env.BASE_URL}brand/photo.jpg`} alt="" />
             <div className="darb-gate-scrim" aria-hidden="true" />
             <div className="darb-gate-top">
-                <h1 className="darb-gate-word"><span className="darb-gate-word-in">في</span><span>حضرته</span></h1>
+                <h1 className="darb-gate-word"><span>في</span><span className="wm-gold">حضرته</span></h1>
                 <p className="darb-gate-sub">خلي يومك في حضرة وجود الله</p>
                 <span className="darb-gate-org">
                     <img src={`${import.meta.env.BASE_URL}logo-48.png`} alt="أسرة البطاركة" />

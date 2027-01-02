@@ -94,7 +94,7 @@ body {
     margin-inline-start: -380px;
     width: 760px;
     height: 620px;
-    border-radius: 50%;
+    border-radius:50%;
     background: radial-gradient(closest-side, rgba(240, 217, 168, .16), rgba(240, 217, 168, .05) 52%, transparent 76%);
     filter: blur(22px);
     pointer-events: none;
@@ -162,7 +162,7 @@ body {
 .darb-num,
 .darb-comment {
     position: relative;
-    border-radius: var(--r-14);
+    border-radius:var(--r-14);
     background: var(--card);
     border: 1px solid var(--stroke);
     -webkit-backdrop-filter: blur(16px) saturate(112%);
@@ -179,7 +179,7 @@ body {
     content: '';
     position: absolute;
     inset: 0;
-    border-radius: inherit;
+    border-radius:inherit;
     background-image: var(--grain);
     background-size: 120px;
     opacity: .022;
@@ -200,7 +200,7 @@ body {
 .darb-logo {
     width: 34px;
     height: 34px;
-    border-radius: var(--r-8);
+    border-radius:var(--r-8);
     display: grid;
     place-items: center;
     color: var(--light);
@@ -231,7 +231,7 @@ body {
     align-items: center;
     gap: 6px;
     padding: 6px 11px;
-    border-radius: 999px;
+    border-radius:999px;
     border: 1px solid var(--stroke);
     background: rgba(255, 255, 255, .12);
     color: var(--text-2);
@@ -244,7 +244,7 @@ body {
 .darb-chip-dot {
     width: 6px;
     height: 6px;
-    border-radius: 50%;
+    border-radius:50%;
     background: var(--light);
     box-shadow: 0 0 8px var(--light);
 }
@@ -254,7 +254,7 @@ body {
     display: flex;
     gap: 4px;
     padding: 4px;
-    border-radius: 999px;
+    border-radius:999px;
     background: rgba(255, 255, 255, .1);
     border: 1px solid var(--stroke);
 }
@@ -263,7 +263,7 @@ body {
     flex: 1;
     text-align: center;
     padding: 9px 6px;
-    border-radius: 999px;
+    border-radius:999px;
     font-size: var(--fs-sm);
     font-weight: 600;
     color: var(--text-2);
@@ -343,7 +343,7 @@ body {
 .darb-meter {
     height: 4px;
     margin-top: 14px;
-    border-radius: 999px;
+    border-radius:999px;
     background: rgba(255, 255, 255, .16);
     overflow: hidden;
 }
@@ -351,7 +351,7 @@ body {
 .darb-meter i {
     display: block;
     height: 100%;
-    border-radius: 999px;
+    border-radius:999px;
     background: linear-gradient(90deg, var(--light), var(--light-2));
     transition: width .6s var(--ease);
 }
@@ -379,7 +379,7 @@ body {
     content: '';
     width: 9px;
     height: 9px;
-    border-radius: 50%;
+    border-radius:50%;
     background: rgba(14, 22, 48, .6);
     border: 1px solid var(--stroke-2);
 }
@@ -410,7 +410,7 @@ body {
     display: inline-flex;
     align-items: center;
     padding: 5px 11px;
-    border-radius: 999px;
+    border-radius:999px;
     background: var(--accent);
     color: var(--on-accent);
     font-size: var(--fs-label);
@@ -469,7 +469,7 @@ body {
 .darb-daycard-num {
     width: 34px;
     height: 34px;
-    border-radius: var(--r-8);
+    border-radius:var(--r-8);
     display: grid;
     place-items: center;
     font-family: var(--font-display);
@@ -495,7 +495,7 @@ body {
     background: rgba(255, 255, 255, .1);
     border: 1px solid var(--stroke);
     padding: 3px 9px;
-    border-radius: 999px;
+    border-radius:999px;
     flex: 0 0 auto;
     font-variant-numeric: tabular-nums;
 }
@@ -511,7 +511,7 @@ body {
 
 .darb-line { display: flex; align-items: center; gap: 7px; font-size: var(--fs-label); color: var(--text-2); }
 
-.darb-line-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--stroke-2); flex: 0 0 auto; }
+.darb-line-dot { width: 6px; height: 6px; border-radius:50%; background: var(--stroke-2); flex: 0 0 auto; }
 /* المحطات التلاتة بيفرقوا بالدرجة مش باللون */
 .darb-line.is-s1 .darb-line-dot { background: var(--light-2); }
 .darb-line.is-s2 .darb-line-dot { background: var(--light); }
@@ -528,7 +528,7 @@ body {
 .darb-treasure-label {
     display: inline-flex;
     padding: 4px 10px;
-    border-radius: 999px;
+    border-radius:999px;
     border: 1px solid var(--stroke);
     color: var(--text-2);
     font-size: var(--fs-label);
@@ -542,7 +542,7 @@ body {
     display: flex;
     gap: 4px;
     padding: 4px;
-    border-radius: 999px;
+    border-radius:999px;
     background: rgba(255, 255, 255, .1);
     border: 1px solid var(--stroke);
 }
@@ -556,7 +556,7 @@ body {
     background: transparent;
     border: 0;
     padding: 9px 8px;
-    border-radius: 999px;
+    border-radius:999px;
     cursor: pointer;
     transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
 }
@@ -582,7 +582,7 @@ body {
     font-weight: 700;
     color: var(--text-3);
     padding: 3px 9px;
-    border-radius: 999px;
+    border-radius:999px;
     border: 1px solid var(--stroke);
     flex: 0 0 auto;
 }
@@ -607,7 +607,7 @@ body {
     align-items: center;
     gap: 6px;
     padding: 7px 12px;
-    border-radius: var(--r-8);
+    border-radius:var(--r-8);
     border: 1px solid rgba(255, 255, 255, .22);
     background: var(--accent);
     color: var(--on-accent);
@@ -666,7 +666,7 @@ body {
 .darb-pill {
     display: inline-flex;
     padding: 4px 10px;
-    border-radius: 999px;
+    border-radius:999px;
     border: 1px solid var(--stroke);
     color: var(--text-2);
     font-size: var(--fs-label);
@@ -679,7 +679,7 @@ body {
 .darb-key {
     margin: 12px 0 0;
     padding: 12px;
-    border-radius: var(--r-8);
+    border-radius:var(--r-8);
     background: rgba(255, 255, 255, .1);
     border: 1px solid var(--stroke);
     font-size: var(--fs-sm);
@@ -738,7 +738,7 @@ body {
     align-items: center;
     gap: 11px;
     padding: 12px 13px;
-    border-radius: var(--r-8);
+    border-radius:var(--r-8);
     border: 1px solid var(--stroke);
     background: rgba(255, 255, 255, .06);
     font-family: var(--font-text);
@@ -763,7 +763,7 @@ body {
 .darb-radio {
     width: 18px;
     height: 18px;
-    border-radius: 50%;
+    border-radius:50%;
     border: 1px solid var(--stroke-2);
     display: grid;
     place-items: center;
@@ -782,7 +782,7 @@ body {
     align-items: center;
     gap: 10px;
     padding: 11px 12px;
-    border-radius: var(--r-8);
+    border-radius:var(--r-8);
     border: 1px solid var(--stroke);
     background: rgba(255, 255, 255, .06);
     font-size: var(--fs-sm);
@@ -812,7 +812,7 @@ body {
     display: grid;
     place-items: center;
     border: 1px solid var(--stroke);
-    border-radius: 4px;
+    border-radius:var(--r-8);
     background: rgba(255, 255, 255, .08);
     color: var(--text-2);
     font-size: 8px;
@@ -828,7 +828,7 @@ body {
     display: grid;
     place-items: center;
     min-height: 58px;
-    border-radius: var(--r-8);
+    border-radius:var(--r-8);
     border: 1px solid var(--stroke);
     background: rgba(255, 255, 255, .08);
     font-family: var(--font-display);
@@ -845,7 +845,7 @@ body {
 
 .darb-numkey {
     padding: 13px 0;
-    border-radius: var(--r-8);
+    border-radius:var(--r-8);
     border: 1px solid var(--stroke);
     background: rgba(255, 255, 255, .08);
     color: var(--text);
@@ -875,7 +875,7 @@ body {
     justify-content: center;
     gap: 8px;
     padding: 13px 20px;
-    border-radius: var(--r-8);
+    border-radius:var(--r-8);
     font-family: var(--font-text);
     font-size: var(--fs-sm);
     font-weight: 700;
@@ -909,7 +909,7 @@ body {
 .darb-submit {
     width: 100%;
     padding: 15px 20px;
-    border-radius: var(--r-8);
+    border-radius:var(--r-8);
     border: 1px solid rgba(255, 255, 255, .24);
     background: var(--light);
     color: #1A1408;
@@ -954,7 +954,7 @@ body {
 .darb-mark {
     width: 52px;
     height: 52px;
-    border-radius: var(--r-14);
+    border-radius:var(--r-14);
     display: grid;
     place-items: center;
     color: var(--light);
@@ -1008,7 +1008,7 @@ body {
 
 .darb-field input {
     padding: 13px 14px;
-    border-radius: var(--r-8);
+    border-radius:var(--r-8);
     border: 1px solid var(--stroke);
     background: rgba(255, 255, 255, .08);
     color: var(--text);
@@ -1047,7 +1047,7 @@ body {
 .darb-entry-reset {
     margin-top: 10px;
     padding: 8px 12px;
-    border-radius: var(--r-8);
+    border-radius:var(--r-8);
     border: 1px solid var(--stroke);
     background: rgba(255, 255, 255, .08);
     color: var(--text-2);
@@ -1059,7 +1059,7 @@ body {
 
 .darb-user { margin: 4px 0 0; text-align: center; font-size: var(--fs-label); color: var(--text-3);
   display: flex; align-items: center; justify-content: center; gap: 7px; flex-wrap: wrap; }
-.darb-user-pic { width: 22px; height: 22px; border-radius: 50%; object-fit: cover;
+.darb-user-pic { width: 22px; height: 22px; border-radius:50%; object-fit: cover;
   border: 1px solid rgba(245,232,208,.32); }
 
 /* ===================== حركة أقل ===================== */
@@ -1082,7 +1082,7 @@ body {
         max-width: 560px;
         margin-block: 28px;
         padding: 22px 22px 40px;
-        border-radius: var(--r-20);
+        border-radius:var(--r-20);
         border: 1px solid rgba(255, 255, 255, .2);
         background: linear-gradient(180deg, #16223A, #121B2E);
         box-shadow: inset 0 1px 0 rgba(240, 217, 168, .18), 0 34px 70px rgba(3, 6, 12, .55);
@@ -1119,7 +1119,7 @@ body {
   background:linear-gradient(180deg,rgba(247,208,143,.65),rgba(247,208,143,.18) 55%,transparent)}
 .cin-node{position:relative;display:block;margin:0 0 12px;text-decoration:none;color:inherit}
 .cin-node:before{content:"";position:absolute;right:-23px;top:24px;bottom:24px;width:1px;background:transparent}
-.cin-card{position:relative;padding:18px 16px;border-radius:14px;overflow:hidden;background:var(--cin-card);
+.cin-card{position:relative;padding:18px 16px;border-radius:var(--r-btn);overflow:hidden;background:var(--cin-card);
   border:1px solid var(--cin-stroke);box-shadow:inset 0 1px 0 rgba(247,208,143,.26), 0 14px 30px rgba(10,14,24,.34);
   backdrop-filter:blur(16px) saturate(112%)}
 .cin-ghost{position:absolute;left:10px;bottom:4px;font-family:var(--display);font-size:40px;font-weight:700;
@@ -1139,7 +1139,7 @@ body {
 .cin-link p{margin:0 0 10px;font-size:12.5px;line-height:1.8;color:#CFC9BE}
 .cin-link p:last-child{margin-bottom:0}
 .cin-link p{margin:9px 0 0;font-size:14.5px;line-height:1.95;color:#D3CDC2}
-.cin-pals{margin:20px 0 0;padding:16px;border-radius:16px;background:rgba(255,255,255,.055);
+.cin-pals{margin:20px 0 0;padding:16px;border-radius:var(--r-14);background:rgba(255,255,255,.055);
   border:1px solid var(--cin-stroke);box-shadow:inset 0 1px 0 rgba(247,208,143,.20)}
 .cin-pals .ph{margin:0 0 10px;font-size:12px;font-weight:700;color:#B7BA8C}
 .cin-pals .pr{display:flex;align-items:center;gap:10px;font-size:14px;color:#D3CDC2}
@@ -1157,7 +1157,7 @@ body {
 .cin-pals .ptxt b{color:#FBF7EE;font-weight:700}
 .cin-pals .pbtn{display:inline-block;margin-top:10px;font-size:13.5px;font-weight:700;color:var(--cin-light);text-decoration:none}
 .cin-cta{display:block;width:100%;margin:26px 0 0;background:#A64853;color:#FFF7F7;border:1px solid rgba(255,255,255,.18);
-  border-radius:8px;padding:15px;font-family:var(--body);font-size:15px;font-weight:700;text-align:center;text-decoration:none;
+  border-radius:var(--r-8);padding:15px;font-family:var(--body);font-size:15px;font-weight:700;text-align:center;text-decoration:none;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 12px 26px rgba(166,72,83,.30)}
 .cin-foot{margin:16px 0 0;text-align:center;font-size:12px;color:#B9B4AA}
 .cin-org{margin:26px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.07);
@@ -1165,19 +1165,19 @@ body {
 /* station */
 .cin-crumb{display:flex;gap:8px;align-items:center;font-size:12.5px;color:#B9B4AA;margin:16px 0 0}
 .cin-crumb a{color:#CFC9BE;text-decoration:none}
-.cin-shero{margin:20px 0 0;padding:22px 0 18px;border-radius:20px;overflow:hidden;
+.cin-shero{margin:20px 0 0;padding:22px 0 18px;border-radius:var(--r-14);overflow:hidden;
   background:radial-gradient(90% 120% at 50% -30%, rgba(247,208,143,.22), transparent 65%)}
 .cin-shero .k{margin:0;font-size:12.5px;font-weight:600;color:var(--cin-light)}
 .cin-shero .row2{display:flex;align-items:center;gap:12px;margin-top:6px}
 .cin-shero h2{font-family:var(--display);font-size:33px;line-height:1.16;margin:0;font-weight:700;color:#FBF7EE;
   text-shadow:0 0 44px rgba(247,208,143,.22)}
-.cin-sw{display:flex;gap:6px;padding:5px;border-radius:14px;background:rgba(20,26,38,.55);
+.cin-sw{display:flex;gap:6px;padding:5px;border-radius:var(--r-btn);background:rgba(20,26,38,.55);
   border:1px solid rgba(255,255,255,.12);margin:8px 0 0}
-.cin-sw button{flex:1;padding:10px 3px;border:0;border-radius:10px;background:none;cursor:pointer;
+.cin-sw button{flex:1;padding:10px 3px;border:0;border-radius:var(--r-8);background:none;cursor:pointer;
   font-family:var(--body);font-size:10.5px;font-weight:700;color:#B9B4AA;line-height:1.35}
 .cin-sw button.is-on{color:#FBF7EE;background:linear-gradient(180deg,rgba(247,208,143,.24),rgba(247,208,143,.10));
   box-shadow:inset 0 1px 0 rgba(255,220,168,.45), 0 0 20px rgba(247,208,143,.14)}
-.cin-panel{margin:14px 0 0;padding:24px 20px;border-radius:20px;position:relative;overflow:hidden;background:var(--cin-card);
+.cin-panel{margin:14px 0 0;padding:24px 20px;border-radius:var(--r-14);position:relative;overflow:hidden;background:var(--cin-card);
   border:1px solid var(--cin-stroke);box-shadow:inset 0 1px 0 rgba(247,208,143,.24), 0 16px 34px rgba(10,14,24,.30);
   backdrop-filter:blur(16px) saturate(112%)}
 .cin-panel:before{content:"";position:absolute;top:0;right:0;left:0;height:1px;
@@ -1191,7 +1191,7 @@ body {
 .cin-verse p{margin:0 0 12px; font-family:var(--font-verse); font-size:22px; line-height:1.95; color:#F7F1E6}
 .cin-verse .vn{display:inline-block; font-family:var(--font-text); font-size:10.5px; font-weight:700;
   color:var(--cin-light); vertical-align:middle; margin-inline-end:6px; min-width:14px}
-.cin-book{display:block;width:100%;margin:16px 0 0;border-radius:10px;padding:14px;text-align:center;text-decoration:none;
+.cin-book{display:block;width:100%;margin:16px 0 0;border-radius:var(--r-8);padding:14px;text-align:center;text-decoration:none;
   font-family:var(--body);font-size:15px;font-weight:700;color:#241B0C;
   background:linear-gradient(180deg,var(--cin-light-2),var(--cin-light));border:1px solid rgba(255,255,255,.4);
   box-shadow:0 10px 26px rgba(247,208,143,.24)}
@@ -1200,12 +1200,12 @@ body {
 .cin-olist li:before{content:counter(pt);position:absolute;right:0;top:0;font-family:var(--display);font-size:12px;color:var(--cin-light)}
 .cin-sec{margin:26px 0 0}
 .cin-sec h3{margin:0 0 10px;font-family:var(--display);font-size:16px;font-weight:700;color:#FBF7EE}
-.cin-q{display:block;padding:14px 16px;margin:0 0 8px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.cin-q{display:block;padding:14px 16px;margin:0 0 8px;border-radius:var(--r-btn);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
 .cin-q .top2{display:flex;align-items:baseline;gap:10px}
 .cin-q .qn{font-family:var(--display);font-size:12px;color:var(--cin-light)}
 .cin-q .qt{flex:1;font-size:15px;color:#FBF7EE}
 .cin-q .qs{font-size:11px;color:#B9B4AA}
-.cin-pts{margin:0;padding:18px;border-radius:14px;border:1px dashed rgba(247,208,143,.34);background:rgba(247,208,143,.06);
+.cin-pts{margin:0;padding:18px;border-radius:var(--r-btn);border:1px dashed rgba(247,208,143,.34);background:rgba(247,208,143,.06);
   display:flex;align-items:center;gap:12px}
 .cin-pts b{font-family:var(--display);font-size:24px;color:var(--cin-light-2);line-height:1}
 .cin-pts span{font-size:13.5px;color:#D3CDC2}
@@ -1233,7 +1233,7 @@ body {
 .wk-brand b{display:block;font-family:var(--font-verse);font-size:21px;line-height:1.25;
   background:linear-gradient(180deg,#FFEAC4,#E5B76C);-webkit-background-clip:text;background-clip:text;color:transparent}
 .wk-brand em{display:block;font-size:10px;font-weight:400;color:#ADB6C6;font-style:normal;margin-top:1px}
-.wk{margin:14px 0 0;border-radius:14px;background:rgba(34,43,63,.58);border:1px solid rgba(255,255,255,.12);
+.wk{margin:14px 0 0;border-radius:var(--r-btn);background:rgba(34,43,63,.58);border:1px solid rgba(255,255,255,.12);
   overflow:hidden}
 .wk.is-current{border-color:rgba(245,201,123,.35);box-shadow:inset 0 1px 0 rgba(245,201,123,.28),0 12px 28px rgba(8,12,20,.35)}
 .wk-head{display:flex;align-items:center;gap:11px;padding:0 14px;height:58px;cursor:pointer;list-style:none}
@@ -1246,8 +1246,8 @@ body {
 .wk-state.is-done{background:rgba(178,78,90,.30);border-color:rgba(206,104,116,.62);color:#F6C6CA}
 .wk-days{padding:0 10px 10px}
 .wk-day{display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit;height:56px;padding:0 12px;
-  border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);margin:6px 0 0}
-.wk-dn{flex:0 0 auto;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;
+  border-radius:var(--r-8);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);margin:6px 0 0}
+.wk-dn{flex:0 0 auto;width:24px;height:24px;border-radius:var(--r-8);display:grid;place-items:center;
   font-size:11px;font-weight:700;color:#241B0C;background:linear-gradient(180deg,#FFDFA2,#F2C173)}
 .wk-dt{flex:1;min-width:0;display:flex;align-items:baseline;gap:7px}
 .wk-dt b{display:inline;font-size:13px;font-weight:600}
@@ -1277,7 +1277,7 @@ body {
 .darb-hero h1{color:#FBF7EE}
 .darb-q, .darb-order li, .darb-num-display{
   background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03) 58%),#1B2233;
-  border:1px solid rgba(255,255,255,.12); border-radius:14px;
+  border:1px solid rgba(255,255,255,.12); border-radius:var(--r-btn);
 }
 
 .darb-app > .wk-top, .darb-app > .darb-top, .darb-app > .darb-tabs{position:relative; z-index:50}
@@ -1296,25 +1296,25 @@ body {
 .wk-day .wk-st{margin-inline-start:auto}
 .wk:not(.is-current) .wk-head{min-height:58px}
 
-.cin-done{display:block;width:100%;margin:22px 0 6px;padding:14px;border-radius:12px;cursor:pointer;
+.cin-done{display:block;width:100%;margin:22px 0 6px;padding:14px;border-radius:var(--r-btn);cursor:pointer;
   font-family:inherit;font-size:14px;font-weight:700;letter-spacing:0;
   background:linear-gradient(180deg,#F7D79B,#E5B76C);color:#1B2233;border:1px solid rgba(245,201,123,.7)}
 .cin-done.is-done{background:rgba(245,201,123,.10);color:var(--cin-light);border:1px solid rgba(245,201,123,.45)}
 
 .wk-bars{display:flex;gap:3px;flex:0 0 auto}
-.wk-bars i{display:block;width:9px;height:4px;border-radius:2px;background:rgba(255,255,255,.16)}
+.wk-bars i{display:block;width:9px;height:4px;border-radius:var(--r-8);background:rgba(255,255,255,.16)}
 .wk-bars i.on{background:linear-gradient(90deg,#F7D79B,#E5B76C)}
 
 .cin-slogan{margin:10px 2px 2px;font-family:var(--font-text);font-size:12.5px;font-weight:400;
   color:#B9C1CF;text-align:center;letter-spacing:0}
 
 .cin-stat{display:flex;gap:8px;margin:14px 0 0}
-.cin-stat > div{flex:1;padding:12px 10px;border-radius:12px;background:rgba(34,43,63,.62);
+.cin-stat > div{flex:1;padding:12px 10px;border-radius:var(--r-btn);background:rgba(34,43,63,.62);
   border:1px solid rgba(255,255,255,.12);text-align:center}
 .cin-stat b{display:block;font-family:var(--display);font-size:20px;color:var(--cin-light-2);line-height:1.1}
 .cin-stat span{display:block;font-size:10px;color:#AAB4C4;margin-top:3px;line-height:1.5}
 .cin-marks{display:flex;flex-direction:column;gap:8px}
-.cin-mark{display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;
+.cin-mark{display:flex;align-items:center;gap:10px;padding:12px;border-radius:var(--r-btn);
   background:rgba(34,43,63,.55);border:1px solid rgba(255,255,255,.10)}
 .cin-mark.is-done{border-color:rgba(245,201,123,.45);background:rgba(245,201,123,.08)}
 .cin-mark-i{flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
@@ -1322,13 +1322,13 @@ body {
 .cin-mark.is-done .cin-mark-i{color:#1B2233;background:linear-gradient(180deg,#F7D79B,#E5B76C);border-color:transparent}
 .cin-mark-t b{display:block;font-size:12.5px;font-weight:600;color:#F5F1E8}
 .cin-mark-t em{display:block;font-size:10px;font-style:normal;color:#AAB4C4;margin-top:2px}
-.cin-cert{margin:18px 0 0;padding:22px 18px;border-radius:16px;text-align:center;
+.cin-cert{margin:18px 0 0;padding:22px 18px;border-radius:var(--r-14);text-align:center;
   background:rgba(34,43,63,.72);border:1px solid rgba(245,201,123,.45)}
 .cin-cert-top{font-size:10.5px;color:#CBB89A}
 .cin-cert-name{font-family:var(--font-verse);font-size:26px;color:var(--cin-light-2);margin:10px 0}
 .cin-cert-body{font-size:12.5px;color:#EFE7D8;line-height:1.9}
 .cin-cert-date{font-size:11px;color:#AAB4C4;margin-top:10px}
-.cin-cert-btn{margin-top:14px;padding:12px 22px;border-radius:11px;border:1px solid rgba(245,201,123,.6);
+.cin-cert-btn{margin-top:14px;padding:12px 22px;border-radius:var(--r-8);border:1px solid rgba(245,201,123,.6);
   background:linear-gradient(180deg,#F7D79B,#E5B76C);color:#1B2233;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer}
 @media print{.wk-top,.cin-cta,.cin-org,.cin-cert-btn{display:none}}
 
@@ -1339,7 +1339,7 @@ body {
 
 /* ===== إنشاء الحساب ===== */
 .darb-photo{display:flex;gap:12px;align-items:flex-start}
-.darb-photo-box{flex:0 0 auto;width:72px;height:72px;border-radius:14px;overflow:hidden;
+.darb-photo-box{flex:0 0 auto;width:72px;height:72px;border-radius:var(--r-btn);overflow:hidden;
   display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);
   font-size:9.5px;color:#8E99AB;text-align:center}
 .darb-photo-box img{width:100%;height:100%;object-fit:cover}
@@ -1351,28 +1351,28 @@ body {
   border:2px solid transparent;background:none}
 .darb-avatar img{width:100%;height:100%;display:block}
 .darb-avatar.is-picked{border-color:#F7D08F}
-.darb-field select{width:100%;padding:12px;border-radius:10px;background:rgba(255,255,255,.06);
+.darb-field select{width:100%;padding:12px;border-radius:var(--r-8);background:rgba(255,255,255,.06);
   border:1px solid rgba(255,255,255,.16);color:#F3EBDC;font-family:inherit;font-size:13px}
 .darb-field-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .darb-linkbtn.is-tiny{font-size:10px;color:#E5B76C}
 .darb-note.is-warn{color:#F3D9A8;background:rgba(245,201,123,.10);border:1px solid rgba(245,201,123,.32);
-  padding:9px 11px;border-radius:10px;font-size:11.5px;line-height:1.8}
+  padding:9px 11px;border-radius:var(--r-8);font-size:11.5px;line-height:1.8}
 
 /* ===== الهوم بعد الدخول: أسبوع واحد ===== */
-.cin-week-head{display:flex;align-items:center;gap:12px;margin:16px 0 0;padding:14px 16px;border-radius:16px;
+.cin-week-head{display:flex;align-items:center;gap:12px;margin:16px 0 0;padding:14px 16px;border-radius:var(--r-14);
   background:rgba(34,43,63,.62);border:1px solid rgba(245,201,123,.35)}
 .cin-week-num{font-family:var(--display);font-size:34px;line-height:1;color:var(--cin-light-2)}
 .cin-week-meta b{display:block;font-size:14px;font-weight:600;color:#F5F1E8}
 .cin-week-meta em{display:block;font-size:11.5px;font-style:normal;color:#B7C0CF;margin-top:3px}
-.cin-week-bar{margin:12px 0 0;padding:14px 16px;border-radius:16px;background:rgba(34,43,63,.55);
+.cin-week-bar{margin:12px 0 0;padding:14px 16px;border-radius:var(--r-14);background:rgba(34,43,63,.55);
   border:1px solid rgba(255,255,255,.12)}
 .cin-week-bar-top{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:#B7C0CF}
 .cin-week-bar-top b{color:var(--cin-light-2);font-size:13px}
-.cin-bar{height:6px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:9px;overflow:hidden}
-.cin-bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#F7D79B,#E5B76C)}
+.cin-bar{height:6px;border-radius:var(--r-8);background:rgba(255,255,255,.12);margin-top:9px;overflow:hidden}
+.cin-bar i{display:block;height:100%;border-radius:var(--r-8);background:linear-gradient(90deg,#F7D79B,#E5B76C)}
 .cin-week-bar-note{margin:7px 0 0;font-size:10px;color:#9EA8B9}
 .cin-days{display:flex;flex-direction:column;gap:8px;margin:14px 0 0}
-.cin-dayrow{display:flex;align-items:center;gap:9px;padding:11px 12px;border-radius:14px;
+.cin-dayrow{display:flex;align-items:center;gap:9px;padding:11px 12px;border-radius:var(--r-btn);
   background:rgba(34,43,63,.55);border:1px solid rgba(255,255,255,.10)}
 .cin-dayrow.is-done{border-color:rgba(245,232,208,.34)}
 .cin-dayrow.is-late{border-color:rgba(166,72,83,.42)}
@@ -1388,7 +1388,7 @@ body {
   text-decoration:none;border-bottom:1px solid rgba(240,162,171,.45);padding-bottom:1px}
 .cin-dayrow-state.is-link.is-done{color:#F3E7CE;font-weight:600;border-bottom-color:rgba(245,232,208,.30)}
 .cin-dayrow-state.is-soon{color:#AEB8C8}
-.cin-dayrow-btn{flex:0 0 auto;padding:10px 12px;border-radius:11px;text-decoration:none;
+.cin-dayrow-btn{flex:0 0 auto;padding:10px 12px;border-radius:var(--r-8);text-decoration:none;
   font-size:10.5px;font-weight:700;color:#1B2233;
   background:linear-gradient(180deg,#FBF0D8,#EBD3A2);border:1px solid rgba(245,201,123,.7)}
 .cin-cta.is-quiet{background:transparent;color:#D9DCE4;border:1px solid rgba(255,255,255,.18);margin-top:8px}
@@ -1399,7 +1399,7 @@ body {
 
 /* واقف فين من التلات محطات */
 .cin-steps{display:flex;gap:8px;margin:14px 0 0}
-.cin-step{flex:1;display:flex;align-items:center;gap:7px;padding:9px 10px;border-radius:12px;
+.cin-step{flex:1;display:flex;align-items:center;gap:7px;padding:9px 10px;border-radius:var(--r-btn);
   background:rgba(34,43,63,.55);border:1px solid rgba(255,255,255,.10)}
 .cin-step b{flex:0 0 auto;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;
   font-size:11px;font-weight:700;color:#C9D0DC;border:1px solid rgba(255,255,255,.22)}
@@ -1417,13 +1417,13 @@ body {
 .cin-foot-brand{display:flex;align-items:center;justify-content:center;gap:8px;margin:22px 0 0;
   padding-top:16px;border-top:1px solid rgba(255,255,255,.08);font-size:10.5px;color:#9AA4B4}
 .cin-foot-brand img{width:26px;height:26px;border-radius:50%;opacity:.92}
-.cin-ach{display:block;margin:14px 0 0;padding:13px 15px;border-radius:14px;text-decoration:none;
+.cin-ach{display:block;margin:14px 0 0;padding:13px 15px;border-radius:var(--r-btn);text-decoration:none;
   background:rgba(34,43,63,.55);border:1px solid rgba(255,255,255,.10)}
 .cin-ach-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .cin-ach-top b{font-size:12.5px;color:#F5F1E8;font-weight:600}
 .cin-ach-top em{font-style:normal;font-size:10.5px;color:#AEB8C8}
-.cin-ach-bar{display:block;height:5px;margin-top:9px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden}
-.cin-ach-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#F5C97B,#E5B76C)}
+.cin-ach-bar{display:block;height:5px;margin-top:9px;border-radius:999px;background:rgba(255,255,255,.10);overflow:hidden}
+.cin-ach-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#F5C97B,#E5B76C)}
 .darb-gate-logo{display:grid;place-items:center;margin:0 auto 10px}
 .darb-gate-logo img{width:88px;height:88px;border-radius:50%;
   filter:drop-shadow(0 8px 18px rgba(0,0,0,.42))}
@@ -1447,7 +1447,7 @@ body {
 
 /* شاشة الدخول على إحساس المرجع: صورة كاملة العرض وسايحة على الفورم */
 .darb-gate.is-photo{position:relative;display:block;padding:0;margin:-18px -16px 0;height:52vh;min-height:330px;
-  max-height:430px;overflow:hidden;border-radius:0 0 26px 26px;
+  max-height:430px;overflow:hidden;border-radius:0 0 var(--r-20) var(--r-20);
   -webkit-mask-image:none;mask-image:none}
 .darb-gate-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .darb-gate-scrim{position:absolute;inset:0;
@@ -1459,7 +1459,7 @@ body {
   text-shadow:0 4px 24px rgba(0,0,0,.75)}
 .darb-gate-top .darb-gate-sub{margin-top:6px;font-size:12.5px;color:#F1E7D6;text-shadow:0 2px 14px rgba(0,0,0,.8)}
 .darb-gate-org{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:11.5px;color:#EFE3CB;
-  padding:5px 11px;border-radius:99px;background:rgba(12,16,27,.42);border:1px solid rgba(245,201,123,.28);
+  padding:5px 11px;border-radius:999px;background:rgba(12,16,27,.42);border:1px solid rgba(245,201,123,.28);
   backdrop-filter:blur(6px)}
 .darb-gate-org img{width:22px;height:22px;border-radius:50%}
 .darb-gate-verse{margin:6px 0 2px;text-align:center;font-family:var(--font-verse);font-size:17px;
@@ -1528,11 +1528,11 @@ body {
 .cin-card .cin-name{font-family:'Noto Kufi Arabic',sans-serif;font-size:20px;line-height:1.4;font-weight:600;color:var(--text-hi)}
 
 /* الأزرار */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 20px;border-radius:14px;
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 20px;border-radius:var(--r-btn);
   font-family:'Noto Kufi Arabic',sans-serif;font-size:17px;font-weight:700;text-decoration:none;cursor:pointer;
   transition:transform var(--dur-tap) ease,filter var(--dur-state) ease,background var(--dur-state) ease,color var(--dur-state) ease}
-.btn--md{height:44px;font-size:15px;border-radius:12px;padding:0 16px}
-.btn--sm{height:36px;font-size:13.5px;border-radius:10px;padding:0 13px}
+.btn--md{height:44px;font-size:15px;border-radius:var(--r-btn);padding:0 16px}
+.btn--sm{height:36px;font-size:13.5px;border-radius:var(--r-8);padding:0 13px}
 .btn--primary{background:linear-gradient(180deg,var(--gold-100),var(--gold-500));color:var(--brown);
   border:1px solid rgba(168,127,62,.55);box-shadow:0 8px 20px rgba(0,0,0,.28)}
 .btn--primary:active{transform:translateY(1px);filter:brightness(.94)}
@@ -1562,7 +1562,7 @@ body {
 }
 
 /* بطاقة زجاجية بعدّاد للمحطة الحالية */
-.cin-now{display:flex;align-items:center;gap:12px;margin:16px 0 0;padding:16px;border-radius:20px;
+.cin-now{display:flex;align-items:center;gap:12px;margin:16px 0 0;padding:16px;border-radius:var(--r-14);
   background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 62%),rgba(31,41,66,.66);
   border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(16px) saturate(112%);
   box-shadow:inset 0 1px 0 rgba(247,208,143,.22),0 14px 30px rgba(8,11,18,.42);text-decoration:none}
@@ -1592,7 +1592,7 @@ body {
 .cin-step.is-now em{color:var(--gold-100);font-weight:600}
 
 /* لوحة الآية بختم شمع */
-.cin-seal-panel{position:relative;margin:22px 0 0;padding:26px 20px 22px;border-radius:20px;text-align:center;
+.cin-seal-panel{position:relative;margin:22px 0 0;padding:26px 20px 22px;border-radius:var(--r-14);text-align:center;
   background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0) 60%),rgba(24,32,52,.62);
   border:1px solid rgba(255,255,255,.12)}
 .cin-seal{position:absolute;top:-15px;inset-inline-start:50%;transform:translateX(50%);
@@ -1604,3 +1604,82 @@ body {
 .cin-dayrow .btn--sm{padding:0 12px;font-size:12.5px}
 /* one brand per screen: the cinematic header owns it */
 .darb-app.is-cine .darb-top{display:none}
+
+
+/* ============================================================
+   دفعة إصلاحات فريق التقييم — طبقة نهائية فوق كل حاجة
+   ============================================================ */
+:root{
+  --r-btn:12px;
+  --accent:var(--gold-500);
+  --accent-2:var(--gold-600);
+  --on-accent:var(--brown);
+  --font-text:'IBM Plex Sans Arabic','Noto Kufi Arabic',system-ui,sans-serif;
+  --body:'IBM Plex Sans Arabic','Noto Kufi Arabic',system-ui,sans-serif;
+  --display:'Noto Kufi Arabic',sans-serif;
+  --ease:cubic-bezier(.2,.75,.2,1);
+  --verse-size:20px;
+}
+@media (min-width:520px){:root{--verse-size:24px}}
+
+/* ١ — الزرار الأساسي دهبي، مش نبيتي */
+.darb-btn,.darb-submit,.cin-cta,.btn{
+  border-radius:var(--r-btn);height:52px;min-height:52px;padding:0 20px;
+  font-family:'IBM Plex Sans Arabic',sans-serif;font-size:17px;font-weight:700;
+  transition:transform var(--dur-tap) var(--ease),background var(--dur-state) var(--ease),
+             color var(--dur-state) var(--ease),border-color var(--dur-state) var(--ease);
+}
+.darb-btn.is-primary,.darb-submit,.darb-submit.is-brick,.cin-cta{
+  background:var(--gold-500);color:var(--brown);border:1px solid transparent;
+  box-shadow:0 8px 20px rgba(233,196,106,.16), inset 0 1px 0 rgba(255,255,255,.34);
+}
+.darb-btn.is-primary:hover,.darb-submit:hover,.darb-submit.is-brick:hover,.cin-cta:hover{background:var(--gold-400);color:var(--brown)}
+.darb-btn.is-primary:active,.darb-submit:active,.cin-cta:active{background:var(--gold-600);transform:translateY(1px)}
+.darb-btn.is-primary:focus-visible,.darb-submit:focus-visible,.cin-cta:focus-visible{outline:2px solid var(--gold-300);outline-offset:2px}
+.cin-cta.is-quiet{background:transparent;color:var(--gold-300);border:1px solid rgba(233,196,106,.42);box-shadow:none;font-size:15px}
+.cin-cta.is-quiet:hover{background:rgba(233,196,106,.10);color:var(--gold-200)}
+.darb-btn.is-small{height:36px;min-height:36px;font-size:13.5px;padding:0 13px;border-radius:var(--r-btn)}
+.darb-submit:disabled{background:rgba(255,255,255,.09);color:var(--text-3);box-shadow:none}
+
+/* ٣ — الآية أميري ٢٠ موبايل / ٢٤ ديسكتوب */
+.darb-gate-verse,.cin-verse p{font-family:'Amiri',serif;font-size:var(--verse-size);line-height:1.95;color:#F7F1E6}
+.darb-gate-verse{color:#F3EBDC}
+
+/* ٤ — الدهبي على «حضرته» بس، بسكريبت المواصفة */
+.darb-gate-word-in{color:inherit;background:none;-webkit-background-clip:border-box;background-clip:border-box}
+.wm-gold,.darb-gate-word .wm-gold{
+  background:linear-gradient(135deg,var(--gold-100) 0%,var(--gold-400) 46%,var(--gold-700) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.darb-brand strong .wm-gold{filter:drop-shadow(0 1px 0 rgba(0,0,0,.35))}
+
+/* ٥ — استخدام توكنات الهوية: gold-400 وnavy-600 بيشتغلوا فعلاً */
+.darb-card,.darb-gate-org,.cin-week-head,.cin-week-bar,.cin-now{
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,0)),var(--navy-600);
+  border-color:rgba(255,255,255,.10);
+}
+.darb-gate-org{border-color:rgba(233,196,106,.30);background:rgba(31,41,66,.55);color:var(--gold-200)}
+.cin-week-bar-note,.cin-ref,.cin-hint,.cin-state,.cin-date,.cin-org,.darb-field>span,.darb-field-note{
+  font-family:'IBM Plex Sans Arabic',sans-serif;font-size:12px;line-height:1.7;
+}
+.cin-crumb,.cin-now em,.cin-week-meta em,.cin-foot,.cin-dayrow-state{font-family:'IBM Plex Sans Arabic',sans-serif}
+.cin-now-count{background:var(--gold-500);color:var(--brown);border-radius:var(--r-8);font-family:'IBM Plex Sans Arabic',sans-serif}
+.darb-chip{background:rgba(233,196,106,.14);border-color:rgba(233,196,106,.34);color:var(--gold-200)}
+.darb-chip-dot{background:var(--gold-400)}
+
+/* ٧ — breathe: ٢.٤ ثانية وopacity بس */
+.darb-app::before{animation:breathe 2.4s var(--ease-enter) infinite}
+@keyframes breathe{0%,100%{opacity:.72}50%{opacity:1}}
+
+/* ٨ — زرار الدخول فوق الطية */
+.darb-gate.is-photo{height:clamp(248px,33vh,300px);min-height:248px;max-height:300px}
+.darb-gate-top{top:18px}
+.darb-gate-top .darb-gate-word{font-size:34px}
+.darb-gate-verse{margin:12px 0 0}
+.darb-card{padding:18px 16px;margin-top:10px}
+.darb-gate-title{margin:6px 0 0;font-size:19px}
+.darb-card .darb-sub{margin-bottom:12px!important}
+
+@media (prefers-reduced-motion:reduce){
+  .darb-app::before{animation:none}
+}

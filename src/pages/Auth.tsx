@@ -142,7 +142,7 @@ export function Auth() {
 
         <p className="darb-gate-verse">«سِرَاجٌ لِرِجْلِي كَلاَمُكَ وَنُورٌ لِسَبِيلِي»<span>مزمور 119: 105</span></p>
 
-        <div className="darb-card">
+        <div className="darb-card is-plain">
             <p className="darb-eyebrow" style={{ textAlign: 'center' }}>مسابقة القراءة</p>
             <h2 className="darb-gate-title">{mode === 'login' ? 'ادخل على حسابك' : 'اعمل حساب جديد'}</h2>
             <p className="darb-sub" style={{ textAlign: 'center', marginBottom: 14 }}>

@@ -1810,7 +1810,7 @@ body {
 @media (min-width:900px){
   .darb-app{max-width:1180px;padding:24px 40px 80px;gap:20px}
   .cin-page{min-height:100vh}
-  .cin-wrap{display:block}
+  .cin-wrap{display:block;max-width:none;width:100%}
   .cin-hero{margin-top:34px}
   .cin-hero h1{font-size:34px}
   .cin-shero,.cin-crumb,.cin-sw,.cin-foot{max-width:920px;margin-inline:auto;width:100%}
@@ -1829,4 +1829,16 @@ body {
   .darb-gate.is-photo{max-width:1180px;margin:-24px auto 0;height:340px}
   .darb-gate-verse,.darb-page>.darb-sub,.darb-page>.darb-eyebrow{max-width:640px;margin-inline:auto}
   .darb-page{max-width:640px;margin-inline:auto}
+}
+
+@media (min-width:900px){
+  .cin-card-top{flex-wrap:nowrap}
+  .cin-name{font-size:20px}
+  .cin-ref{font-size:12px;white-space:nowrap}
+  .cin-card{padding:20px 18px}
+  .cin-hero,.cin-yearrail{text-align:center}
+  .cin-steps{justify-content:center}
+  .cin-hero h1{font-size:34px}
+  .cin-verse p{max-width:72ch;margin-inline:auto}
+  .darb-gate-top{top:34px}
 }

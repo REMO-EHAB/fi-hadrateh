@@ -1422,3 +1422,7 @@ body {
 .cin-ach-top em{font-style:normal;font-size:10.5px;color:#AEB8C8}
 .cin-ach-bar{display:block;height:5px;margin-top:9px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden}
 .cin-ach-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#F5C97B,#E5B76C)}
+.darb-gate-logo{display:grid;place-items:center;margin:0 auto 10px}
+.darb-gate-logo img{width:88px;height:88px;border-radius:50%;
+  filter:drop-shadow(0 8px 18px rgba(0,0,0,.42))}
+.darb-gate-org{margin:8px 0 0;font-size:11.5px;color:#B7C0CF;letter-spacing:0}

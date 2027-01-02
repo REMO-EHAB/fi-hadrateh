@@ -2,7 +2,11 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useS
 import type { Session, User } from '@supabase/supabase-js';
 import { phoneToEmail, supabase, supabaseReady } from './supabase';
 
-export type Profile = { id: string; name: string; phone: string; role: 'student' | 'admin' };
+export type Profile = {
+    id: string; name: string; phone: string; role: 'student' | 'admin';
+    area?: string | null; grade?: string | null;
+    avatar_url?: string | null; avatar_key?: string | null;
+};
 export type SignupExtra = { area?: string; grade?: string; photo?: string | null; avatar?: string | null };
 
 type SessionValue = {
@@ -47,7 +51,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
 
     const loadProfile = useCallback(async (user: User | null) => {
         if (!user) { setProfile(null); return; }
-        const { data } = await supabase.from('profiles').select('id,name,phone,role').eq('id', user.id).maybeSingle();
+        const { data } = await supabase.from('profiles').select('id,name,phone,role,area,grade,avatar_url,avatar_key').eq('id', user.id).maybeSingle();
         setProfile((data as Profile | null) ?? null);
     }, []);
 
@@ -80,7 +84,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
 
     const signUp = useCallback(async (name: string, phone: string, password: string, extra?: SignupExtra) => {
         const email = phoneToEmail(phone);
-        const { error } = await supabase.auth.signUp({
+        const { data, error } = await supabase.auth.signUp({
             email,
             password,
             options: {
@@ -89,12 +93,27 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
                     phone: phone.trim(),
                     area: extra?.area?.trim() ?? '',
                     grade: extra?.grade ?? '',
-                    photo: extra?.photo ?? null,
-                    avatar: extra?.avatar ?? null,
+                    avatar_key: extra?.avatar ?? '',
                 },
             },
         });
         if (error) throw new Error(translate(error.message));
+
+        // الصورة بترفع كملف في التخزين بعد ما الحساب يتعمل، وبعدها بتتحفظ في البروفايل
+        const user = data.user;
+        if (!user || !extra?.photo) return;
+        try {
+            const blob = await (await fetch(extra.photo)).blob();
+            const path = `${user.id}/photo.jpg`;
+            const up = await supabase.storage.from('avatars').upload(path, blob, {
+                upsert: true, contentType: 'image/jpeg', cacheControl: '31536000',
+            });
+            if (up.error) return;
+            const { data: pub } = supabase.storage.from('avatars').getPublicUrl(path);
+            await supabase.from('profiles').update({ avatar_url: pub.publicUrl }).eq('id', user.id);
+        } catch {
+            // لو الرفع فشل، الحساب بيفضل تمام والصورة تتضاف بعدين
+        }
     }, []);
 
     const signIn = useCallback(async (phone: string, password: string) => {

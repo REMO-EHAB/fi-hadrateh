@@ -741,6 +741,9 @@ function Shell() {
             <Route path="/admin" element={<Admin />} />
             <Route path="*" element={<Week />} />
         </Routes>
-        {cinematic ? null : <p className="darb-user">داخل باسم {profile?.name ?? '—'} · <button type="button" className="darb-linkbtn" onClick={() => void signOut()}>خروج</button></p>}
+        {cinematic ? null : <p className="darb-user">
+            {profile?.avatar_url ? <img className="darb-user-pic" src={profile.avatar_url} alt="" /> : null}
+            داخل باسم {profile?.name ?? '—'} · <button type="button" className="darb-linkbtn" onClick={() => void signOut()}>خروج</button>
+        </p>}
     </div>;
 }

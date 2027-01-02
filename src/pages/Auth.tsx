@@ -12,14 +12,14 @@ function avatarSvg(color: string, letter: string) {
     return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 }
 
-/* الصورة بتتصغّر قبل الحفظ عشان تتحفظ مع بيانات الحساب من غير ملفات على السيرفر. */
+/* الصورة بتتصغّر قبل الرفع، وبعدين بتتحفظ كملف في تخزين Supabase وتتربط بالبروفايل. */
 function shrink(file: File): Promise<string> {
     return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => {
             const img = new Image();
             img.onload = () => {
-                const size = 180;
+                const size = 720;
                 const canvas = document.createElement('canvas');
                 canvas.width = size;
                 canvas.height = size;
@@ -27,7 +27,7 @@ function shrink(file: File): Promise<string> {
                 if (!ctx) { reject(new Error('مش قادر أجهّز الصورة')); return; }
                 const side = Math.min(img.width, img.height);
                 ctx.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, size, size);
-                resolve(canvas.toDataURL('image/jpeg', 0.72));
+                resolve(canvas.toDataURL('image/jpeg', 0.82));
             };
             img.onerror = () => reject(new Error('الصورة مش واضحة'));
             img.src = String(reader.result);

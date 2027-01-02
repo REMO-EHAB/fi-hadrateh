@@ -4,6 +4,7 @@ import { Link, NavLink, Route, Routes, useLocation, useParams } from 'react-rout
 import { WEEK_DAYS, DAY_DATES, type Day, type Part } from './data/days';
 import { parseRef } from './data/books';
 import { COMMENTS, Comment } from './data/commentary';
+import { STATION_QUIZ } from './data/stationQuiz';
 import { SessionProvider, useSession } from './lib/session';
 import { supabase } from './lib/supabase';
 import { Auth } from './pages/Auth';
@@ -454,9 +455,14 @@ function StationPage() {
 function StationQuiz({ part, dayNumber }: { part: Part; dayNumber: number }) {
     const { user } = useSession();
     const { done, toggle } = useProgress();
-    const set = STATION_QUESTIONS[part.station] ?? STATION_QUESTIONS[1];
-    const mcq = set.mcq;
-    const ord = set.order;
+    const own = STATION_QUIZ[part.id];
+    const fallback = STATION_QUESTIONS[part.station] ?? STATION_QUESTIONS[1];
+    const mcq: Mcq = own
+        ? { id: `${part.id}q1`, type: 'mcq', prompt: own.mcq.prompt, options: own.mcq.options }
+        : fallback.mcq;
+    const ord: Order = own
+        ? { id: `${part.id}q2`, type: 'order', prompt: own.order.prompt, items: own.order.items, start: own.order.start }
+        : fallback.order;
     const [pick, setPick] = useState<number | null>(null);
     const [order, setOrder] = useState<number[]>(ord.start);
     const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');

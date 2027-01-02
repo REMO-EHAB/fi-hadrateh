@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent, ReactElement } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom';
+import { createPortal } from 'react-dom';
 import { WEEK_DAYS, DAY_DATES, type Day, type Part } from './data/days';
 import { parseRef } from './data/books';
 import { COMMENTS, Comment } from './data/commentary';
@@ -614,7 +615,7 @@ function StationQuiz({ part, dayNumber }: { part: Part; dayNumber: number }) {
                     })}
                 </div>
             </div>
-            {reveal ? <div className="q-overlay" role="dialog" aria-modal="true" aria-label="الإجابة الصح">
+            {reveal ? createPortal(<div className="q-overlay" role="dialog" aria-modal="true" aria-label="الإجابة الصح">
                 <div className="q-confetti" aria-hidden="true">
                     {Array.from({ length: 16 }, (_, i) => <i key={i} style={{ ['--i' as string]: i } as React.CSSProperties} />)}
                 </div>
@@ -625,7 +626,7 @@ function StationQuiz({ part, dayNumber }: { part: Part; dayNumber: number }) {
                     <button type="button" className="cin-cta" onClick={() => { setReveal(false); setStep(1); }}>السؤال اللي بعده</button>
                     <button type="button" className="q-modal-close" onClick={() => setReveal(false)}>أشوف الاختيارات</button>
                 </div>
-            </div> : null}
+            </div>, document.body) : null}
             {pick !== null ? <div className="q-next">
                 <p className={`q-verdict${pick === right ? ' is-right' : ''}`}>
                     {pick === right ? 'صح ✓' : 'الإجابة الصح معلّمة بالدهبي'}

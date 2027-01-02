@@ -196,7 +196,7 @@ function Week() {
 function CommentaryBlock({ c }: { c: Comment }) {
     return <div className="darb-comment">
         <span className="darb-pill">التفسير</span>
-        <ol className="darb-say">{c.say.map((line) => <li key={line}>{line}</li>)}</ol>
+        <ol className="darb-say">{(c.say ?? []).map((line) => <li key={line}>{line}</li>)}</ol>
         <blockquote className="darb-key">{c.key.q}<span>{c.key.m}</span></blockquote>
         <div className="darb-two">
             <div><h4>ملخص</h4><p>{c.sum}</p></div>

@@ -191,13 +191,16 @@ function Week() {
                     const isToday = day.date === iso;
                     const state = all ? 'done' : isToday ? 'today' : past ? 'late' : 'soon';
                     const label = all ? 'تم انتهاء اليوم' : isToday ? 'دورك النهارده' : past ? 'الحق اللي فاتك' : 'لسه مفتحش';
+                    const canStart = isToday && !all;
                     return <div key={day.day} className={`cin-dayrow is-${state}`}>
                         <span className="cin-dayrow-date">
                             <b>{day.wd}</b>
                             <em>{DAY_DATES[day.day - 1]}</em>
                         </span>
-                        <span className={`cin-dayrow-state is-${state}`}>{label}</span>
-                        <Link to={`/d/${day.day}`} className="cin-dayrow-btn">ابدأ خلوتك اليومية</Link>
+                        {state === 'late'
+                            ? <Link to={`/d/${day.day}`} className={`cin-dayrow-state is-late is-end is-link`}>{label}</Link>
+                            : <span className={`cin-dayrow-state is-${state}${canStart ? '' : ' is-end'}`}>{label}</span>}
+                        {canStart ? <Link to={`/d/${day.day}`} className="cin-dayrow-btn">ابدأ خلوتك اليومية</Link> : null}
                     </div>;
                 })}
             </div>

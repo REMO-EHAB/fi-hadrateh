@@ -1372,11 +1372,14 @@ body {
 .cin-dayrow-date{flex:0 0 auto;min-width:64px}
 .cin-dayrow-date b{display:block;font-size:12.5px;font-weight:600;color:#F5F1E8}
 .cin-dayrow-date em{display:block;font-size:9.5px;font-style:normal;color:#AAB4C4;margin-top:2px}
-.cin-dayrow-state{flex:1;min-width:0;font-size:10px;text-align:center;line-height:1.5}
+.cin-dayrow-state{flex:1;min-width:0;font-size:11.5px;font-weight:600;text-align:center;line-height:1.5}
+.cin-dayrow-state.is-end{text-align:end}
 .cin-dayrow-state.is-done{color:#F3E7CE}
 .cin-dayrow-state.is-today{color:var(--cin-light)}
-.cin-dayrow-state.is-late{color:#E4939C}
-.cin-dayrow-state.is-soon{color:#98A3B5}
+.cin-dayrow-state.is-late{color:#F0A2AB}
+.cin-dayrow-state.is-link{font-size:12px;font-weight:700;color:#F6B4BC;text-decoration:none;
+  border-bottom:1px solid rgba(240,162,171,.45);padding-bottom:1px}
+.cin-dayrow-state.is-soon{color:#AEB8C8}
 .cin-dayrow-btn{flex:0 0 auto;padding:10px 12px;border-radius:11px;text-decoration:none;
   font-size:10.5px;font-weight:700;color:#1B2233;
   background:linear-gradient(180deg,#FBF0D8,#EBD3A2);border:1px solid rgba(245,201,123,.7)}

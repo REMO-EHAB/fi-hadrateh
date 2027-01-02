@@ -189,3 +189,13 @@
     .life-wk-rule { transform: none; }
     .life-tab { opacity: 1; transform: none; }
 }
+
+/* ---------- 7) عنوان البوابة «في حضرته» بخط Reem Kufi ----------
+   نفس الحجم البصري والمكان وتدرّج الذهبي — الفونت بس،
+   ونزّلنا المقاس ٦٪ لأن Reem Kufi 700 بيبان أتخن من Noto Kufi. */
+.darb-gate-word {
+    font-family: 'Reem Kufi', var(--font-display);
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 1.2;
+}

@@ -1955,3 +1955,6 @@ body {
 .darb-page > .darb-card.is-plain{background:none;border:0;box-shadow:none;padding:4px 4px 0}
 .darb-card.is-plain::before{display:none}
 .darb-page > .darb-gate-verse{margin-top:2px}
+
+/* ختم العيلة جوّه الصورة شوية فوق حرف التلاشي */
+.darb-gate-bottom{bottom:20px}
